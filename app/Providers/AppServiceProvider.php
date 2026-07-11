@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Notification;
+use App\Support\UnreadCounts;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -29,11 +30,14 @@ class AppServiceProvider extends ServiceProvider
 
         Inertia::share('unread_notifications_count', function () {
             $user = auth()->user();
-            if (! $user) {
-                return 0;
-            }
 
-            return Notification::where('user_id', $user->id)->whereNull('read_at')->count();
+            return $user ? UnreadCounts::notificationsFor($user) : 0;
+        });
+
+        Inertia::share('unread_messages_count', function () {
+            $user = auth()->user();
+
+            return $user ? UnreadCounts::messagesFor($user) : 0;
         });
 
         Inertia::share('vapid_public_key', fn () => config('webpush.public_key'));

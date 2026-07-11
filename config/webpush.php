@@ -36,5 +36,6 @@ return [
         'hired' => ['tutor'],
         'new_application' => ['guardian'],
         'tutor_request_assigned' => ['guardian'],
+        'new_message' => ['admin', 'guardian', 'tutor'],
     ],
 ];

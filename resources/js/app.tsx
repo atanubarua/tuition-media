@@ -5,6 +5,7 @@ import { initializeTheme } from '@/hooks/use-appearance';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
+import { armNotificationSound } from '@/lib/notification-sound';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -41,6 +42,9 @@ createInertiaApp({
 
 // This will set light / dark mode on load...
 initializeTheme();
+
+// Unlock the notification chime on the first user interaction.
+armNotificationSound();
 
 // Register the service worker that handles background push notifications.
 if ('serviceWorker' in navigator) {
