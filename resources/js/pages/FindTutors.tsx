@@ -30,6 +30,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { selectStyles } from '@/lib/select-theme';
 
 type T = Record<string, any>;
 
@@ -171,24 +172,6 @@ type Filters = {
     subject: string;
     gender: string;
     university: string;
-};
-
-const SELECT_STYLES = {
-    control: (base: object) => ({
-        ...base,
-        borderRadius: '0.5rem',
-        borderColor: '#cbd5e1',
-        minHeight: '38px',
-        fontSize: '14px',
-    }),
-    menu: (base: object) => ({ ...base, zIndex: 60, fontSize: '14px' }),
-    option: (base: object, state: { isFocused: boolean }) => ({
-        ...base,
-        backgroundColor: state.isFocused ? '#eff6ff' : 'white',
-        color: '#1e293b',
-    }),
-    singleValue: (base: object) => ({ ...base, color: '#1e293b' }),
-    input: (base: object) => ({ ...base, color: '#1e293b' }),
 };
 
 function matchReasonLabels(reasons: MatchReasons, t: T): string[] {
@@ -703,45 +686,10 @@ export default function FindTutors({
                                         value: u.name,
                                         label: u.name,
                                     }))}
-                                    styles={{
-                                        control: (base, state) => ({
-                                            ...base,
-                                            borderRadius: '0.75rem',
-                                            borderColor: state.isFocused
-                                                ? '#3b82f6'
-                                                : '#cbd5e1',
-                                            boxShadow: state.isFocused
-                                                ? '0 0 0 1px #3b82f6'
-                                                : 'none',
-                                            minHeight: '42px',
-                                            fontSize: '14px',
-                                        }),
-                                        menu: (base) => ({
-                                            ...base,
-                                            zIndex: 60,
-                                            fontSize: '14px',
-                                            borderRadius: '0.75rem',
-                                        }),
-                                        option: (base, state) => ({
-                                            ...base,
-                                            backgroundColor: state.isSelected
-                                                ? '#2563eb'
-                                                : state.isFocused
-                                                  ? '#eff6ff'
-                                                  : 'white',
-                                            color: state.isSelected
-                                                ? 'white'
-                                                : '#1e293b',
-                                        }),
-                                        singleValue: (base) => ({
-                                            ...base,
-                                            color: '#1e293b',
-                                        }),
-                                        placeholder: (base) => ({
-                                            ...base,
-                                            color: '#94a3b8',
-                                        }),
-                                    }}
+                                    styles={selectStyles<{
+                                        value: string;
+                                        label: string;
+                                    }>({ size: 'md' })}
                                 />
                             </div>
                             <div>
@@ -1482,19 +1430,13 @@ export default function FindTutors({
                                         <ReactSelect
                                             instanceId="req-subdistrict"
                                             isSearchable
-                                            styles={{
-                                                ...SELECT_STYLES,
-                                                control: (base) => ({
-                                                    ...base,
-                                                    borderRadius: '0.5rem',
-                                                    borderColor:
-                                                        formErrors.subdistrict_id
-                                                            ? '#f87171'
-                                                            : '#cbd5e1',
-                                                    minHeight: '38px',
-                                                    fontSize: '14px',
-                                                }),
-                                            }}
+                                            styles={selectStyles<{
+                                                value: number;
+                                                label: string;
+                                            }>({
+                                                invalid:
+                                                    !!formErrors.subdistrict_id,
+                                            })}
                                             options={subdistrictOptions}
                                             value={
                                                 subdistrictOptions.find(
