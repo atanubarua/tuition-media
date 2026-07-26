@@ -19,6 +19,9 @@ import {
     CategoryHighSchool,
     CategoryHonours,
     CategoryPrimary,
+    HeroIllustration,
+    HowGuardian,
+    HowTutor,
 } from '@/components/illustrations';
 import { EmptyState } from '@/components/public/empty-state';
 import { PostCard } from '@/components/public/post-card';
@@ -227,145 +230,163 @@ export default function Welcome({
                     </svg>
                 </div>
 
-                <div className="relative mx-auto max-w-5xl px-4 text-center">
-                    <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-sm font-semibold text-brand-800">
-                        <GraduationCap className="h-4 w-4" />
-                        <span>{str(t?.hero?.badge)}</span>
-                    </div>
+                <div className="relative mx-auto max-w-5xl px-4 xl:max-w-6xl">
+                    <div className="grid gap-10 xl:grid-cols-[1fr_auto] xl:items-center">
+                        <div className="text-center xl:text-left">
+                            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-sm font-semibold text-brand-800">
+                                <GraduationCap className="h-4 w-4" />
+                                <span>{str(t?.hero?.badge)}</span>
+                            </div>
 
-                    <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-ink-900 md:text-6xl lg:leading-[1.1]">
-                        {str(t?.hero?.title)}
-                    </h1>
-                    <p className="mx-auto mb-10 max-w-2xl text-lg text-ink-600 md:text-xl">
-                        {str(t?.hero?.description)}
-                    </p>
+                            <h1 className="mb-6 text-display-lg font-extrabold text-ink-900">
+                                {str(t?.hero?.title)}
+                            </h1>
+                            <p className="mx-auto mb-10 max-w-2xl text-lg text-ink-600 md:text-xl xl:mx-0">
+                                {str(t?.hero?.description)}
+                            </p>
 
-                    <div className="mx-auto max-w-4xl">
-                        <div className="mb-6 flex justify-center">
-                            <div className="inline-flex rounded-full border border-ink-300/50 bg-ink-200/60 p-1 backdrop-blur-sm">
-                                <button
-                                    onClick={() => setSearchMode('tutor')}
-                                    className={`rounded-full px-6 py-2.5 text-sm font-bold transition-all ${
-                                        searchMode === 'tutor'
-                                            ? 'bg-white text-brand-800 shadow-sm'
-                                            : 'text-ink-600 hover:text-ink-900'
-                                    }`}
+                            <div className="mx-auto max-w-4xl xl:mx-0">
+                                <div className="mb-6 flex justify-center xl:justify-start">
+                                    <div className="inline-flex rounded-full border border-ink-300/50 bg-ink-200/60 p-1 backdrop-blur-sm">
+                                        <button
+                                            onClick={() =>
+                                                setSearchMode('tutor')
+                                            }
+                                            className={`rounded-full px-6 py-2.5 text-sm font-bold transition-all ${
+                                                searchMode === 'tutor'
+                                                    ? 'bg-white text-brand-800 shadow-sm'
+                                                    : 'text-ink-600 hover:text-ink-900'
+                                            }`}
+                                        >
+                                            {str(t?.hero?.need_tutor)}
+                                        </button>
+                                        <button
+                                            onClick={() => setSearchMode('job')}
+                                            className={`rounded-full px-6 py-2.5 text-sm font-bold transition-all ${
+                                                searchMode === 'job'
+                                                    ? 'bg-white text-brand-800 shadow-sm'
+                                                    : 'text-ink-600 hover:text-ink-900'
+                                            }`}
+                                        >
+                                            {str(t?.hero?.want_teach)}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <form
+                                    onSubmit={handleSearch}
+                                    className="grid grid-cols-1 gap-2 rounded-3xl bg-white p-3 shadow-xl ring-1 shadow-brand-900/5 ring-ink-200 md:grid-cols-[1.5fr_1.5fr_1.5fr_auto] md:items-stretch"
                                 >
-                                    {str(t?.hero?.need_tutor)}
-                                </button>
-                                <button
-                                    onClick={() => setSearchMode('job')}
-                                    className={`rounded-full px-6 py-2.5 text-sm font-bold transition-all ${
-                                        searchMode === 'job'
-                                            ? 'bg-white text-brand-800 shadow-sm'
-                                            : 'text-ink-600 hover:text-ink-900'
-                                    }`}
-                                >
-                                    {str(t?.hero?.want_teach)}
-                                </button>
+                                    <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-ink-200 bg-white px-4 py-3 md:rounded-r-none md:border-r-0">
+                                        <MapPin className="h-5 w-5 shrink-0 text-ink-400" />
+                                        <AutocompleteInput
+                                            value={location}
+                                            onChange={setLocation}
+                                            fetchUrl={(q) =>
+                                                `/api/locations?q=${encodeURIComponent(q)}`
+                                            }
+                                            mapLabel={(s) => s.label}
+                                            mapValue={(s) => s.name}
+                                            placeholder={str(
+                                                t?.hero?.location_placeholder,
+                                            )}
+                                            className="w-full min-w-0 border-none bg-transparent px-3 py-2 text-base text-ink-900 placeholder:text-ink-400 focus:ring-0 focus:outline-none"
+                                        />
+                                    </div>
+
+                                    <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-ink-200 bg-white px-4 py-3 md:rounded-none md:border-r-0">
+                                        <GraduationCap className="h-5 w-5 shrink-0 text-ink-400" />
+                                        <select
+                                            value={classLevel}
+                                            onChange={(e) => {
+                                                const next = e.target.value;
+                                                setClassLevel(next);
+
+                                                if (
+                                                    ![
+                                                        '9',
+                                                        '10',
+                                                        '11',
+                                                        '12',
+                                                    ].includes(next)
+                                                ) {
+                                                    setAcademicGroup('');
+                                                }
+                                            }}
+                                            className="w-full appearance-none border-none bg-transparent px-3 py-2 text-base text-ink-900 focus:ring-0 focus:outline-none"
+                                        >
+                                            <option value="">
+                                                {str(
+                                                    t?.hero?.class_placeholder,
+                                                    'Select class',
+                                                )}
+                                            </option>
+                                            {classOptions.map((option) => (
+                                                <option
+                                                    key={option.value}
+                                                    value={option.value}
+                                                >
+                                                    {option.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                        <ChevronDown className="pointer-events-none absolute right-4 h-4 w-4 text-ink-400" />
+                                    </div>
+
+                                    <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-ink-200 bg-white px-4 py-3 md:rounded-none md:border-r-0">
+                                        <BookOpen className="h-5 w-5 shrink-0 text-ink-400" />
+                                        <select
+                                            value={academicGroup}
+                                            onChange={(e) =>
+                                                setAcademicGroup(e.target.value)
+                                            }
+                                            disabled={!shouldShowGroup}
+                                            className="w-full appearance-none border-none bg-transparent px-3 py-2 text-base text-ink-900 focus:ring-0 focus:outline-none disabled:cursor-not-allowed disabled:text-ink-400"
+                                        >
+                                            <option value="">
+                                                {shouldShowGroup
+                                                    ? str(
+                                                          t?.hero
+                                                              ?.group_placeholder,
+                                                          'Select group',
+                                                      )
+                                                    : str(
+                                                          t?.hero
+                                                              ?.group_disabled_label,
+                                                          'Group 9-12',
+                                                      )}
+                                            </option>
+                                            {groupOptions.map((option) => (
+                                                <option
+                                                    key={option.value}
+                                                    value={option.value}
+                                                >
+                                                    {option.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                        <ChevronDown className="pointer-events-none absolute right-4 h-4 w-4 text-ink-400" />
+                                    </div>
+
+                                    <button
+                                        type="submit"
+                                        disabled={searching}
+                                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-700 px-6 py-4 font-bold whitespace-nowrap text-white shadow-md transition hover:bg-brand-800 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-70 md:self-stretch md:rounded-l-none"
+                                    >
+                                        {searching && (
+                                            <Spinner className="text-white" />
+                                        )}
+                                        {searchMode === 'tutor'
+                                            ? str(t?.hero?.find_tutors)
+                                            : str(t?.hero?.find_tuitions)}
+                                    </button>
+                                </form>
                             </div>
                         </div>
 
-                        <form
-                            onSubmit={handleSearch}
-                            className="grid grid-cols-1 gap-2 rounded-3xl bg-white p-3 shadow-xl ring-1 shadow-brand-900/5 ring-ink-200 md:grid-cols-[1.5fr_1.5fr_1.5fr_auto] md:items-stretch"
-                        >
-                            <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-ink-200 bg-white px-4 py-3 md:rounded-r-none md:border-r-0">
-                                <MapPin className="h-5 w-5 shrink-0 text-ink-400" />
-                                <AutocompleteInput
-                                    value={location}
-                                    onChange={setLocation}
-                                    fetchUrl={(q) =>
-                                        `/api/locations?q=${encodeURIComponent(q)}`
-                                    }
-                                    mapLabel={(s) => s.label}
-                                    mapValue={(s) => s.name}
-                                    placeholder={str(
-                                        t?.hero?.location_placeholder,
-                                    )}
-                                    className="w-full min-w-0 border-none bg-transparent px-3 py-2 text-base text-ink-900 placeholder:text-ink-400 focus:ring-0 focus:outline-none"
-                                />
-                            </div>
-
-                            <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-ink-200 bg-white px-4 py-3 md:rounded-none md:border-r-0">
-                                <GraduationCap className="h-5 w-5 shrink-0 text-ink-400" />
-                                <select
-                                    value={classLevel}
-                                    onChange={(e) => {
-                                        const next = e.target.value;
-                                        setClassLevel(next);
-
-                                        if (
-                                            !['9', '10', '11', '12'].includes(
-                                                next,
-                                            )
-                                        ) {
-                                            setAcademicGroup('');
-                                        }
-                                    }}
-                                    className="w-full appearance-none border-none bg-transparent px-3 py-2 text-base text-ink-900 focus:ring-0 focus:outline-none"
-                                >
-                                    <option value="">
-                                        {str(
-                                            t?.hero?.class_placeholder,
-                                            'Select class',
-                                        )}
-                                    </option>
-                                    {classOptions.map((option) => (
-                                        <option
-                                            key={option.value}
-                                            value={option.value}
-                                        >
-                                            {option.label}
-                                        </option>
-                                    ))}
-                                </select>
-                                <ChevronDown className="pointer-events-none absolute right-4 h-4 w-4 text-ink-400" />
-                            </div>
-
-                            <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-ink-200 bg-white px-4 py-3 md:rounded-none md:border-r-0">
-                                <BookOpen className="h-5 w-5 shrink-0 text-ink-400" />
-                                <select
-                                    value={academicGroup}
-                                    onChange={(e) =>
-                                        setAcademicGroup(e.target.value)
-                                    }
-                                    disabled={!shouldShowGroup}
-                                    className="w-full appearance-none border-none bg-transparent px-3 py-2 text-base text-ink-900 focus:ring-0 focus:outline-none disabled:cursor-not-allowed disabled:text-ink-400"
-                                >
-                                    <option value="">
-                                        {shouldShowGroup
-                                            ? str(
-                                                  t?.hero?.group_placeholder,
-                                                  'Select group',
-                                              )
-                                            : 'Group 9-12'}
-                                    </option>
-                                    {groupOptions.map((option) => (
-                                        <option
-                                            key={option.value}
-                                            value={option.value}
-                                        >
-                                            {option.label}
-                                        </option>
-                                    ))}
-                                </select>
-                                <ChevronDown className="pointer-events-none absolute right-4 h-4 w-4 text-ink-400" />
-                            </div>
-
-                            <button
-                                type="submit"
-                                disabled={searching}
-                                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-700 px-6 py-4 font-bold whitespace-nowrap text-white shadow-md transition hover:bg-brand-800 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-70 md:self-stretch md:rounded-l-none"
-                            >
-                                {searching && (
-                                    <Spinner className="text-white" />
-                                )}
-                                {searchMode === 'tutor'
-                                    ? str(t?.hero?.find_tutors)
-                                    : str(t?.hero?.find_tuitions)}
-                            </button>
-                        </form>
+                        <div className="hidden xl:flex xl:items-center xl:justify-center">
+                            <HeroIllustration className="h-auto w-64 shrink-0 text-brand-700" />
+                        </div>
                     </div>
                 </div>
             </section>
@@ -584,6 +605,7 @@ export default function Welcome({
                                         {str(t?.how?.guardians_title)}
                                     </h3>
                                 </div>
+                                <HowGuardian className="mb-8 h-32 w-full max-w-56 text-brand-700" />
                                 <ul className="space-y-6">
                                     {stepsGuardians.map((step, i) => (
                                         <li
@@ -617,6 +639,7 @@ export default function Welcome({
                                         {str(t?.how?.tutors_title)}
                                     </h3>
                                 </div>
+                                <HowTutor className="mb-8 h-32 w-full max-w-56 text-gold-700" />
                                 <ul className="space-y-6">
                                     {stepsTutors.map((step, i) => (
                                         <li
