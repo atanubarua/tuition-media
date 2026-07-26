@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 return [
     'meta_title' => 'Tuition Media - বাংলাদেশে টিউটর ও টিউশন জব খুঁজুন',

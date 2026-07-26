@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 return [
     'meta_title' => 'Tuition Media - Find Tutors & Tuition Jobs in Bangladesh',
@@ -286,4 +286,3 @@ return [
         'class_level' => 'Class :level',
     ],
 ];
-

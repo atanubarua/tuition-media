@@ -32,7 +32,7 @@ class ProfileController extends Controller
 
         $profileData = $profile ? [
             ...$profile->toArray(),
-            'teachable_classes' => !empty($profile->teachable_classes)
+            'teachable_classes' => ! empty($profile->teachable_classes)
                 ? $profile->teachable_classes
                 : collect($profile->teachable_levels ?? [])
                     ->flatMap(fn ($level) => $legacyClasses[$level] ?? [])
@@ -61,7 +61,7 @@ class ProfileController extends Controller
             'university_id' => ['required', 'exists:universities,id'],
             'department' => ['required', 'string', 'max:100'],
             'academic_year' => ['required', 'integer', 'between:1,5'],
-            'intake_year' => ['required', 'integer', 'min:1990', 'max:' . now()->year],
+            'intake_year' => ['required', 'integer', 'min:1990', 'max:'.now()->year],
             'teachable_classes' => ['required', 'array', 'min:1'],
             'teachable_classes.*' => ['in:nursery,kg,1,2,3,4,5,6,7,8,9,10,11,12'],
             'teachable_groups' => ['nullable', 'array'],

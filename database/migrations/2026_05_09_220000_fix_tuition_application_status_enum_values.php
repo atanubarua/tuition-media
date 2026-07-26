@@ -20,4 +20,3 @@ return new class extends Migration
         DB::statement("ALTER TABLE tuition_applications MODIFY status ENUM('pending','shortlisted','contacted','interested','not_interested','rejected','hired') NOT NULL DEFAULT 'pending'");
     }
 };
-

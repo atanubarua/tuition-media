@@ -12,7 +12,7 @@ return new class extends Migration
         foreach ($posts as $index => $id) {
             DB::table('tuition_posts')
                 ->where('id', $id)
-                ->update(['tuition_code' => 'TID' . str_pad($index + 1, 8, '0', STR_PAD_LEFT)]);
+                ->update(['tuition_code' => 'TID'.str_pad($index + 1, 8, '0', STR_PAD_LEFT)]);
         }
     }
 
