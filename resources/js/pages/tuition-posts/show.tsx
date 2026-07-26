@@ -125,9 +125,9 @@ function DetailRow({
     value: React.ReactNode;
 }) {
     return (
-        <div className="flex gap-3 border-b border-gray-100 py-3 last:border-0">
-            <span className="w-44 shrink-0 text-sm text-gray-500">{label}</span>
-            <span className="text-sm font-medium text-gray-900">{value}</span>
+        <div className="flex gap-3 border-b border-ink-100 py-3 last:border-0">
+            <span className="w-44 shrink-0 text-sm text-ink-500">{label}</span>
+            <span className="text-sm font-medium text-ink-900">{value}</span>
         </div>
     );
 }
@@ -230,28 +230,28 @@ export default function TuitionPostShow({
             <PublicNavbar />
 
             <div className="mx-auto max-w-5xl px-4 py-8">
-                <nav className="mb-5 flex items-center gap-2 text-sm text-gray-400">
-                    <Link href="/" className="hover:text-blue-600">
+                <nav className="mb-5 flex items-center gap-2 text-sm text-ink-400">
+                    <Link href="/" className="hover:text-brand-700">
                         {tr('home')}
                     </Link>
                     <span>/</span>
-                    <span className="truncate text-gray-600">{title}</span>
+                    <span className="truncate text-ink-600">{title}</span>
                 </nav>
 
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
                     <div className="flex-1 space-y-6">
                         {/* Header card */}
-                        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+                        <div className="rounded-xl border border-ink-200 bg-white p-6 shadow-sm">
                             <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                                 <div>
-                                    <h1 className="text-2xl font-bold text-gray-900">
+                                    <h1 className="text-2xl font-bold text-ink-900">
                                         {title}
                                     </h1>
-                                    <p className="mt-1 text-sm text-gray-500">
+                                    <p className="mt-1 text-sm text-ink-500">
                                         📍 {fullLocation}
                                     </p>
                                 </div>
-                                <p className="mt-1 text-xs text-gray-400 sm:mt-0">
+                                <p className="mt-1 text-xs text-ink-400 sm:mt-0">
                                     {tr('posted', { date: postedDate })}
                                 </p>
                             </div>
@@ -259,7 +259,7 @@ export default function TuitionPostShow({
                                 {allSubjects.map((s) => (
                                     <span
                                         key={s}
-                                        className="rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700"
+                                        className="rounded-full bg-facet-subject-surface px-3 py-1 text-sm font-medium text-facet-subject-ink"
                                     >
                                         {s}
                                     </span>
@@ -268,11 +268,11 @@ export default function TuitionPostShow({
                         </div>
 
                         {/* Job details */}
-                        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-                            <h2 className="mb-2 text-base font-semibold text-gray-900">
+                        <div className="rounded-xl border border-ink-200 bg-white p-6 shadow-sm">
+                            <h2 className="mb-2 text-base font-semibold text-ink-900">
                                 {tr('tuition_details')}
                             </h2>
-                            <div className="divide-y divide-gray-100">
+                            <div className="divide-y divide-ink-100">
                                 <DetailRow
                                     label={tr('location')}
                                     value={fullLocation}
@@ -299,7 +299,7 @@ export default function TuitionPostShow({
                                                         (slot) => (
                                                             <span
                                                                 key={slot}
-                                                                className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600"
+                                                                className="rounded bg-ink-100 px-2 py-0.5 text-xs text-ink-600"
                                                             >
                                                                 {slot}
                                                             </span>
@@ -383,8 +383,8 @@ export default function TuitionPostShow({
                         </div>
 
                         {/* Students */}
-                        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-                            <h2 className="mb-4 text-base font-semibold text-gray-900">
+                        <div className="rounded-xl border border-ink-200 bg-white p-6 shadow-sm">
+                            <h2 className="mb-4 text-base font-semibold text-ink-900">
                                 {post.students.length > 1
                                     ? tr('students_heading_plural', {
                                           count: post.students.length,
@@ -397,19 +397,19 @@ export default function TuitionPostShow({
                                 {post.students.map((student) => (
                                     <div
                                         key={student.id}
-                                        className="rounded-lg bg-gray-50 p-4"
+                                        className="rounded-lg bg-ink-50 p-4"
                                     >
                                         <div className="mb-2 flex flex-wrap items-center gap-2">
-                                            <span className="font-medium text-gray-900">
+                                            <span className="font-medium text-ink-900">
                                                 {student.student_name}
                                             </span>
-                                            <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs text-blue-700">
+                                            <span className="rounded-full bg-facet-class-surface px-2.5 py-0.5 text-xs text-facet-class-ink">
                                                 {classLabel(
                                                     student,
                                                     translations,
                                                 )}
                                             </span>
-                                            <span className="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs text-purple-700">
+                                            <span className="rounded-full bg-facet-university-surface px-2.5 py-0.5 text-xs text-facet-university-ink">
                                                 {t(
                                                     translations,
                                                     `mediums.${student.medium}`,
@@ -420,7 +420,7 @@ export default function TuitionPostShow({
                                             {student.subjects.map((sub) => (
                                                 <span
                                                     key={sub.id}
-                                                    className="rounded border border-gray-200 bg-white px-2 py-0.5 text-xs text-gray-600"
+                                                    className="rounded border border-ink-200 bg-white px-2 py-0.5 text-xs text-ink-600"
                                                 >
                                                     {sub.name}
                                                 </span>
@@ -433,15 +433,15 @@ export default function TuitionPostShow({
 
                         {/* Preferred universities */}
                         {post.preferred_universities.length > 0 && (
-                            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-                                <h2 className="mb-3 text-base font-semibold text-gray-900">
+                            <div className="rounded-xl border border-ink-200 bg-white p-6 shadow-sm">
+                                <h2 className="mb-3 text-base font-semibold text-ink-900">
                                     {tr('preferred_universities')}
                                 </h2>
                                 <div className="flex flex-wrap gap-2">
                                     {post.preferred_universities.map((u) => (
                                         <span
                                             key={u.id}
-                                            className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-sm text-gray-700"
+                                            className="rounded-full border border-ink-200 bg-ink-50 px-3 py-1 text-sm text-ink-700"
                                         >
                                             {u.name}
                                         </span>
@@ -452,11 +452,11 @@ export default function TuitionPostShow({
 
                         {/* Special requirements */}
                         {post.special_requirements && (
-                            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-                                <h2 className="mb-2 text-base font-semibold text-gray-900">
+                            <div className="rounded-xl border border-ink-200 bg-white p-6 shadow-sm">
+                                <h2 className="mb-2 text-base font-semibold text-ink-900">
                                     {tr('special_requirements')}
                                 </h2>
-                                <p className="text-sm whitespace-pre-line text-gray-700">
+                                <p className="text-sm whitespace-pre-line text-ink-700">
                                     {post.special_requirements}
                                 </p>
                             </div>
@@ -465,23 +465,23 @@ export default function TuitionPostShow({
 
                     {/* Sidebar */}
                     <div className="w-full space-y-4 lg:sticky lg:top-20 lg:w-72">
-                        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm">
-                            <p className="mb-1 text-2xl font-bold text-green-600">
+                        <div className="rounded-xl border border-ink-200 bg-white p-6 text-center shadow-sm">
+                            <p className="mb-1 text-2xl font-bold text-money-ink">
                                 {salaryText(post, translations, locale)}
                             </p>
-                            <p className="mb-1 text-sm text-gray-500">
+                            <p className="mb-1 text-sm text-ink-500">
                                 {tr('apply_days_week', {
                                     count: post.days_per_week,
                                 })}
                             </p>
-                            <p className="mb-4 text-xs text-gray-400">
+                            <p className="mb-4 text-xs text-ink-400">
                                 {applicantLabel}
                             </p>
 
                             {auth.user ? (
                                 (auth.user as any).role === 'tutor' ? (
                                     profile_incomplete ? (
-                                        <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+                                        <div className="rounded-lg border border-warning-border bg-warning-surface p-3 text-sm text-warning-ink">
                                             <p className="mb-1 font-medium">
                                                 {tr('profile_incomplete_title')}
                                             </p>
@@ -492,7 +492,7 @@ export default function TuitionPostShow({
                                                 href="/tutor/profile/edit"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="block w-full rounded-lg bg-amber-500 py-2 text-center text-sm font-semibold text-white hover:bg-amber-600"
+                                                className="block w-full rounded-lg bg-gold-500 py-2 text-center text-sm font-semibold text-ink-900 hover:bg-gold-600"
                                             >
                                                 {tr('complete_profile')}
                                             </a>
@@ -500,37 +500,37 @@ export default function TuitionPostShow({
                                     ) : has_applied ? (
                                         <button
                                             disabled
-                                            className="w-full cursor-default rounded-lg bg-green-100 py-3 font-semibold text-green-700"
+                                            className="w-full cursor-default rounded-lg bg-money-surface py-3 font-semibold text-money-ink"
                                         >
                                             {tr('application_sent')}
                                         </button>
                                     ) : (
                                         <button
                                             onClick={() => setOpen(true)}
-                                            className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700"
+                                            className="w-full rounded-lg bg-brand-700 py-3 font-semibold text-white hover:bg-brand-800"
                                         >
                                             {tr('apply_button')}
                                         </button>
                                     )
                                 ) : (
-                                    <p className="text-sm text-gray-500">
+                                    <p className="text-sm text-ink-500">
                                         {tr('tutors_only')}
                                     </p>
                                 )
                             ) : (
                                 <div className="space-y-2">
-                                    <p className="mb-3 text-xs text-gray-500">
+                                    <p className="mb-3 text-xs text-ink-500">
                                         {tr('login_prompt')}
                                     </p>
                                     <a
                                         href={`/login?redirect=/tuition-posts/${post.id}`}
-                                        className="block w-full rounded-lg bg-blue-600 py-3 text-center font-semibold text-white hover:bg-blue-700"
+                                        className="block w-full rounded-lg bg-brand-700 py-3 text-center font-semibold text-white hover:bg-brand-800"
                                     >
                                         {tr('log_in_to_apply')}
                                     </a>
                                     <a
                                         href={`/register?redirect=/tuition-posts/${post.id}`}
-                                        className="block w-full rounded-lg border border-blue-600 py-3 text-center font-semibold text-blue-600 hover:bg-blue-50"
+                                        className="block w-full rounded-lg border border-brand-700 py-3 text-center font-semibold text-brand-700 hover:bg-brand-50"
                                     >
                                         {tr('create_account')}
                                     </a>
@@ -539,33 +539,33 @@ export default function TuitionPostShow({
                         </div>
 
                         {/* Quick summary */}
-                        <div className="space-y-3 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-                            <h3 className="text-sm font-semibold text-gray-700">
+                        <div className="space-y-3 rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
+                            <h3 className="text-sm font-semibold text-ink-700">
                                 {tr('quick_summary')}
                             </h3>
-                            <div className="space-y-2 text-sm text-gray-600">
+                            <div className="space-y-2 text-sm text-ink-600">
                                 <div className="flex justify-between">
                                     <span>{tr('summary_students')}</span>
-                                    <span className="font-medium text-gray-900">
+                                    <span className="font-medium text-ink-900">
                                         {post.students.length}
                                     </span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span>{tr('summary_subjects')}</span>
-                                    <span className="font-medium text-gray-900">
+                                    <span className="font-medium text-ink-900">
                                         {allSubjects.length}
                                     </span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span>{tr('summary_days')}</span>
-                                    <span className="font-medium text-gray-900">
+                                    <span className="font-medium text-ink-900">
                                         {post.days_per_week}
                                     </span>
                                 </div>
                                 {post.duration_months && (
                                     <div className="flex justify-between">
                                         <span>{tr('summary_duration')}</span>
-                                        <span className="font-medium text-gray-900">
+                                        <span className="font-medium text-ink-900">
                                             {tr('summary_duration_value', {
                                                 count: post.duration_months,
                                             })}
@@ -574,7 +574,7 @@ export default function TuitionPostShow({
                                 )}
                                 <div className="flex justify-between">
                                     <span>{tr('summary_tutor_gender')}</span>
-                                    <span className="font-medium text-gray-900 capitalize">
+                                    <span className="font-medium text-ink-900 capitalize">
                                         {post.tutor_gender_preference === 'any'
                                             ? tr('summary_gender_any')
                                             : post.tutor_gender_preference}
@@ -585,7 +585,7 @@ export default function TuitionPostShow({
 
                         <Link
                             href="/"
-                            className="block text-center text-sm text-blue-600 hover:underline"
+                            className="block text-center text-sm text-brand-700 hover:underline"
                         >
                             {tr('view_all_posts')}
                         </Link>
@@ -613,7 +613,7 @@ export default function TuitionPostShow({
                         <div>
                             <Label>
                                 {tr('cover_note_label')}{' '}
-                                <span className="text-xs text-gray-400">
+                                <span className="text-xs text-ink-400">
                                     {tr('cover_note_optional')}
                                 </span>
                             </Label>
@@ -638,7 +638,7 @@ export default function TuitionPostShow({
                                     {post.salary_type === 'range' &&
                                         post.salary_min &&
                                         post.salary_max && (
-                                            <span className="ml-1 text-xs font-normal text-gray-400">
+                                            <span className="ml-1 text-xs font-normal text-ink-400">
                                                 {tr('guardians_range', {
                                                     min: post.salary_min.toLocaleString(),
                                                     max: post.salary_max.toLocaleString(),
