@@ -276,7 +276,7 @@ export default function GuardianApplicationsIndex({
             )}
 
             <div className="w-full space-y-5 p-4 md:p-6">
-                <section className="rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-4 shadow-sm md:p-5">
+                <section className="rounded-xl border border-ink-200 bg-gradient-to-br from-white to-ink-50 p-4 shadow-sm md:p-5">
                     <div className="flex flex-wrap items-center gap-3">
                         <Button
                             type="button"
@@ -562,7 +562,7 @@ export default function GuardianApplicationsIndex({
                                                                 );
                                                             }
                                                         }}
-                                                        className="h-9 justify-center border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-800"
+                                                        className="h-9 justify-center border-ink-200 bg-ink-50 text-ink-700 hover:bg-ink-100 hover:text-ink-800"
                                                     >
                                                         Un-shortlist
                                                     </Button>

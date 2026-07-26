@@ -111,10 +111,10 @@ function TuitionCard({
     return (
         <Link
             href={`/tuition-posts/${post.id}`}
-            className="group flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-md"
+            className="group flex flex-col gap-4 rounded-2xl border border-ink-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-md"
         >
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                <h3 className="line-clamp-2 w-full min-w-0 leading-snug font-bold text-slate-900 transition-colors group-hover:text-brand-800">
+                <h3 className="line-clamp-2 w-full min-w-0 leading-snug font-bold text-ink-900 transition-colors group-hover:text-brand-800">
                     {post.title ||
                         replaceVars(
                             str(
@@ -139,7 +139,7 @@ function TuitionCard({
                     </span>
                 ))}
                 {allSubjects.length > 3 && (
-                    <span className="rounded-md border border-slate-200/50 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                    <span className="rounded-md border border-ink-200/50 bg-ink-100 px-2.5 py-1 text-xs font-medium text-ink-600">
                         {replaceVars(str(t?.card?.more_count, '+:count more'), {
                             count: allSubjects.length - 3,
                         })}
@@ -147,21 +147,21 @@ function TuitionCard({
                 )}
             </div>
 
-            <div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 border-t border-slate-100 pt-4 text-sm text-slate-500">
+            <div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 border-t border-ink-100 pt-4 text-sm text-ink-500">
                 <div className="flex w-full items-center gap-1.5 sm:w-auto">
-                    <MapPin className="h-4 w-4 text-slate-400" />
+                    <MapPin className="h-4 w-4 text-ink-400" />
                     <span className="min-w-0 break-words sm:truncate">
                         {post.subdistrict_name}, {post.district_name}
                     </span>
                 </div>
                 <div className="flex w-full items-center gap-1.5 sm:w-auto">
-                    <GraduationCap className="h-4 w-4 text-slate-400" />
+                    <GraduationCap className="h-4 w-4 text-ink-400" />
                     <span className="min-w-0 break-words sm:truncate">
                         {levels.join(', ')}
                     </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                    <Calendar className="h-4 w-4 text-slate-400" />
+                    <Calendar className="h-4 w-4 text-ink-400" />
                     <span>
                         {replaceVars(
                             str(t?.card?.days_per_week, ':count d/wk'),
@@ -171,7 +171,7 @@ function TuitionCard({
                 </div>
                 {post.tutor_gender_preference !== 'any' && (
                     <div className="flex w-full items-center gap-1.5 sm:w-auto">
-                        <User className="h-4 w-4 text-slate-400" />
+                        <User className="h-4 w-4 text-ink-400" />
                         <span className="min-w-0 break-words capitalize">
                             {replaceVars(
                                 str(t?.card?.tutor_suffix, ':gender Tutor'),
@@ -254,7 +254,7 @@ export default function Welcome({
     };
 
     return (
-        <div className="min-h-screen overflow-x-hidden bg-white font-sans text-slate-900 selection:bg-brand-200 selection:text-brand-900">
+        <div className="min-h-screen overflow-x-hidden bg-white font-sans text-ink-900 selection:bg-brand-200 selection:text-brand-900">
             <Head
                 title={str(
                     t?.meta_title,
@@ -268,7 +268,7 @@ export default function Welcome({
                 maxWidthClass="max-w-6xl"
             />
 
-            <section className="relative bg-slate-50 pt-32 pb-10 lg:pt-40 lg:pb-14">
+            <section className="relative bg-ink-50 pt-32 pb-10 lg:pt-40 lg:pb-14">
                 <div className="absolute top-0 right-0 translate-x-1/3 -translate-y-12">
                     <svg
                         width="404"
@@ -345,22 +345,22 @@ export default function Welcome({
                         <span>{str(t?.hero?.badge)}</span>
                     </div>
 
-                    <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-slate-900 md:text-6xl lg:leading-[1.1]">
+                    <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-ink-900 md:text-6xl lg:leading-[1.1]">
                         {str(t?.hero?.title)}
                     </h1>
-                    <p className="mx-auto mb-10 max-w-2xl text-lg text-slate-600 md:text-xl">
+                    <p className="mx-auto mb-10 max-w-2xl text-lg text-ink-600 md:text-xl">
                         {str(t?.hero?.description)}
                     </p>
 
                     <div className="mx-auto max-w-4xl">
                         <div className="mb-6 flex justify-center">
-                            <div className="inline-flex rounded-full border border-slate-300/50 bg-slate-200/60 p-1 backdrop-blur-sm">
+                            <div className="inline-flex rounded-full border border-ink-300/50 bg-ink-200/60 p-1 backdrop-blur-sm">
                                 <button
                                     onClick={() => setSearchMode('tutor')}
                                     className={`rounded-full px-6 py-2.5 text-sm font-bold transition-all ${
                                         searchMode === 'tutor'
                                             ? 'bg-white text-brand-800 shadow-sm'
-                                            : 'text-slate-600 hover:text-slate-900'
+                                            : 'text-ink-600 hover:text-ink-900'
                                     }`}
                                 >
                                     {str(t?.hero?.need_tutor)}
@@ -370,7 +370,7 @@ export default function Welcome({
                                     className={`rounded-full px-6 py-2.5 text-sm font-bold transition-all ${
                                         searchMode === 'job'
                                             ? 'bg-white text-brand-800 shadow-sm'
-                                            : 'text-slate-600 hover:text-slate-900'
+                                            : 'text-ink-600 hover:text-ink-900'
                                     }`}
                                 >
                                     {str(t?.hero?.want_teach)}
@@ -380,10 +380,10 @@ export default function Welcome({
 
                         <form
                             onSubmit={handleSearch}
-                            className="grid grid-cols-1 gap-2 rounded-3xl bg-white p-3 shadow-xl ring-1 shadow-brand-900/5 ring-slate-200 md:grid-cols-[1.5fr_1.5fr_1.5fr_auto] md:items-stretch"
+                            className="grid grid-cols-1 gap-2 rounded-3xl bg-white p-3 shadow-xl ring-1 shadow-brand-900/5 ring-ink-200 md:grid-cols-[1.5fr_1.5fr_1.5fr_auto] md:items-stretch"
                         >
-                            <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-slate-200 bg-white px-4 py-3 md:rounded-r-none md:border-r-0">
-                                <MapPin className="h-5 w-5 shrink-0 text-slate-400" />
+                            <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-ink-200 bg-white px-4 py-3 md:rounded-r-none md:border-r-0">
+                                <MapPin className="h-5 w-5 shrink-0 text-ink-400" />
                                 <AutocompleteInput
                                     value={location}
                                     onChange={setLocation}
@@ -395,12 +395,12 @@ export default function Welcome({
                                     placeholder={str(
                                         t?.hero?.location_placeholder,
                                     )}
-                                    className="w-full min-w-0 border-none bg-transparent px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:ring-0 focus:outline-none"
+                                    className="w-full min-w-0 border-none bg-transparent px-3 py-2 text-base text-ink-900 placeholder:text-ink-400 focus:ring-0 focus:outline-none"
                                 />
                             </div>
 
-                            <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-slate-200 bg-white px-4 py-3 md:rounded-none md:border-r-0">
-                                <GraduationCap className="h-5 w-5 shrink-0 text-slate-400" />
+                            <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-ink-200 bg-white px-4 py-3 md:rounded-none md:border-r-0">
+                                <GraduationCap className="h-5 w-5 shrink-0 text-ink-400" />
                                 <select
                                     value={classLevel}
                                     onChange={(e) => {
@@ -415,7 +415,7 @@ export default function Welcome({
                                             setAcademicGroup('');
                                         }
                                     }}
-                                    className="w-full appearance-none border-none bg-transparent px-3 py-2 text-base text-slate-900 focus:ring-0 focus:outline-none"
+                                    className="w-full appearance-none border-none bg-transparent px-3 py-2 text-base text-ink-900 focus:ring-0 focus:outline-none"
                                 >
                                     <option value="">
                                         {str(
@@ -432,18 +432,18 @@ export default function Welcome({
                                         </option>
                                     ))}
                                 </select>
-                                <ChevronDown className="pointer-events-none absolute right-4 h-4 w-4 text-slate-400" />
+                                <ChevronDown className="pointer-events-none absolute right-4 h-4 w-4 text-ink-400" />
                             </div>
 
-                            <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-slate-200 bg-white px-4 py-3 md:rounded-none md:border-r-0">
-                                <BookOpen className="h-5 w-5 shrink-0 text-slate-400" />
+                            <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-ink-200 bg-white px-4 py-3 md:rounded-none md:border-r-0">
+                                <BookOpen className="h-5 w-5 shrink-0 text-ink-400" />
                                 <select
                                     value={academicGroup}
                                     onChange={(e) =>
                                         setAcademicGroup(e.target.value)
                                     }
                                     disabled={!shouldShowGroup}
-                                    className="w-full appearance-none border-none bg-transparent px-3 py-2 text-base text-slate-900 focus:ring-0 focus:outline-none disabled:cursor-not-allowed disabled:text-slate-400"
+                                    className="w-full appearance-none border-none bg-transparent px-3 py-2 text-base text-ink-900 focus:ring-0 focus:outline-none disabled:cursor-not-allowed disabled:text-ink-400"
                                 >
                                     <option value="">
                                         {shouldShowGroup
@@ -462,7 +462,7 @@ export default function Welcome({
                                         </option>
                                     ))}
                                 </select>
-                                <ChevronDown className="pointer-events-none absolute right-4 h-4 w-4 text-slate-400" />
+                                <ChevronDown className="pointer-events-none absolute right-4 h-4 w-4 text-ink-400" />
                             </div>
 
                             <button
@@ -482,9 +482,9 @@ export default function Welcome({
                 </div>
             </section>
 
-            <section className="border-y border-slate-200 bg-white py-8">
+            <section className="border-y border-ink-200 bg-white py-8">
                 <div className="mx-auto max-w-5xl px-4">
-                    <div className="grid grid-cols-1 gap-8 divide-y divide-slate-200 text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                    <div className="grid grid-cols-1 gap-8 divide-y divide-ink-200 text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                         <div className="pt-4 sm:pt-0">
                             <p className="text-4xl font-extrabold text-brand-800">
                                 {stats.total_posts.toLocaleString(
@@ -492,7 +492,7 @@ export default function Welcome({
                                 )}
                                 +
                             </p>
-                            <p className="mt-2 text-sm font-bold tracking-wider text-slate-500 uppercase">
+                            <p className="mt-2 text-sm font-bold tracking-wider text-ink-500 uppercase">
                                 {str(t?.stats?.jobs)}
                             </p>
                         </div>
@@ -503,7 +503,7 @@ export default function Welcome({
                                 )}
                                 +
                             </p>
-                            <p className="mt-2 text-sm font-bold tracking-wider text-slate-500 uppercase">
+                            <p className="mt-2 text-sm font-bold tracking-wider text-ink-500 uppercase">
                                 {str(t?.stats?.tutors)}
                             </p>
                         </div>
@@ -513,7 +513,7 @@ export default function Welcome({
                                     locale === 'bn' ? 'bn-BD' : 'en-US',
                                 )}
                             </p>
-                            <p className="mt-2 text-sm font-bold tracking-wider text-slate-500 uppercase">
+                            <p className="mt-2 text-sm font-bold tracking-wider text-ink-500 uppercase">
                                 {str(t?.stats?.districts)}
                             </p>
                         </div>
@@ -521,47 +521,47 @@ export default function Welcome({
                 </div>
             </section>
 
-            <section className="bg-slate-50 py-20">
+            <section className="bg-ink-50 py-20">
                 <div className="mx-auto max-w-6xl px-4">
                     <div className="mb-16 text-center">
-                        <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">
+                        <h2 className="text-3xl font-bold text-ink-900 md:text-4xl">
                             {str(t?.features?.title)}
                         </h2>
-                        <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
+                        <p className="mx-auto mt-4 max-w-2xl text-lg text-ink-600">
                             {str(t?.features?.description)}
                         </p>
                     </div>
                     <div className="grid gap-8 md:grid-cols-3">
-                        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                        <div className="rounded-2xl border border-ink-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                             <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-100 text-gold-700">
                                 <ShieldCheck className="h-7 w-7" />
                             </div>
-                            <h3 className="mb-3 text-xl font-bold text-slate-900">
+                            <h3 className="mb-3 text-xl font-bold text-ink-900">
                                 {str(t?.features?.verified_title)}
                             </h3>
-                            <p className="leading-relaxed text-slate-600">
+                            <p className="leading-relaxed text-ink-600">
                                 {str(t?.features?.verified_description)}
                             </p>
                         </div>
-                        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                        <div className="rounded-2xl border border-ink-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                             <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 text-brand-700">
                                 <MapPin className="h-7 w-7" />
                             </div>
-                            <h3 className="mb-3 text-xl font-bold text-slate-900">
+                            <h3 className="mb-3 text-xl font-bold text-ink-900">
                                 {str(t?.features?.local_title)}
                             </h3>
-                            <p className="leading-relaxed text-slate-600">
+                            <p className="leading-relaxed text-ink-600">
                                 {str(t?.features?.local_description)}
                             </p>
                         </div>
-                        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                        <div className="rounded-2xl border border-ink-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                             <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-money-surface text-money-ink">
                                 <Lightbulb className="h-7 w-7" />
                             </div>
-                            <h3 className="mb-3 text-xl font-bold text-slate-900">
+                            <h3 className="mb-3 text-xl font-bold text-ink-900">
                                 {str(t?.features?.tailored_title)}
                             </h3>
-                            <p className="leading-relaxed text-slate-600">
+                            <p className="leading-relaxed text-ink-600">
                                 {str(t?.features?.tailored_description)}
                             </p>
                         </div>
@@ -571,15 +571,15 @@ export default function Welcome({
 
             <section
                 id="recent-jobs"
-                className="border-t border-slate-200 bg-white py-14 sm:py-20"
+                className="border-t border-ink-200 bg-white py-14 sm:py-20"
             >
                 <div className="mx-auto max-w-6xl px-5 sm:px-6">
                     <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                         <div>
-                            <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+                            <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">
                                 {str(t?.jobs_section?.title)}
                             </h2>
-                            <p className="mt-2 text-slate-600">
+                            <p className="mt-2 text-ink-600">
                                 {str(t?.jobs_section?.description)}
                             </p>
                         </div>
@@ -592,14 +592,14 @@ export default function Welcome({
                     </div>
 
                     {posts.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50 py-24 text-center">
+                        <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-ink-200 bg-ink-50 py-24 text-center">
                             <div className="mb-5 rounded-full bg-white p-5 shadow-sm">
-                                <Search className="h-8 w-8 text-slate-400" />
+                                <Search className="h-8 w-8 text-ink-400" />
                             </div>
-                            <h3 className="text-xl font-bold text-slate-900">
+                            <h3 className="text-xl font-bold text-ink-900">
                                 {str(t?.jobs_section?.none_title)}
                             </h3>
-                            <p className="mt-2 max-w-sm text-slate-600">
+                            <p className="mt-2 max-w-sm text-ink-600">
                                 {str(t?.jobs_section?.none_description)}
                             </p>
                         </div>
@@ -618,26 +618,26 @@ export default function Welcome({
                 </div>
             </section>
 
-            <section className="border-t border-slate-200 bg-slate-50 py-24">
+            <section className="border-t border-ink-200 bg-ink-50 py-24">
                 <div className="mx-auto max-w-6xl px-4">
                     <div className="mb-16 text-center">
-                        <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">
+                        <h2 className="text-3xl font-bold text-ink-900 md:text-4xl">
                             {str(t?.how?.title)}
                         </h2>
-                        <p className="mt-4 text-lg text-slate-600">
+                        <p className="mt-4 text-lg text-ink-600">
                             {str(t?.how?.description)}
                         </p>
                     </div>
 
                     <div className="grid gap-8 lg:grid-cols-2">
-                        <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm lg:p-12">
+                        <div className="relative overflow-hidden rounded-3xl border border-ink-200 bg-white p-8 shadow-sm lg:p-12">
                             <div className="absolute top-0 right-0 -mt-4 -mr-4 h-32 w-32 rounded-bl-full bg-brand-50"></div>
                             <div className="relative">
                                 <div className="mb-8 flex items-center gap-4">
                                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 text-brand-800">
                                         <Users className="h-7 w-7" />
                                     </div>
-                                    <h3 className="text-2xl font-bold text-slate-900">
+                                    <h3 className="text-2xl font-bold text-ink-900">
                                         {str(t?.how?.guardians_title)}
                                     </h3>
                                 </div>
@@ -654,7 +654,7 @@ export default function Welcome({
                                                         : 'en-US',
                                                 )}
                                             </div>
-                                            <p className="pt-1 font-medium text-slate-700">
+                                            <p className="pt-1 font-medium text-ink-700">
                                                 {step}
                                             </p>
                                         </li>
@@ -663,14 +663,14 @@ export default function Welcome({
                             </div>
                         </div>
 
-                        <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm lg:p-12">
+                        <div className="relative overflow-hidden rounded-3xl border border-ink-200 bg-white p-8 shadow-sm lg:p-12">
                             <div className="absolute top-0 right-0 -mt-4 -mr-4 h-32 w-32 rounded-bl-full bg-gold-50"></div>
                             <div className="relative">
                                 <div className="mb-8 flex items-center gap-4">
                                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-100 text-gold-800">
                                         <BookMarked className="h-7 w-7" />
                                     </div>
-                                    <h3 className="text-2xl font-bold text-slate-900">
+                                    <h3 className="text-2xl font-bold text-ink-900">
                                         {str(t?.how?.tutors_title)}
                                     </h3>
                                 </div>
@@ -687,7 +687,7 @@ export default function Welcome({
                                                         : 'en-US',
                                                 )}
                                             </div>
-                                            <p className="pt-1 font-medium text-slate-700">
+                                            <p className="pt-1 font-medium text-ink-700">
                                                 {step}
                                             </p>
                                         </li>

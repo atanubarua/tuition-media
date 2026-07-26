@@ -223,7 +223,7 @@ function TutorCard({
 
     return (
         <div
-            className="group flex cursor-pointer flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"
+            className="group flex cursor-pointer flex-col gap-3 rounded-2xl border border-ink-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"
             onClick={() => onViewProfile(tutor)}
             onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -235,7 +235,7 @@ function TutorCard({
             tabIndex={0}
         >
             <div className="flex gap-3">
-                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-slate-100 shadow-sm">
+                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink-200 bg-ink-100 shadow-sm">
                     {profile.profile_photo ? (
                         <img
                             src={`/storage/${profile.profile_photo}`}
@@ -243,14 +243,14 @@ function TutorCard({
                             className="h-full w-full object-cover"
                         />
                     ) : (
-                        <span className="text-lg font-bold text-slate-400">
+                        <span className="text-lg font-bold text-ink-400">
                             {initials}
                         </span>
                     )}
                 </div>
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                        <h3 className="truncate text-base font-bold text-slate-900 transition-colors group-hover:text-brand-800">
+                        <h3 className="truncate text-base font-bold text-ink-900 transition-colors group-hover:text-brand-800">
                             {tutor.name}
                         </h3>
                         {profile.is_verified && (
@@ -261,11 +261,11 @@ function TutorCard({
                         )}
                     </div>
                     {profile.university ? (
-                        <p className="mt-0.5 text-sm font-medium text-slate-600">
+                        <p className="mt-0.5 text-sm font-medium text-ink-600">
                             {profile.university.name}
                         </p>
                     ) : (
-                        <p className="mt-0.5 text-sm text-slate-500 capitalize">
+                        <p className="mt-0.5 text-sm text-ink-500 capitalize">
                             {replaceVars(
                                 str(
                                     t?.find_tutors?.gender_tutor,
@@ -276,7 +276,7 @@ function TutorCard({
                         </p>
                     )}
                     {profile.department && (
-                        <p className="mt-0.5 truncate text-xs text-slate-500">
+                        <p className="mt-0.5 truncate text-xs text-ink-500">
                             {profile.department}
                         </p>
                     )}
@@ -307,7 +307,7 @@ function TutorCard({
                     </span>
                 ))}
                 {subjects.length > 3 && (
-                    <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                    <span className="rounded-md border border-ink-200 bg-ink-100 px-2 py-0.5 text-xs font-medium text-ink-600">
                         {replaceVars(
                             str(t?.find_tutors?.more_subjects, '+:count more'),
                             { count: subjects.length - 3 },
@@ -316,9 +316,9 @@ function TutorCard({
                 )}
             </div>
 
-            <div className="mt-auto flex flex-col gap-1.5 border-t border-slate-100 pt-3 text-sm text-slate-500">
+            <div className="mt-auto flex flex-col gap-1.5 border-t border-ink-100 pt-3 text-sm text-ink-500">
                 <div className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ink-400" />
                     <span className="line-clamp-1 leading-tight">
                         {locations.length > 0
                             ? locations.join(', ')
@@ -326,7 +326,7 @@ function TutorCard({
                     </span>
                 </div>
                 <div className="flex items-center gap-2">
-                    <GraduationCap className="h-4 w-4 shrink-0 text-slate-400" />
+                    <GraduationCap className="h-4 w-4 shrink-0 text-ink-400" />
                     <span className="truncate">
                         {profile.experience_months
                             ? replaceVars(
@@ -576,7 +576,7 @@ export default function FindTutors({
     };
 
     return (
-        <div className="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 selection:bg-brand-200 selection:text-brand-900">
+        <div className="flex min-h-screen flex-col bg-ink-50 font-sans text-ink-900 selection:bg-brand-200 selection:text-brand-900">
             <Head
                 title={str(
                     t?.find_tutors?.page_title,
@@ -585,9 +585,9 @@ export default function FindTutors({
             />
             {isFiltering && (
                 <div className="fixed inset-0 z-[90] flex items-center justify-center bg-white/75 backdrop-blur-sm">
-                    <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-lg">
+                    <div className="flex items-center gap-3 rounded-xl border border-ink-200 bg-white px-5 py-4 shadow-lg">
                         <Loader2 className="h-5 w-5 animate-spin text-brand-700" />
-                        <p className="text-sm font-semibold text-slate-700">
+                        <p className="text-sm font-semibold text-ink-700">
                             {str(
                                 t?.find_tutors?.applying_filters,
                                 'Applying filters...',
@@ -599,12 +599,12 @@ export default function FindTutors({
 
             <PublicNavbar canRegister={canRegister} active="find-tutors" />
 
-            <div className="border-b border-slate-200 bg-white pt-8 pb-7">
+            <div className="border-b border-ink-200 bg-white pt-8 pb-7">
                 <div className="mx-auto max-w-7xl px-4 lg:px-8">
-                    <h1 className="text-2xl font-extrabold text-slate-900 md:text-3xl">
+                    <h1 className="text-2xl font-extrabold text-ink-900 md:text-3xl">
                         {str(t?.find_tutors?.heading, 'Find the Perfect Tutor')}
                     </h1>
-                    <p className="mt-2 text-base text-slate-600">
+                    <p className="mt-2 text-base text-ink-600">
                         {replaceVars(
                             str(
                                 t?.find_tutors?.subheading,
@@ -618,10 +618,10 @@ export default function FindTutors({
 
             <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-8 lg:flex-row lg:px-8">
                 <aside className="w-full shrink-0 lg:w-72">
-                    <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                        <div className="mb-6 flex items-center gap-2 border-b border-slate-100 pb-4">
+                    <div className="sticky top-24 rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
+                        <div className="mb-6 flex items-center gap-2 border-b border-ink-100 pb-4">
                             <Filter className="h-5 w-5 text-brand-700" />
-                            <h2 className="text-lg font-bold text-slate-900">
+                            <h2 className="text-lg font-bold text-ink-900">
                                 {str(
                                     t?.find_tutors?.filters_heading,
                                     'Filters',
@@ -633,7 +633,7 @@ export default function FindTutors({
                             className="space-y-6"
                         >
                             <div>
-                                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                <label className="mb-2 block text-sm font-semibold text-ink-700">
                                     {str(
                                         t?.find_tutors?.label_area,
                                         'Area / Location',
@@ -652,13 +652,13 @@ export default function FindTutors({
                                         'e.g. Dhanmondi, Mirpur...',
                                     )}
                                     icon={
-                                        <MapPin className="h-4 w-4 text-slate-400" />
+                                        <MapPin className="h-4 w-4 text-ink-400" />
                                     }
-                                    className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 text-sm text-slate-900 focus:border-brand-600 focus:ring-brand-600"
+                                    className="w-full rounded-xl border border-ink-300 py-2.5 pl-10 text-sm text-ink-900 focus:border-brand-600 focus:ring-brand-600"
                                 />
                             </div>
                             <div>
-                                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                <label className="mb-2 block text-sm font-semibold text-ink-700">
                                     {str(
                                         t?.find_tutors?.label_university,
                                         'University / Institution',
@@ -693,18 +693,18 @@ export default function FindTutors({
                                 />
                             </div>
                             <div>
-                                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                <label className="mb-2 block text-sm font-semibold text-ink-700">
                                     Class
                                 </label>
                                 <div className="relative">
-                                    <BookOpen className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                    <BookOpen className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-400" />
                                     <select
                                         value={classLevel}
                                         onChange={(e) => {
                                             setClassLevel(e.target.value);
                                             setAcademicGroup('');
                                         }}
-                                        className="w-full appearance-none rounded-xl border border-slate-300 bg-white py-2.5 pl-10 text-sm text-slate-900 focus:border-brand-600 focus:ring-brand-600"
+                                        className="w-full appearance-none rounded-xl border border-ink-300 bg-white py-2.5 pl-10 text-sm text-ink-900 focus:border-brand-600 focus:ring-brand-600"
                                     >
                                         <option value="">Any Class</option>
                                         {CLASS_OPTIONS.map((o) => (
@@ -720,17 +720,17 @@ export default function FindTutors({
                             </div>
                             {NEEDS_GROUP.includes(classLevel) && (
                                 <div>
-                                    <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                    <label className="mb-2 block text-sm font-semibold text-ink-700">
                                         Academic Group
                                     </label>
                                     <div className="relative">
-                                        <BookOpen className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                        <BookOpen className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-400" />
                                         <select
                                             value={academicGroup}
                                             onChange={(e) =>
                                                 setAcademicGroup(e.target.value)
                                             }
-                                            className="w-full appearance-none rounded-xl border border-slate-300 bg-white py-2.5 pl-10 text-sm text-slate-900 focus:border-brand-600 focus:ring-brand-600"
+                                            className="w-full appearance-none rounded-xl border border-ink-300 bg-white py-2.5 pl-10 text-sm text-ink-900 focus:border-brand-600 focus:ring-brand-600"
                                         >
                                             <option value="">Any Group</option>
                                             <option value="science">
@@ -745,20 +745,20 @@ export default function FindTutors({
                                 </div>
                             )}
                             <div>
-                                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                <label className="mb-2 block text-sm font-semibold text-ink-700">
                                     {str(
                                         t?.find_tutors?.label_gender,
                                         'Tutor Gender Preference',
                                     )}
                                 </label>
                                 <div className="relative">
-                                    <User className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                    <User className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-400" />
                                     <select
                                         value={gender}
                                         onChange={(e) =>
                                             setGender(e.target.value)
                                         }
-                                        className="w-full appearance-none rounded-xl border border-slate-300 bg-white py-2.5 pl-10 text-sm text-slate-900 focus:border-brand-600 focus:ring-brand-600"
+                                        className="w-full appearance-none rounded-xl border border-ink-300 bg-white py-2.5 pl-10 text-sm text-ink-900 focus:border-brand-600 focus:ring-brand-600"
                                     >
                                         <option value="any">
                                             {str(
@@ -806,7 +806,7 @@ export default function FindTutors({
                                         !filters.university &&
                                         filters.gender === 'any'
                                     }
-                                    className="rounded-xl bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="rounded-xl bg-ink-100 px-4 py-3 text-sm font-semibold text-ink-600 transition hover:bg-ink-200 disabled:cursor-not-allowed disabled:opacity-40"
                                 >
                                     {str(t?.find_tutors?.clear_all, 'Reset')}
                                 </button>
@@ -819,7 +819,7 @@ export default function FindTutors({
                     {personalized && (
                         <div className="mb-5 flex items-center gap-2">
                             <Sparkles className="h-5 w-5 text-brand-700" />
-                            <h2 className="text-lg font-bold text-slate-900">
+                            <h2 className="text-lg font-bold text-ink-900">
                                 {str(
                                     t?.find_tutors?.recommended_heading,
                                     'Recommended for you',
@@ -829,7 +829,7 @@ export default function FindTutors({
                     )}
 
                     {showPostNudge && (
-                        <div className="mb-5 flex items-center gap-2 rounded-xl border border-brand-100 bg-brand-50/60 px-4 py-3 text-sm text-slate-600">
+                        <div className="mb-5 flex items-center gap-2 rounded-xl border border-brand-100 bg-brand-50/60 px-4 py-3 text-sm text-ink-600">
                             <Sparkles className="h-4 w-4 shrink-0 text-brand-600" />
                             <span>
                                 {str(
@@ -845,7 +845,7 @@ export default function FindTutors({
                         filters.university ||
                         filters.gender !== 'any') && (
                         <div className="mb-6 flex flex-wrap items-center gap-2 text-sm">
-                            <span className="text-slate-500">
+                            <span className="text-ink-500">
                                 {str(
                                     t?.find_tutors?.showing_results_for,
                                     'Showing results for:',
@@ -885,17 +885,17 @@ export default function FindTutors({
                     )}
 
                     {tutors.data.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-200 bg-white py-24 text-center">
-                            <div className="mb-5 rounded-full border border-slate-100 bg-slate-50 p-5 shadow-sm">
-                                <Search className="h-8 w-8 text-slate-400" />
+                        <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-ink-200 bg-white py-24 text-center">
+                            <div className="mb-5 rounded-full border border-ink-100 bg-ink-50 p-5 shadow-sm">
+                                <Search className="h-8 w-8 text-ink-400" />
                             </div>
-                            <h3 className="text-xl font-bold text-slate-900">
+                            <h3 className="text-xl font-bold text-ink-900">
                                 {str(
                                     t?.find_tutors?.no_tutors_title,
                                     'No tutors found',
                                 )}
                             </h3>
-                            <p className="mt-2 max-w-sm text-slate-600">
+                            <p className="mt-2 max-w-sm text-ink-600">
                                 {str(
                                     t?.find_tutors?.no_tutors_body,
                                     "We couldn't find any tutors matching your exact criteria. Try broadening your search filters.",
@@ -926,7 +926,7 @@ export default function FindTutors({
 
                     {tutors.last_page > 1 && (
                         <div className="mt-12 flex justify-center">
-                            <div className="inline-flex overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                            <div className="inline-flex overflow-hidden rounded-xl border border-ink-200 bg-white shadow-sm">
                                 {tutors.links.map((link, i) => {
                                     const isLast =
                                         i === tutors.links.length - 1;
@@ -935,7 +935,7 @@ export default function FindTutors({
                                         return (
                                             <span
                                                 key={i}
-                                                className={`border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-400 ${!isLast ? 'border-r' : ''}`}
+                                                className={`border-ink-200 bg-ink-50 px-4 py-2 text-sm font-medium text-ink-400 ${!isLast ? 'border-r' : ''}`}
                                                 dangerouslySetInnerHTML={{
                                                     __html: link.label,
                                                 }}
@@ -954,7 +954,7 @@ export default function FindTutors({
                                                         setIsFiltering(false),
                                                 });
                                             }}
-                                            className={`cursor-pointer px-4 py-2 text-sm font-medium transition-colors ${link.active ? 'bg-brand-700 text-white' : 'text-slate-600 hover:bg-slate-50 hover:text-brand-700'} ${!isLast ? 'border-r border-slate-200' : ''}`}
+                                            className={`cursor-pointer px-4 py-2 text-sm font-medium transition-colors ${link.active ? 'bg-brand-700 text-white' : 'text-ink-600 hover:bg-ink-50 hover:text-brand-700'} ${!isLast ? 'border-r border-ink-200' : ''}`}
                                             dangerouslySetInnerHTML={{
                                                 __html: link.label,
                                             }}
@@ -1075,27 +1075,27 @@ export default function FindTutors({
                             <div className="min-w-0 space-y-6 p-6 sm:p-8">
                                 {selectedTutor.tutor_profile.bio && (
                                     <section>
-                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-slate-500 uppercase">
+                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-ink-500 uppercase">
                                             {str(
                                                 t?.find_tutors?.modal_about,
                                                 'About',
                                             )}
                                         </h3>
-                                        <p className="mt-2 text-sm leading-7 text-slate-700">
+                                        <p className="mt-2 text-sm leading-7 text-ink-700">
                                             {selectedTutor.tutor_profile.bio}
                                         </p>
                                     </section>
                                 )}
 
-                                <section className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
-                                    <h3 className="text-xs font-extrabold tracking-[0.16em] text-slate-500 uppercase">
+                                <section className="rounded-2xl border border-ink-200 bg-ink-50/60 p-5">
+                                    <h3 className="text-xs font-extrabold tracking-[0.16em] text-ink-500 uppercase">
                                         {str(
                                             t?.find_tutors?.modal_education,
                                             'Education',
                                         )}
                                     </h3>
                                     <p
-                                        className="mt-2 text-lg leading-7 font-bold text-slate-900"
+                                        className="mt-2 text-lg leading-7 font-bold text-ink-900"
                                         title={
                                             selectedTutor.tutor_profile
                                                 .university?.name ||
@@ -1115,7 +1115,7 @@ export default function FindTutors({
                                             )}
                                     </p>
                                     {selectedTutor.tutor_profile.department && (
-                                        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-slate-600">
+                                        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-ink-600">
                                             <span
                                                 className="inline-flex items-center gap-1.5"
                                                 title={
@@ -1123,14 +1123,14 @@ export default function FindTutors({
                                                         .department
                                                 }
                                             >
-                                                <BookMarked className="h-3.5 w-3.5 text-slate-500" />
+                                                <BookMarked className="h-3.5 w-3.5 text-ink-500" />
                                                 {
                                                     selectedTutor.tutor_profile
                                                         .department
                                                 }
                                             </span>
                                             <span className="inline-flex items-center gap-1.5">
-                                                <CalendarDays className="h-3.5 w-3.5 text-slate-500" />
+                                                <CalendarDays className="h-3.5 w-3.5 text-ink-500" />
                                                 {isGraduated(
                                                     selectedTutor.tutor_profile
                                                         .academic_year,
@@ -1154,17 +1154,17 @@ export default function FindTutors({
 
                                 {selectedTutor.tutor_profile.occupation ===
                                     'employed' && (
-                                    <section className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
-                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-slate-500 uppercase">
+                                    <section className="rounded-2xl border border-ink-200 bg-ink-50/60 p-5">
+                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-ink-500 uppercase">
                                             {str(
                                                 t?.find_tutors
                                                     ?.modal_employment,
                                                 'Employment',
                                             )}
                                         </h3>
-                                        <div className="mt-2 space-y-1.5 text-sm font-semibold text-slate-800">
+                                        <div className="mt-2 space-y-1.5 text-sm font-semibold text-ink-800">
                                             <p className="flex items-start gap-2 leading-snug">
-                                                <User className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" />
+                                                <User className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-500" />
                                                 <span>
                                                     {selectedTutor.tutor_profile
                                                         .job_title ||
@@ -1172,7 +1172,7 @@ export default function FindTutors({
                                                 </span>
                                             </p>
                                             <p className="flex items-start gap-2 leading-snug">
-                                                <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" />
+                                                <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-500" />
                                                 <span>
                                                     {selectedTutor.tutor_profile
                                                         .job_organization ||
@@ -1189,8 +1189,8 @@ export default function FindTutors({
 
                                 {selectedTutor.tutor_profile.preferred_locations
                                     .length > 0 && (
-                                    <section className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
-                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-slate-500 uppercase">
+                                    <section className="rounded-2xl border border-ink-200 bg-ink-50/60 p-5">
+                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-ink-500 uppercase">
                                             {str(
                                                 t?.find_tutors?.modal_locations,
                                                 'Preferred Locations',
@@ -1213,8 +1213,8 @@ export default function FindTutors({
                                 )}
 
                                 <div className="space-y-6">
-                                    <section className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
-                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-slate-500 uppercase">
+                                    <section className="rounded-2xl border border-ink-200 bg-ink-50/60 p-5">
+                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-ink-500 uppercase">
                                             {str(
                                                 t?.find_tutors?.modal_subjects,
                                                 'Subjects',
@@ -1233,8 +1233,8 @@ export default function FindTutors({
                                             )}
                                         </div>
                                     </section>
-                                    <section className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
-                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-slate-500 uppercase">
+                                    <section className="rounded-2xl border border-ink-200 bg-ink-50/60 p-5">
+                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-ink-500 uppercase">
                                             {str(
                                                 t?.find_tutors?.modal_levels,
                                                 'Class Levels',
@@ -1255,7 +1255,7 @@ export default function FindTutors({
                                                     ),
                                                 )
                                             ) : (
-                                                <p className="text-sm text-slate-500">
+                                                <p className="text-sm text-ink-500">
                                                     {str(
                                                         t?.find_tutors
                                                             ?.modal_not_specified,
@@ -1265,8 +1265,8 @@ export default function FindTutors({
                                             )}
                                         </div>
                                     </section>
-                                    <section className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
-                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-slate-500 uppercase">
+                                    <section className="rounded-2xl border border-ink-200 bg-ink-50/60 p-5">
+                                        <h3 className="text-xs font-extrabold tracking-[0.16em] text-ink-500 uppercase">
                                             {str(
                                                 t?.find_tutors?.modal_groups,
                                                 'Groups',
@@ -1287,7 +1287,7 @@ export default function FindTutors({
                                                     ),
                                                 )
                                             ) : (
-                                                <p className="text-sm text-slate-500">
+                                                <p className="text-sm text-ink-500">
                                                     {str(
                                                         t?.find_tutors
                                                             ?.modal_not_specified,
@@ -1301,11 +1301,11 @@ export default function FindTutors({
                             </div>
                         </div>
 
-                        <div className="flex flex-col gap-3 border-t border-slate-200 bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex flex-col gap-3 border-t border-ink-200 bg-white px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
                             {auth?.user?.role === 'guardian' ? (
                                 <span className="hidden sm:block" />
                             ) : (
-                                <p className="text-sm text-slate-500">
+                                <p className="text-sm text-ink-500">
                                     Log in as a guardian to request this tutor.
                                 </p>
                             )}
@@ -1339,13 +1339,13 @@ export default function FindTutors({
             >
                 {selectedTutor && (
                     <DialogContent className="w-[94vw] max-w-2xl rounded-2xl bg-white p-0 shadow-2xl sm:max-w-2xl sm:rounded-[1.25rem]">
-                        <DialogHeader className="border-b border-slate-200 px-6 py-4">
-                            <DialogTitle className="text-lg font-bold text-slate-900">
+                        <DialogHeader className="border-b border-ink-200 px-6 py-4">
+                            <DialogTitle className="text-lg font-bold text-ink-900">
                                 Request Tutor
                             </DialogTitle>
-                            <DialogDescription className="text-sm text-slate-500">
+                            <DialogDescription className="text-sm text-ink-500">
                                 Requesting{' '}
-                                <span className="font-semibold text-slate-700">
+                                <span className="font-semibold text-ink-700">
                                     {selectedTutor.name}
                                 </span>
                             </DialogDescription>
@@ -1354,12 +1354,12 @@ export default function FindTutors({
                         <div className="max-h-[70vh] space-y-6 overflow-y-auto px-6 py-5">
                             {/* Location */}
                             <div>
-                                <p className="mb-3 text-xs font-extrabold tracking-[0.14em] text-slate-500 uppercase">
+                                <p className="mb-3 text-xs font-extrabold tracking-[0.14em] text-ink-500 uppercase">
                                     Location
                                 </p>
                                 <div className="grid gap-3 sm:grid-cols-3">
                                     <div className="space-y-1">
-                                        <label className="text-sm font-medium text-slate-700">
+                                        <label className="text-sm font-medium text-ink-700">
                                             Division
                                         </label>
                                         <select
@@ -1373,7 +1373,7 @@ export default function FindTutors({
                                                 clearError('division_id');
                                                 clearError('district_id');
                                             }}
-                                            className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 ${formErrors.division_id ? 'border-danger' : 'border-slate-300'}`}
+                                            className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 ${formErrors.division_id ? 'border-danger' : 'border-ink-300'}`}
                                         >
                                             <option value={0}>
                                                 Any division
@@ -1391,7 +1391,7 @@ export default function FindTutors({
                                         )}
                                     </div>
                                     <div className="space-y-1">
-                                        <label className="text-sm font-medium text-slate-700">
+                                        <label className="text-sm font-medium text-ink-700">
                                             District
                                         </label>
                                         <select
@@ -1404,7 +1404,7 @@ export default function FindTutors({
                                                 clearError('district_id');
                                             }}
                                             disabled={!divisionId}
-                                            className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 disabled:opacity-60 ${formErrors.district_id ? 'border-danger' : 'border-slate-300'}`}
+                                            className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 disabled:opacity-60 ${formErrors.district_id ? 'border-danger' : 'border-ink-300'}`}
                                         >
                                             <option value={0}>
                                                 {divisionId
@@ -1424,7 +1424,7 @@ export default function FindTutors({
                                         )}
                                     </div>
                                     <div className="space-y-1">
-                                        <label className="text-sm font-medium text-slate-700">
+                                        <label className="text-sm font-medium text-ink-700">
                                             Area
                                         </label>
                                         <ReactSelect
@@ -1471,7 +1471,7 @@ export default function FindTutors({
                             {/* Students */}
                             <div>
                                 <div className="mb-3 flex items-center justify-between">
-                                    <p className="text-xs font-extrabold tracking-[0.14em] text-slate-500 uppercase">
+                                    <p className="text-xs font-extrabold tracking-[0.14em] text-ink-500 uppercase">
                                         {students.length > 1
                                             ? 'Students'
                                             : 'Student'}
@@ -1490,11 +1490,11 @@ export default function FindTutors({
                                     {students.map((student, index) => (
                                         <div
                                             key={index}
-                                            className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4"
+                                            className="space-y-3 rounded-xl border border-ink-200 bg-ink-50 p-4"
                                         >
                                             {students.length > 1 && (
                                                 <div className="flex items-center justify-between">
-                                                    <span className="text-xs font-semibold text-slate-500">
+                                                    <span className="text-xs font-semibold text-ink-500">
                                                         Student {index + 1}
                                                     </span>
                                                     <button
@@ -1502,7 +1502,7 @@ export default function FindTutors({
                                                         onClick={() =>
                                                             removeStudent(index)
                                                         }
-                                                        className="text-slate-400 transition hover:text-danger"
+                                                        className="text-ink-400 transition hover:text-danger"
                                                         aria-label="Remove student"
                                                     >
                                                         <Trash2 className="h-4 w-4" />
@@ -1511,7 +1511,7 @@ export default function FindTutors({
                                             )}
                                             <div className="grid gap-3 sm:grid-cols-2">
                                                 <div className="space-y-1">
-                                                    <label className="text-sm font-medium text-slate-700">
+                                                    <label className="text-sm font-medium text-ink-700">
                                                         Class Level{' '}
                                                         <span className="text-danger">
                                                             *
@@ -1539,7 +1539,7 @@ export default function FindTutors({
                                                                 `students.${index}.academic_group`,
                                                             );
                                                         }}
-                                                        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 ${formErrors[`students.${index}.class_level`] ? 'border-danger' : 'border-slate-300'}`}
+                                                        className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 ${formErrors[`students.${index}.class_level`] ? 'border-danger' : 'border-ink-300'}`}
                                                     >
                                                         <option value="">
                                                             Select class
@@ -1575,7 +1575,7 @@ export default function FindTutors({
                                                     student.class_level,
                                                 ) && (
                                                     <div className="space-y-1">
-                                                        <label className="text-sm font-medium text-slate-700">
+                                                        <label className="text-sm font-medium text-ink-700">
                                                             Academic Group{' '}
                                                             <span className="text-danger">
                                                                 *
@@ -1599,7 +1599,7 @@ export default function FindTutors({
                                                                     `students.${index}.academic_group`,
                                                                 );
                                                             }}
-                                                            className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 ${formErrors[`students.${index}.academic_group`] ? 'border-danger' : 'border-slate-300'}`}
+                                                            className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 ${formErrors[`students.${index}.academic_group`] ? 'border-danger' : 'border-ink-300'}`}
                                                         >
                                                             <option value="">
                                                                 Select group
@@ -1629,7 +1629,7 @@ export default function FindTutors({
                                                 )}
                                             </div>
                                             <div className="space-y-1">
-                                                <label className="text-sm font-medium text-slate-700">
+                                                <label className="text-sm font-medium text-ink-700">
                                                     Message
                                                 </label>
                                                 <textarea
@@ -1644,7 +1644,7 @@ export default function FindTutors({
                                                         );
                                                     }}
                                                     rows={3}
-                                                    className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 ${formErrors[`students.${index}.message`] ? 'border-danger' : 'border-slate-300'}`}
+                                                    className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-brand-600 ${formErrors[`students.${index}.message`] ? 'border-danger' : 'border-ink-300'}`}
                                                     placeholder="Any specific requirements for this student..."
                                                 />
                                                 {formErrors[
@@ -1665,7 +1665,7 @@ export default function FindTutors({
                             </div>
                         </div>
 
-                        <div className="flex justify-end gap-3 border-t border-slate-200 px-6 py-4">
+                        <div className="flex justify-end gap-3 border-t border-ink-200 px-6 py-4">
                             <Button
                                 type="button"
                                 variant="outline"

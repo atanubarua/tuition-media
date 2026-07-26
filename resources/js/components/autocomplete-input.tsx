@@ -106,12 +106,12 @@ export default function AutocompleteInput({
                 className={className}
             />
             {show && (
-                <ul className="absolute top-full left-0 z-50 mt-1 w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
+                <ul className="absolute top-full left-0 z-50 mt-1 w-full overflow-hidden rounded-xl border border-ink-200 bg-white shadow-lg">
                     {suggestions.map((item, i) => (
                         <li
                             key={i}
                             onMouseDown={() => select(item)}
-                            className={`cursor-pointer px-4 py-2.5 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700 ${i === activeIndex ? 'bg-brand-50 text-brand-700' : ''}`}
+                            className={`cursor-pointer px-4 py-2.5 text-sm text-ink-700 hover:bg-brand-50 hover:text-brand-700 ${i === activeIndex ? 'bg-brand-50 text-brand-700' : ''}`}
                         >
                             {mapLabel(item)}
                         </li>

@@ -35,7 +35,7 @@ export default function PublicFooter({
     );
 
     return (
-        <footer className="bg-slate-900 py-8 text-slate-400">
+        <footer className="bg-ink-900 py-8 text-ink-400">
             <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 md:flex-row">
                 <div className="flex items-center gap-3 text-white">
                     <AppLogoIcon className="h-10 w-10 shrink-0 rounded-xl" />

@@ -14,7 +14,7 @@ const STATUS_STYLES: Record<string, string> = {
     shortlisted: 'bg-brand-100 text-brand-800',
     hired: 'bg-green-100 text-green-700',
     rejected: 'bg-red-100 text-red-700',
-    draft: 'bg-slate-100 text-slate-700',
+    draft: 'bg-ink-100 text-ink-700',
     published: 'bg-emerald-100 text-emerald-700',
 };
 

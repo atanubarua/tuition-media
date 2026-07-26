@@ -31,7 +31,7 @@ type Props = {
 };
 
 const STATUS_STYLES: Record<string, string> = {
-    draft: 'bg-slate-100 text-slate-700 border-slate-200',
+    draft: 'bg-ink-100 text-ink-700 border-ink-200',
     published: 'bg-sky-100 text-sky-700 border-sky-200',
     shortlisted: 'bg-amber-100 text-amber-700 border-amber-200',
     assigned: 'bg-indigo-100 text-indigo-700 border-indigo-200',

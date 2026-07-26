@@ -40,7 +40,7 @@ type Post = {
 };
 
 const STATUS_STYLES: Record<string, string> = {
-    draft: 'bg-slate-100 text-slate-700 border-slate-200',
+    draft: 'bg-ink-100 text-ink-700 border-ink-200',
     published: 'bg-sky-100 text-sky-700 border-sky-200',
     shortlisted: 'bg-amber-100 text-amber-700 border-amber-200',
     assigned: 'bg-indigo-100 text-indigo-700 border-indigo-200',
@@ -53,7 +53,7 @@ const APP_STATUS_STYLES: Record<string, string> = {
     pending: 'bg-yellow-100 text-yellow-700',
     shortlisted: 'bg-brand-100 text-brand-800',
     interested: 'bg-emerald-100 text-emerald-700',
-    not_interested: 'bg-slate-100 text-slate-600',
+    not_interested: 'bg-ink-100 text-ink-600',
     rejected: 'bg-red-100 text-red-700',
     hired: 'bg-green-100 text-green-700',
 };

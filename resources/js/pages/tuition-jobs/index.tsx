@@ -206,10 +206,10 @@ function TuitionCard({
     return (
         <Link
             href={`/tuition-posts/${post.id}`}
-            className="group flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-md"
+            className="group flex flex-col gap-4 rounded-2xl border border-ink-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-md"
         >
             <div className="flex items-start justify-between gap-3">
-                <h3 className="line-clamp-2 leading-snug font-bold text-slate-900 transition-colors group-hover:text-brand-800">
+                <h3 className="line-clamp-2 leading-snug font-bold text-ink-900 transition-colors group-hover:text-brand-800">
                     {post.title ||
                         replaceVars(
                             str(
@@ -248,7 +248,7 @@ function TuitionCard({
                                       )
                                     : str(t?.tuition_jobs?.save, 'Save job')
                             }
-                            className="rounded-full p-1.5 text-slate-400 transition hover:bg-saved-surface hover:text-saved"
+                            className="rounded-full p-1.5 text-ink-400 transition hover:bg-saved-surface hover:text-saved"
                         >
                             <Heart
                                 className={`h-5 w-5 ${saved ? 'fill-saved text-saved' : ''}`}
@@ -282,7 +282,7 @@ function TuitionCard({
                     </span>
                 ))}
                 {allSubjects.length > 3 && (
-                    <span className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                    <span className="rounded-md border border-ink-200 bg-ink-100 px-2.5 py-1 text-xs font-medium text-ink-600">
                         {replaceVars(
                             str(t?.tuition_jobs?.more_count, '+:count more'),
                             { count: allSubjects.length - 3 },
@@ -302,7 +302,7 @@ function TuitionCard({
                         </span>
                     ))}
                     {classLevels.length > 3 && (
-                        <span className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                        <span className="rounded-md border border-ink-200 bg-ink-100 px-2.5 py-1 text-xs font-medium text-ink-600">
                             {replaceVars(
                                 str(
                                     t?.tuition_jobs?.more_count,
@@ -315,19 +315,19 @@ function TuitionCard({
                 </div>
             )}
 
-            <div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 border-t border-slate-100 pt-4 text-sm text-slate-500">
+            <div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 border-t border-ink-100 pt-4 text-sm text-ink-500">
                 <div className="flex w-full items-center gap-1.5 sm:w-auto">
-                    <MapPin className="h-4 w-4 text-slate-400" />
+                    <MapPin className="h-4 w-4 text-ink-400" />
                     <span className="truncate">
                         {post.subdistrict_name}, {post.district_name}
                     </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                    <GraduationCap className="h-4 w-4 text-slate-400" />
+                    <GraduationCap className="h-4 w-4 text-ink-400" />
                     <span className="truncate">{levels.join(', ')}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                    <Calendar className="h-4 w-4 text-slate-400" />
+                    <Calendar className="h-4 w-4 text-ink-400" />
                     <span>
                         {replaceVars(
                             str(t?.tuition_jobs?.days_week, ':count d/wk'),
@@ -337,7 +337,7 @@ function TuitionCard({
                 </div>
                 {post.tutor_gender_preference !== 'any' && (
                     <div className="flex items-center gap-1.5">
-                        <User className="h-4 w-4 text-slate-400" />
+                        <User className="h-4 w-4 text-ink-400" />
                         <span className="capitalize">
                             {replaceVars(
                                 str(
@@ -350,7 +350,7 @@ function TuitionCard({
                     </div>
                 )}
                 {post.published_at && (
-                    <div className="flex items-center gap-1.5 text-slate-400">
+                    <div className="flex items-center gap-1.5 text-ink-400">
                         <Clock className="h-4 w-4" />
                         <span>{timeAgo(post.published_at, t)}</span>
                     </div>
@@ -620,7 +620,7 @@ export default function TuitionJobsPage({
     );
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900">
+        <div className="min-h-screen bg-ink-50 text-ink-900">
             <Head
                 title={str(
                     t?.tuition_jobs?.page_title,
@@ -629,9 +629,9 @@ export default function TuitionJobsPage({
             />
             {isFiltering && (
                 <div className="fixed inset-0 z-[90] flex items-center justify-center bg-white/75 backdrop-blur-sm">
-                    <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-lg">
+                    <div className="flex items-center gap-3 rounded-xl border border-ink-200 bg-white px-5 py-4 shadow-lg">
                         <Loader2 className="h-5 w-5 animate-spin text-brand-700" />
-                        <p className="text-sm font-semibold text-slate-700">
+                        <p className="text-sm font-semibold text-ink-700">
                             {str(
                                 t?.tuition_jobs?.applying_filters,
                                 'Applying filters...',
@@ -642,12 +642,12 @@ export default function TuitionJobsPage({
             )}
             <PublicNavbar canRegister={canRegister} active="tuition-jobs" />
 
-            <div className="border-b border-slate-200 bg-white pt-8 pb-7">
+            <div className="border-b border-ink-200 bg-white pt-8 pb-7">
                 <div className="mx-auto max-w-7xl px-4 lg:px-8">
-                    <h1 className="text-2xl font-extrabold text-slate-900 md:text-3xl">
+                    <h1 className="text-2xl font-extrabold text-ink-900 md:text-3xl">
                         {str(t?.tuition_jobs?.heading, 'All Tuition Jobs')}
                     </h1>
-                    <p className="mt-2 text-base text-slate-600">
+                    <p className="mt-2 text-base text-ink-600">
                         {str(
                             t?.tuition_jobs?.subheading,
                             'Browse all available tuition posts with tutor-focused filters.',
@@ -661,11 +661,11 @@ export default function TuitionJobsPage({
                     <aside className="w-full shrink-0 lg:w-72">
                         <form
                             onSubmit={onSubmit}
-                            className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                            className="sticky top-24 rounded-2xl border border-ink-200 bg-white p-6 shadow-sm"
                         >
-                            <div className="mb-6 flex items-center gap-2 border-b border-slate-100 pb-4">
+                            <div className="mb-6 flex items-center gap-2 border-b border-ink-100 pb-4">
                                 <Filter className="h-5 w-5 text-brand-700" />
-                                <h2 className="text-lg font-bold text-slate-900">
+                                <h2 className="text-lg font-bold text-ink-900">
                                     {str(
                                         t?.tuition_jobs?.filter_heading,
                                         'Filter Tuition Jobs',
@@ -675,7 +675,7 @@ export default function TuitionJobsPage({
 
                             <div className="space-y-5">
                                 <div>
-                                    <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                    <label className="mb-2 block text-sm font-semibold text-ink-700">
                                         {str(
                                             t?.tuition_jobs?.label_location,
                                             'Area / Location',
@@ -695,22 +695,22 @@ export default function TuitionJobsPage({
                                             'Area or District...',
                                         )}
                                         icon={
-                                            <MapPin className="h-4 w-4 text-slate-400" />
+                                            <MapPin className="h-4 w-4 text-ink-400" />
                                         }
-                                        className="w-full min-w-0 rounded-xl border border-slate-300 px-4 py-2.5 pl-10 text-sm"
+                                        className="w-full min-w-0 rounded-xl border border-ink-300 px-4 py-2.5 pl-10 text-sm"
                                     />
                                 </div>
 
-                                <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                                <div className="space-y-4 rounded-xl border border-ink-200 bg-ink-50/60 p-4">
                                     <div>
-                                        <h3 className="text-sm font-bold text-slate-800">
+                                        <h3 className="text-sm font-bold text-ink-800">
                                             {str(
                                                 t?.tuition_jobs
                                                     ?.student_level_heading,
                                                 'Student Level',
                                             )}
                                         </h3>
-                                        <p className="mt-0.5 text-xs text-slate-500">
+                                        <p className="mt-0.5 text-xs text-ink-500">
                                             {str(
                                                 t?.tuition_jobs
                                                     ?.student_level_hint,
@@ -720,7 +720,7 @@ export default function TuitionJobsPage({
                                     </div>
 
                                     <div>
-                                        <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                        <label className="mb-2 block text-sm font-semibold text-ink-700">
                                             {str(
                                                 t?.tuition_jobs?.label_level,
                                                 'Academic Level',
@@ -731,7 +731,7 @@ export default function TuitionJobsPage({
                                             onChange={(e) =>
                                                 onLevelChange(e.target.value)
                                             }
-                                            className="w-full min-w-0 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm"
+                                            className="w-full min-w-0 rounded-xl border border-ink-300 bg-white px-4 py-2.5 text-sm"
                                         >
                                             <option value="">
                                                 {str(
@@ -758,14 +758,14 @@ export default function TuitionJobsPage({
                                     </div>
 
                                     <div>
-                                        <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                        <label className="mb-2 block text-sm font-semibold text-ink-700">
                                             {str(
                                                 t?.tuition_jobs?.label_class,
                                                 'Class',
                                             )}
                                         </label>
                                         <div className="relative">
-                                            <GraduationCap className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                            <GraduationCap className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-400" />
                                             <select
                                                 value={classLevel}
                                                 onChange={(e) =>
@@ -774,7 +774,7 @@ export default function TuitionJobsPage({
                                                     )
                                                 }
                                                 disabled={classDisabled}
-                                                className="w-full min-w-0 appearance-none rounded-xl border border-slate-300 bg-white px-4 py-2.5 pr-10 pl-10 text-sm disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
+                                                className="w-full min-w-0 appearance-none rounded-xl border border-ink-300 bg-white px-4 py-2.5 pr-10 pl-10 text-sm disabled:cursor-not-allowed disabled:bg-ink-100 disabled:text-ink-400"
                                             >
                                                 <option value="">
                                                     {str(
@@ -794,19 +794,19 @@ export default function TuitionJobsPage({
                                                     ),
                                                 )}
                                             </select>
-                                            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-ink-400" />
                                         </div>
                                     </div>
 
                                     <div>
-                                        <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                        <label className="mb-2 block text-sm font-semibold text-ink-700">
                                             {str(
                                                 t?.tuition_jobs?.label_group,
                                                 'Academic Group',
                                             )}
                                         </label>
                                         <div className="relative">
-                                            <BookOpen className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                            <BookOpen className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-400" />
                                             <select
                                                 value={academicGroup}
                                                 onChange={(e) =>
@@ -815,7 +815,7 @@ export default function TuitionJobsPage({
                                                     )
                                                 }
                                                 disabled={!shouldShowGroup}
-                                                className="w-full min-w-0 appearance-none rounded-xl border border-slate-300 bg-white px-4 py-2.5 pr-10 pl-10 text-sm disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
+                                                className="w-full min-w-0 appearance-none rounded-xl border border-ink-300 bg-white px-4 py-2.5 pr-10 pl-10 text-sm disabled:cursor-not-allowed disabled:bg-ink-100 disabled:text-ink-400"
                                             >
                                                 <option value="">
                                                     {shouldShowGroup
@@ -839,13 +839,13 @@ export default function TuitionJobsPage({
                                                     </option>
                                                 ))}
                                             </select>
-                                            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                                            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-ink-400" />
                                         </div>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                    <label className="mb-2 block text-sm font-semibold text-ink-700">
                                         {str(
                                             t?.tuition_jobs?.label_gender,
                                             'Tutor Gender Preference',
@@ -856,7 +856,7 @@ export default function TuitionJobsPage({
                                         onChange={(e) =>
                                             setGender(e.target.value)
                                         }
-                                        className="w-full min-w-0 rounded-xl border border-slate-300 px-4 py-2.5 text-sm"
+                                        className="w-full min-w-0 rounded-xl border border-ink-300 px-4 py-2.5 text-sm"
                                     >
                                         <option value="any">
                                             {str(
@@ -880,7 +880,7 @@ export default function TuitionJobsPage({
                                 </div>
 
                                 <div>
-                                    <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                    <label className="mb-2 block text-sm font-semibold text-ink-700">
                                         {str(
                                             t?.tuition_jobs?.label_min_salary,
                                             'Minimum Budget',
@@ -898,12 +898,12 @@ export default function TuitionJobsPage({
                                         )}
                                         type="number"
                                         min={0}
-                                        className="w-full min-w-0 rounded-xl border border-slate-300 px-4 py-2.5 text-sm"
+                                        className="w-full min-w-0 rounded-xl border border-ink-300 px-4 py-2.5 text-sm"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="mb-2 block text-sm font-semibold text-slate-700">
+                                    <label className="mb-2 block text-sm font-semibold text-ink-700">
                                         {str(
                                             t?.tuition_jobs?.label_max_days,
                                             'Max Days / Week',
@@ -922,7 +922,7 @@ export default function TuitionJobsPage({
                                         type="number"
                                         min={1}
                                         max={7}
-                                        className="w-full min-w-0 rounded-xl border border-slate-300 px-4 py-2.5 text-sm"
+                                        className="w-full min-w-0 rounded-xl border border-ink-300 px-4 py-2.5 text-sm"
                                     />
                                 </div>
                             </div>
@@ -939,7 +939,7 @@ export default function TuitionJobsPage({
                                     type="button"
                                     onClick={resetFilters}
                                     disabled={!hasActiveFilters}
-                                    className="rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="rounded-xl bg-ink-100 px-4 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ink-200 disabled:cursor-not-allowed disabled:opacity-40"
                                 >
                                     {str(t?.tuition_jobs?.reset, 'Reset')}
                                 </button>
@@ -949,7 +949,7 @@ export default function TuitionJobsPage({
 
                     <main className="min-w-0 flex-1">
                         {tabsAvailable && (
-                            <div className="mb-6 flex gap-1 border-b border-slate-200">
+                            <div className="mb-6 flex gap-1 border-b border-ink-200">
                                 {(
                                     [
                                         [
@@ -976,7 +976,7 @@ export default function TuitionJobsPage({
                                         className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
                                             tab === key
                                                 ? 'border-brand-700 text-brand-800'
-                                                : 'border-transparent text-slate-500 hover:text-slate-800'
+                                                : 'border-transparent text-ink-500 hover:text-ink-800'
                                         }`}
                                     >
                                         {str(label, fallback)}
@@ -987,7 +987,7 @@ export default function TuitionJobsPage({
 
                         {hasActiveFilters && (
                             <div className="mb-5 flex flex-wrap items-center gap-2">
-                                <span className="text-sm text-slate-500">
+                                <span className="text-sm text-ink-500">
                                     {str(
                                         t?.tuition_jobs?.showing_results_for,
                                         'Showing results for:',
@@ -1057,7 +1057,7 @@ export default function TuitionJobsPage({
                             </div>
                         )}
 
-                        <div className="text-sm font-medium text-slate-600">
+                        <div className="text-sm font-medium text-ink-600">
                             {replaceVars(
                                 str(
                                     t?.tuition_jobs?.posts_found,
@@ -1068,15 +1068,15 @@ export default function TuitionJobsPage({
                         </div>
 
                         {posts.data.length === 0 ? (
-                            <div className="mt-6 flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-200 bg-white py-20 text-center">
-                                <div className="mb-5 rounded-full border border-slate-100 bg-slate-50 p-5 shadow-sm">
+                            <div className="mt-6 flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-ink-200 bg-white py-20 text-center">
+                                <div className="mb-5 rounded-full border border-ink-100 bg-ink-50 p-5 shadow-sm">
                                     {tab === 'saved' ? (
-                                        <Heart className="h-8 w-8 text-slate-400" />
+                                        <Heart className="h-8 w-8 text-ink-400" />
                                     ) : (
-                                        <Search className="h-8 w-8 text-slate-400" />
+                                        <Search className="h-8 w-8 text-ink-400" />
                                     )}
                                 </div>
-                                <h3 className="text-xl font-bold text-slate-900">
+                                <h3 className="text-xl font-bold text-ink-900">
                                     {tab === 'saved'
                                         ? str(
                                               t?.tuition_jobs?.saved_empty,
@@ -1087,7 +1087,7 @@ export default function TuitionJobsPage({
                                               'No tuition posts found',
                                           )}
                                 </h3>
-                                <p className="mt-2 max-w-sm text-slate-600">
+                                <p className="mt-2 max-w-sm text-ink-600">
                                     {tab === 'saved'
                                         ? str(
                                               t?.tuition_jobs?.saved_empty_hint,
@@ -1128,7 +1128,7 @@ export default function TuitionJobsPage({
 
                         {posts.last_page > 1 && (
                             <div className="mt-10 flex justify-center">
-                                <div className="inline-flex overflow-hidden rounded-xl border border-slate-200 bg-white">
+                                <div className="inline-flex overflow-hidden rounded-xl border border-ink-200 bg-white">
                                     {posts.links.map((link, i) =>
                                         link.url ? (
                                             <button
@@ -1143,7 +1143,7 @@ export default function TuitionJobsPage({
                                                             ),
                                                     });
                                                 }}
-                                                className={`cursor-pointer px-4 py-2 text-sm ${link.active ? 'bg-brand-700 text-white' : 'text-slate-600 hover:bg-slate-50'}`}
+                                                className={`cursor-pointer px-4 py-2 text-sm ${link.active ? 'bg-brand-700 text-white' : 'text-ink-600 hover:bg-ink-50'}`}
                                                 dangerouslySetInnerHTML={{
                                                     __html: link.label,
                                                 }}
@@ -1151,7 +1151,7 @@ export default function TuitionJobsPage({
                                         ) : (
                                             <span
                                                 key={i}
-                                                className="px-4 py-2 text-sm text-slate-400"
+                                                className="px-4 py-2 text-sm text-ink-400"
                                                 dangerouslySetInnerHTML={{
                                                     __html: link.label,
                                                 }}

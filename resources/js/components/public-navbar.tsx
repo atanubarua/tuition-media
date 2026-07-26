@@ -35,7 +35,7 @@ export default function PublicNavbar({
 
     return (
         <nav
-            className={`${isFixed ? 'fixed top-0 right-0 left-0' : 'sticky top-0'} z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md transition-all`}
+            className={`${isFixed ? 'fixed top-0 right-0 left-0' : 'sticky top-0'} z-50 border-b border-ink-200 bg-white/90 backdrop-blur-md transition-all`}
         >
             <div
                 className={`mx-auto flex ${maxWidthClass} items-center justify-between px-4 py-4 lg:px-8`}
@@ -59,13 +59,13 @@ export default function PublicNavbar({
                     <div className="hidden items-center gap-6 md:flex">
                         <Link
                             href="/find-tutors"
-                            className={`text-sm font-semibold transition ${active === 'find-tutors' ? 'font-bold text-brand-800' : 'text-slate-600 hover:text-brand-700'}`}
+                            className={`text-sm font-semibold transition ${active === 'find-tutors' ? 'font-bold text-brand-800' : 'text-ink-600 hover:text-brand-700'}`}
                         >
                             {nav.find_tutors ?? 'Find Tutors'}
                         </Link>
                         <Link
                             href="/tuition-jobs"
-                            className={`text-sm font-semibold transition ${active === 'tuition-jobs' ? 'font-bold text-brand-800' : 'text-slate-600 hover:text-brand-700'}`}
+                            className={`text-sm font-semibold transition ${active === 'tuition-jobs' ? 'font-bold text-brand-800' : 'text-ink-600 hover:text-brand-700'}`}
                         >
                             {nav.tuition_jobs ?? 'Tuition Jobs'}
                         </Link>
@@ -73,18 +73,18 @@ export default function PublicNavbar({
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-1">
+                    <div className="inline-flex rounded-lg border border-ink-200 bg-ink-50 p-1">
                         <button
                             type="button"
                             onClick={() => switchLanguage('en')}
-                            className={`rounded-md px-2.5 py-1 text-xs font-semibold ${locale === 'en' ? 'bg-white text-brand-800 shadow-sm' : 'text-slate-600'}`}
+                            className={`rounded-md px-2.5 py-1 text-xs font-semibold ${locale === 'en' ? 'bg-white text-brand-800 shadow-sm' : 'text-ink-600'}`}
                         >
                             EN
                         </button>
                         <button
                             type="button"
                             onClick={() => switchLanguage('bn')}
-                            className={`rounded-md px-2.5 py-1 text-xs font-semibold ${locale === 'bn' ? 'bg-white text-brand-800 shadow-sm' : 'text-slate-600'}`}
+                            className={`rounded-md px-2.5 py-1 text-xs font-semibold ${locale === 'bn' ? 'bg-white text-brand-800 shadow-sm' : 'text-ink-600'}`}
                         >
                             বাংলা
                         </button>
@@ -147,7 +147,7 @@ export default function PublicNavbar({
                         <>
                             <Link
                                 href={login()}
-                                className="inline-flex items-center rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                                className="inline-flex items-center rounded-lg px-4 py-2 text-sm font-semibold text-ink-700 transition hover:bg-ink-100 hover:text-ink-900 focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:outline-none"
                             >
                                 {nav.log_in ?? 'Log in'}
                             </Link>
