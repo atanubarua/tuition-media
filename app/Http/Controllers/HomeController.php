@@ -28,6 +28,8 @@ class HomeController extends Controller
         $stats = [
             'total_posts' => TuitionPost::whereIn('status', ['published', 'shortlisted'])->count(),
             'total_tutors' => DB::table('tutor_profiles')->count(),
+            'total_hired' => DB::table('tuition_applications')->where('status', 'hired')->count(),
+            'districts_covered' => DB::table('districts')->count(),
         ];
 
         return Inertia::render('welcome', [
