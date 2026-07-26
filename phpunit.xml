@@ -23,9 +23,18 @@
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
-        <env name="DB_CONNECTION" value="sqlite"/>
-        <env name="DB_DATABASE" value=":memory:"/>
-        <env name="DB_URL" value=""/>
+        <!--
+            DB_* deliberately omitted. It used to pin sqlite/:memory:, which
+            cannot run this schema — several migrations use MySQL-only SQL
+            (e.g. ALTER TABLE ... MODIFY ENUM in
+            2026_05_09_220000_fix_tuition_application_status_enum_values), so
+            every test errored with `near "MODIFY": syntax error`.
+
+            The connection now comes from .env.testing, which points at
+            tuition-media-test. Values set here would override that file,
+            because Dotenv does not overwrite variables PHPUnit has already
+            put into the environment.
+        -->
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>

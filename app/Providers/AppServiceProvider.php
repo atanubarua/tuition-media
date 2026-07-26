@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
+use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -73,6 +75,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Date::use(CarbonImmutable::class);
 
+        $this->guardTestDatabase();
+
         DB::prohibitDestructiveCommands(
             app()->isProduction(),
         );
@@ -85,6 +89,65 @@ class AppServiceProvider extends ServiceProvider
                 ->symbols()
                 ->uncompromised()
             : null,
+        );
+    }
+
+    /**
+     * Refuse to run the test suite against a database that is not a test
+     * database.
+     *
+     * The suite uses RefreshDatabase, which runs migrate:fresh and therefore
+     * drops every table before it starts. If the connection happens to point
+     * at the development database, that data is gone with no warning and no
+     * confirmation prompt.
+     *
+     * This is not hypothetical — `php artisan test --env=local` does exactly
+     * that. The flag makes Laravel load .env instead of the testing
+     * environment, .env points DB_DATABASE at the development database, and
+     * the whole thing is wiped before the first assertion runs. .env.testing
+     * fixes the default path but cannot defend against an explicit --env
+     * override, so this check is the actual backstop.
+     *
+     * The rule is deliberately blunt: while running tests, the database name
+     * must contain "test". Failing loudly on an oddly-named test database is
+     * a far better outcome than silently destroying a real one.
+     *
+     * Detection deliberately does NOT use $app->runningUnitTests(), which is
+     * only a check for APP_ENV === 'testing'. Under --env=local it returns
+     * false while PHPUnit is very much running, which is precisely the case
+     * that needs catching. Checking whether PHPUnit's TestCase is already
+     * loaded (autoload disabled) identifies the test process itself, whatever
+     * the environment claims to be.
+     */
+    protected function guardTestDatabase(): void
+    {
+        $runningTests = class_exists(TestCase::class, false)
+            || defined('PHPUNIT_COMPOSER_INSTALL');
+
+        if (! $runningTests) {
+            return;
+        }
+
+        $connection = config('database.default');
+        $driver = config("database.connections.{$connection}.driver");
+
+        // In-memory sqlite has nothing to lose.
+        if ($driver === 'sqlite' && config("database.connections.{$connection}.database") === ':memory:') {
+            return;
+        }
+
+        $database = (string) config("database.connections.{$connection}.database");
+
+        if (str_contains(strtolower($database), 'test')) {
+            return;
+        }
+
+        throw new RuntimeException(
+            "Refusing to run tests against the database [{$database}] on connection [{$connection}]: "
+            .'the name does not contain "test", so this is probably the development or production database, '
+            .'and the test suite would drop every table in it. '
+            .'Run the suite with an explicit test database instead, for example: '
+            .'DB_DATABASE=tuition-media-test php artisan test'
         );
     }
 }
