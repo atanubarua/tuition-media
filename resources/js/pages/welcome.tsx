@@ -19,6 +19,7 @@ import AutocompleteInput from '@/components/autocomplete-input';
 import PublicFooter from '@/components/public-footer';
 import PublicNavbar from '@/components/public-navbar';
 import { Spinner } from '@/components/ui/spinner';
+import { replaceVars, str } from '@/lib/i18n-helpers';
 import { login, register } from '@/routes';
 
 type Subject = { id: number; name: string };
@@ -54,10 +55,6 @@ type WelcomeProps = {
     translations?: WelcomeTranslations;
 };
 
-function str(value: unknown, fallback = ''): string {
-    return typeof value === 'string' ? value : fallback;
-}
-
 function salaryLabel(post: Post, t: WelcomeTranslations, locale: 'en' | 'bn') {
     const negotiable = str(t?.card?.salary_negotiable, 'Negotiable');
 
@@ -81,13 +78,6 @@ function salaryLabel(post: Post, t: WelcomeTranslations, locale: 'en' | 'bn') {
 
 function levelLabel(level: string, t: WelcomeTranslations) {
     return str(t?.card?.levels?.[level], level);
-}
-
-function replaceVars(template: string, vars: Record<string, string | number>) {
-    return Object.entries(vars).reduce(
-        (result, [key, value]) => result.replace(`:${key}`, String(value)),
-        template,
-    );
 }
 
 function TuitionCard({

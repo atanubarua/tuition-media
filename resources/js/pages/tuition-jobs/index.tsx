@@ -23,6 +23,7 @@ import {
 import AutocompleteInput from '@/components/autocomplete-input';
 import PublicFooter from '@/components/public-footer';
 import PublicNavbar from '@/components/public-navbar';
+import { replaceVars, str } from '@/lib/i18n-helpers';
 
 type Subject = { id: number; name: string };
 type Student = {
@@ -61,17 +62,6 @@ type PaginatedPosts = {
 };
 
 type T = Record<string, any>;
-
-function str(value: unknown, fallback = ''): string {
-    return typeof value === 'string' ? value : fallback;
-}
-
-function replaceVars(template: string, vars: Record<string, string | number>) {
-    return Object.entries(vars).reduce(
-        (r, [k, v]) => r.replace(`:${k}`, String(v)),
-        template,
-    );
-}
 
 function salaryLabel(post: Post, t: T) {
     const negotiable = str(t?.tuition_jobs?.salary_negotiable, 'Negotiable');

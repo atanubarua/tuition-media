@@ -30,20 +30,10 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { replaceVars, str } from '@/lib/i18n-helpers';
 import { selectStyles } from '@/lib/select-theme';
 
 type T = Record<string, any>;
-
-function str(value: unknown, fallback = ''): string {
-    return typeof value === 'string' ? value : fallback;
-}
-
-function replaceVars(template: string, vars: Record<string, string | number>) {
-    return Object.entries(vars).reduce(
-        (r, [k, v]) => r.replace(`:${k}`, String(v)),
-        template,
-    );
-}
 
 type Subject = { id: number; name: string };
 type Subdistrict = { id: number; name: string; type: string };
