@@ -111,7 +111,7 @@ export default function AutocompleteInput({
                         <li
                             key={i}
                             onMouseDown={() => select(item)}
-                            className={`cursor-pointer px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 ${i === activeIndex ? 'bg-blue-50 text-blue-700' : ''}`}
+                            className={`cursor-pointer px-4 py-2.5 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700 ${i === activeIndex ? 'bg-brand-50 text-brand-700' : ''}`}
                         >
                             {mapLabel(item)}
                         </li>

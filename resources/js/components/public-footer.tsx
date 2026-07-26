@@ -43,7 +43,7 @@ export default function PublicFooter({
                         <span className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
                             {name}
                         </span>
-                        <span className="text-[0.95rem] font-bold tracking-[0.08em] text-amber-500 sm:text-base">
+                        <span className="text-[0.95rem] font-bold tracking-[0.08em] text-gold-500 sm:text-base">
                             {tuition} {media}
                         </span>
                     </div>
