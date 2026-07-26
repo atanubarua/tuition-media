@@ -15,6 +15,7 @@ createInertiaApp({
         switch (true) {
             case name === 'welcome':
             case name === 'design-system':
+            case name === 'static-page':
             case name === 'FindTutors':
             case name.startsWith('tuition-jobs/'):
             case name.startsWith('tuition-posts/'):

@@ -292,4 +292,10 @@ return [
         'class_kg' => 'কেজি',
         'class_level' => 'শ্রেণি :level',
     ],
+    'static_pages' => [
+        'terms_title' => 'ব্যবহারের শর্তাবলি',
+        'privacy_title' => 'গোপনীয়তা নীতি',
+        'contact_title' => 'যোগাযোগ করুন',
+        'coming_soon' => 'কন্টেন্ট শীঘ্রই আসছে।',
+    ],
 ];

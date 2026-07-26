@@ -56,6 +56,10 @@ if (app()->environment('local')) {
     Route::get('/design-system', fn () => Inertia::render('design-system'));
 }
 
+Route::get('/terms', fn () => Inertia::render('static-page', ['slug' => 'terms']))->name('terms');
+Route::get('/privacy', fn () => Inertia::render('static-page', ['slug' => 'privacy']))->name('privacy');
+Route::get('/contact', fn () => Inertia::render('static-page', ['slug' => 'contact']))->name('contact');
+
 Route::get('/find-tutors', [FindTutorController::class, 'index'])->name('find-tutors');
 Route::get('/tuition-jobs', [TuitionJobController::class, 'index'])->name('tuition-jobs.index');
 Route::get('/api/locations', LocationSuggestController::class)->name('api.locations');

@@ -292,4 +292,10 @@ return [
         'class_kg' => 'KG',
         'class_level' => 'Class :level',
     ],
+    'static_pages' => [
+        'terms_title' => 'Terms of Service',
+        'privacy_title' => 'Privacy Policy',
+        'contact_title' => 'Contact Us',
+        'coming_soon' => 'Content coming soon.',
+    ],
 ];
