@@ -14,6 +14,8 @@ return [
         'log_in' => 'Log in',
         'log_out' => 'Log out',
         'register' => 'Register',
+        'open_menu' => 'Open menu',
+        'menu' => 'Menu',
     ],
     'language' => [
         'en' => 'EN',

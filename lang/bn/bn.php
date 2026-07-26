@@ -14,6 +14,8 @@ return [
         'log_in' => 'লগ ইন',
         'log_out' => 'লগ আউট',
         'register' => 'রেজিস্টার',
+        'open_menu' => 'মেনু খুলুন',
+        'menu' => 'মেনু',
     ],
     'language' => [
         'en' => 'EN',
