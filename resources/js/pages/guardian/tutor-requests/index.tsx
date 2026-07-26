@@ -39,7 +39,7 @@ type Props = {
 
 const STATUS_STYLES: Record<TutorRequestGroup['status'], string> = {
     pending: 'bg-yellow-100 text-yellow-700',
-    contacted: 'bg-blue-100 text-blue-700',
+    contacted: 'bg-brand-100 text-brand-800',
     assigned: 'bg-emerald-100 text-emerald-700',
     rejected: 'bg-red-100 text-red-700',
 };
@@ -240,7 +240,7 @@ export default function GuardianTutorRequestsIndex({
                                             {req.tuition_post_id ? (
                                                 <Link
                                                     href={`/guardian/tuition-posts/${req.tuition_post_id}/applications`}
-                                                    className="text-blue-600 hover:underline"
+                                                    className="text-brand-700 hover:underline"
                                                 >
                                                     View post
                                                 </Link>
@@ -275,7 +275,7 @@ export default function GuardianTutorRequestsIndex({
                                     href={link.url ?? '#'}
                                     preserveState
                                     preserveScroll
-                                    className={`rounded-md border px-3 py-1.5 text-sm ${link.active ? 'border-blue-600 bg-blue-50 text-blue-700' : 'hover:bg-muted'} ${link.url ? '' : 'pointer-events-none opacity-50'}`}
+                                    className={`rounded-md border px-3 py-1.5 text-sm ${link.active ? 'border-brand-700 bg-brand-50 text-brand-800' : 'hover:bg-muted'} ${link.url ? '' : 'pointer-events-none opacity-50'}`}
                                     dangerouslySetInnerHTML={{
                                         __html: link.label,
                                     }}

@@ -361,7 +361,7 @@ export default function AdminApplicationsIndex({
         }
 
         if (status === 'shortlisted') {
-            return 'border-blue-200 text-blue-700';
+            return 'border-brand-200 text-brand-800';
         }
 
         if (status === 'interested') {
@@ -776,7 +776,7 @@ export default function AdminApplicationsIndex({
                                                 <td className="px-4 py-3">
                                                     <div className="flex items-center gap-2">
                                                         <select
-                                                            className={`h-9 w-auto rounded-md border bg-white px-3 text-sm font-medium capitalize shadow-sm focus:ring-2 focus:ring-blue-200 focus:outline-none ${statusSelectToneClass(application.status)}`}
+                                                            className={`h-9 w-auto rounded-md border bg-white px-3 text-sm font-medium capitalize shadow-sm focus:ring-2 focus:ring-brand-200 focus:outline-none ${statusSelectToneClass(application.status)}`}
                                                             value={
                                                                 application.status
                                                             }

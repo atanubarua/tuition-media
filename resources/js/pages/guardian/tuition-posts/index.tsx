@@ -274,7 +274,7 @@ export default function TuitionPostIndex({ posts, filters, statuses }: Props) {
                                         <td className="px-4 py-3">
                                             <Link
                                                 href={`/guardian/tuition-posts/${post.id}/applications`}
-                                                className="font-medium text-blue-600 hover:underline"
+                                                className="font-medium text-brand-700 hover:underline"
                                             >
                                                 {post.applications_count}{' '}
                                                 application

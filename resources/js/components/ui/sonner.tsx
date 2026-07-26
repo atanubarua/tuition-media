@@ -15,12 +15,12 @@ function Toaster({ ...props }: ToasterProps) {
                     '--normal-bg': 'var(--popover)',
                     '--normal-text': 'var(--popover-foreground)',
                     '--normal-border': 'var(--border)',
-                    '--success-bg': '#16a34a',
+                    '--success-bg': 'var(--color-money-solid)',
                     '--success-text': '#ffffff',
-                    '--success-border': '#15803d',
-                    '--error-bg': '#dc2626',
+                    '--success-border': 'var(--color-money-ink)',
+                    '--error-bg': 'var(--color-danger)',
                     '--error-text': '#ffffff',
-                    '--error-border': '#b91c1c',
+                    '--error-border': 'var(--color-danger-ink)',
                 } as React.CSSProperties
             }
             {...props}

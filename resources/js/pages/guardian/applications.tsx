@@ -41,7 +41,7 @@ type Filters = { status: string; search: string };
 
 const STATUS_STYLES: Record<Application['status'], string> = {
     pending: 'bg-yellow-100 text-yellow-700',
-    shortlisted: 'bg-blue-100 text-blue-700',
+    shortlisted: 'bg-brand-100 text-brand-800',
     interested: 'bg-emerald-100 text-emerald-700',
     not_interested: 'bg-rose-100 text-rose-700',
     rejected: 'bg-red-100 text-red-700',
@@ -222,7 +222,7 @@ export default function GuardianAllApplications({
                                             {app.post.id ? (
                                                 <Link
                                                     href={`/guardian/tuition-posts/${app.post.id}/applications`}
-                                                    className="hover:text-blue-600 hover:underline"
+                                                    className="hover:text-brand-700 hover:underline"
                                                 >
                                                     {app.post.title ??
                                                         `Post #${app.post.id}`}
@@ -268,7 +268,7 @@ export default function GuardianAllApplications({
                                     href={link.url ?? '#'}
                                     preserveState
                                     preserveScroll
-                                    className={`rounded-md border px-3 py-1.5 text-sm ${link.active ? 'border-blue-600 bg-blue-50 text-blue-700' : 'hover:bg-muted'} ${link.url ? '' : 'pointer-events-none opacity-50'}`}
+                                    className={`rounded-md border px-3 py-1.5 text-sm ${link.active ? 'border-brand-700 bg-brand-50 text-brand-800' : 'hover:bg-muted'} ${link.url ? '' : 'pointer-events-none opacity-50'}`}
                                     dangerouslySetInnerHTML={{
                                         __html: link.label,
                                     }}

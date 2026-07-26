@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 
 const STATUS_STYLES: Record<string, string> = {
     pending: 'bg-amber-100 text-amber-700',
-    shortlisted: 'bg-blue-100 text-blue-700',
+    shortlisted: 'bg-brand-100 text-brand-800',
     hired: 'bg-green-100 text-green-700',
     rejected: 'bg-red-100 text-red-700',
     draft: 'bg-slate-100 text-slate-700',
@@ -183,11 +183,11 @@ export default function AdminTutorShow({
                                     Pending
                                 </p>
                             </div>
-                            <div className="rounded-md bg-blue-50 p-3 text-center">
-                                <p className="text-2xl font-bold text-blue-700">
+                            <div className="rounded-md bg-brand-50 p-3 text-center">
+                                <p className="text-2xl font-bold text-brand-800">
                                     {application_summary.shortlisted}
                                 </p>
-                                <p className="text-xs text-blue-700">
+                                <p className="text-xs text-brand-800">
                                     Shortlisted
                                 </p>
                             </div>

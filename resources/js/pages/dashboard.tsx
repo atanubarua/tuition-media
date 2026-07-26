@@ -123,7 +123,7 @@ type Props = {
 
 const STATUS_STYLES = {
     pending: 'bg-yellow-100 text-yellow-700',
-    shortlisted: 'bg-blue-100 text-blue-700',
+    shortlisted: 'bg-brand-100 text-brand-800',
     interested: 'bg-emerald-100 text-emerald-700',
     not_interested: 'bg-rose-100 text-rose-700',
     rejected: 'bg-red-100 text-red-700',
@@ -189,7 +189,7 @@ export default function Dashboard({
                             title="Published Posts"
                             value={stats.publishedPosts}
                             href="/admin/tuition-posts?status=published"
-                            colorClassName="bg-teal-50 border-teal-200"
+                            colorClassName="bg-lime-50 border-lime-200"
                         />
                         <StatCard
                             title="Assigned Posts"
@@ -207,7 +207,7 @@ export default function Dashboard({
                             title="Shortlisted Applications"
                             value={stats.shortlistedApplications}
                             href="/admin/applications?status=shortlisted"
-                            colorClassName="bg-blue-50 border-blue-200"
+                            colorClassName="bg-brand-50 border-brand-200"
                         />
                     </div>
 
@@ -253,7 +253,7 @@ export default function Dashboard({
                         <CardContent className="text-3xl font-semibold">
                             <Link
                                 href="/admin/commissions"
-                                className="hover:text-blue-600"
+                                className="hover:text-brand-700"
                             >
                                 BDT {stats.commissionDueAmount.toLocaleString()}
                             </Link>
@@ -279,7 +279,7 @@ export default function Dashboard({
                                             <div>
                                                 <Link
                                                     href={`/tuition-posts/${post.id}`}
-                                                    className="text-sm font-medium hover:text-blue-600"
+                                                    className="text-sm font-medium hover:text-brand-700"
                                                 >
                                                     {post.title ??
                                                         `Post #${post.id}`}
@@ -324,7 +324,7 @@ export default function Dashboard({
                                             <div className="flex items-center justify-between gap-2">
                                                 <Link
                                                     href={`/admin/applications?status=${application.status}`}
-                                                    className="text-sm font-medium hover:text-blue-600"
+                                                    className="text-sm font-medium hover:text-brand-700"
                                                 >
                                                     {application.tutor?.name ??
                                                         'Unknown tutor'}
@@ -342,7 +342,7 @@ export default function Dashboard({
                                                         ? `/admin/applications?tuition_code=${application.post.tuition_code}`
                                                         : '/admin/applications'
                                                 }
-                                                className="block text-xs text-muted-foreground hover:text-blue-600"
+                                                className="block text-xs text-muted-foreground hover:text-brand-700"
                                             >
                                                 {application.post
                                                     ?.tuition_code ??
@@ -384,7 +384,7 @@ export default function Dashboard({
                                             <div className="flex items-center justify-between gap-2">
                                                 <Link
                                                     href="/admin/tutor-requests"
-                                                    className="text-sm font-medium hover:text-blue-600"
+                                                    className="text-sm font-medium hover:text-brand-700"
                                                 >
                                                     {requestRow.tutor?.name ??
                                                         'Unknown tutor'}
@@ -449,7 +449,7 @@ export default function Dashboard({
                             title="Published Posts"
                             value={stats.published_posts}
                             href="/guardian/tuition-posts?status=published"
-                            colorClassName="bg-teal-50 border-teal-200"
+                            colorClassName="bg-lime-50 border-lime-200"
                         />
                         <StatCard
                             title="All Applications"
@@ -485,7 +485,7 @@ export default function Dashboard({
                                             <div>
                                                 <Link
                                                     href={`/guardian/tuition-posts/${post.id}/edit`}
-                                                    className="text-sm font-medium hover:text-blue-600"
+                                                    className="text-sm font-medium hover:text-brand-700"
                                                 >
                                                     {post.title ??
                                                         `Tuition Post #${post.id}`}
@@ -595,7 +595,7 @@ export default function Dashboard({
                             title="Shortlisted"
                             value={stats.shortlisted_applications}
                             href="/tutor/applications?status=shortlisted"
-                            colorClassName="bg-blue-50 border-blue-200"
+                            colorClassName="bg-brand-50 border-brand-200"
                         />
                         <StatCard
                             title="Hired"
@@ -627,7 +627,7 @@ export default function Dashboard({
                                                 'published' ? (
                                                 <Link
                                                     href={`/tuition-posts/${application.post.id}`}
-                                                    className="text-sm font-medium hover:text-blue-600"
+                                                    className="text-sm font-medium hover:text-brand-700"
                                                 >
                                                     {application.post.title ??
                                                         `Tuition Post #${application.post.id}`}
@@ -709,7 +709,7 @@ function StatCard({
             </CardHeader>
             <CardContent className="text-3xl font-semibold">
                 {isClickable ? (
-                    <Link href={href} className="hover:text-blue-600">
+                    <Link href={href} className="hover:text-brand-700">
                         {value}
                     </Link>
                 ) : (

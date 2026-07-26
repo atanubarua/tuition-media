@@ -40,7 +40,7 @@ export default function NotificationsIndex({
                         {notifications.map((n) => (
                             <div
                                 key={n.id}
-                                className={`rounded-lg border p-4 ${n.read_at ? 'bg-card' : 'border-blue-200 bg-blue-50'}`}
+                                className={`rounded-lg border p-4 ${n.read_at ? 'bg-card' : 'border-brand-200 bg-brand-50'}`}
                             >
                                 <div className="flex items-start justify-between gap-2">
                                     <div>
@@ -63,7 +63,7 @@ export default function NotificationsIndex({
                                 {n.link && (
                                     <a
                                         href={n.link}
-                                        className="mt-2 inline-block text-xs text-blue-600 hover:underline"
+                                        className="mt-2 inline-block text-xs text-brand-700 hover:underline"
                                     >
                                         View →
                                     </a>

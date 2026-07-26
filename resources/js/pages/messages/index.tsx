@@ -25,7 +25,7 @@ export default function MessagesIndex({ messages }: Props) {
                 <div className="border-b border-border bg-background/60">
                     <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-4 py-3">
                         <div className="relative">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-white">
                                 <LifeBuoy className="size-5" />
                             </div>
                             <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-card bg-emerald-500" />

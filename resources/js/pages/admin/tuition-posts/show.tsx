@@ -111,7 +111,7 @@ export default function AdminTuitionPostShow({ post, location }: Props) {
                                     {post.status}
                                 </span>
                                 <span
-                                    className={`${badgeClass} bg-blue-100 text-blue-700`}
+                                    className={`${badgeClass} bg-brand-100 text-brand-800`}
                                 >
                                     {post.applications_count} application
                                     {post.applications_count === 1 ? '' : 's'}

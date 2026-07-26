@@ -290,7 +290,7 @@ export default function AdminTuitionPostsIndex({
                                         <td className="px-4 py-3">
                                             <Link
                                                 href={`/admin/applications?tuition_code=${post.tuition_code ?? ''}`}
-                                                className="font-medium text-blue-600 hover:underline"
+                                                className="font-medium text-brand-700 hover:underline"
                                             >
                                                 {post.applications_count}
                                             </Link>

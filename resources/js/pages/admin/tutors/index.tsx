@@ -39,7 +39,7 @@ type Props = {
 
 const STATUS_STYLES: Record<string, string> = {
     pending: 'bg-amber-100 text-amber-700',
-    shortlisted: 'bg-blue-100 text-blue-700',
+    shortlisted: 'bg-brand-100 text-brand-800',
     hired: 'bg-green-100 text-green-700',
     rejected: 'bg-red-100 text-red-700',
 };

@@ -65,7 +65,7 @@ type Filters = {
 
 const STATUS_STYLES: Record<Application['status'], string> = {
     pending: 'bg-yellow-100 text-yellow-700',
-    shortlisted: 'bg-blue-100 text-blue-700',
+    shortlisted: 'bg-brand-100 text-brand-800',
     interested: 'bg-emerald-100 text-emerald-700',
     not_interested: 'bg-rose-100 text-rose-700',
     rejected: 'bg-red-100 text-red-700',
@@ -239,7 +239,7 @@ export default function GuardianApplicationsIndex({
                                                 (subject) => (
                                                     <span
                                                         key={subject}
-                                                        className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs text-blue-700"
+                                                        className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs text-brand-800"
                                                     >
                                                         {subject}
                                                     </span>
@@ -302,8 +302,8 @@ export default function GuardianApplicationsIndex({
                         </div>
                     </div>
 
-                    <div className="mt-4 flex items-start gap-3 rounded-lg border border-blue-200/80 bg-blue-50/80 px-3.5 py-3 text-sm text-blue-800">
-                        <Info className="mt-0.5 size-4 shrink-0 text-blue-600" />
+                    <div className="mt-4 flex items-start gap-3 rounded-lg border border-brand-200/80 bg-brand-50/80 px-3.5 py-3 text-sm text-brand-900">
+                        <Info className="mt-0.5 size-4 shrink-0 text-brand-700" />
                         <p>
                             Shortlist up to{' '}
                             <span className="font-semibold">5 tutors</span>.
@@ -459,7 +459,7 @@ export default function GuardianApplicationsIndex({
                                                 onClick={() =>
                                                     setSelectedApp(app)
                                                 }
-                                                className="text-left font-medium hover:text-blue-600 hover:underline"
+                                                className="text-left font-medium hover:text-brand-700 hover:underline"
                                             >
                                                 {app.tutor.name}
                                             </button>
@@ -519,7 +519,7 @@ export default function GuardianApplicationsIndex({
                                                                 );
                                                             }
                                                         }}
-                                                        className="h-9 justify-center border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 hover:text-blue-800"
+                                                        className="h-9 justify-center border-brand-200 bg-brand-50 text-brand-800 hover:bg-brand-100 hover:text-brand-900"
                                                     >
                                                         Shortlist
                                                     </Button>
@@ -590,7 +590,7 @@ export default function GuardianApplicationsIndex({
                                             ) : app.status === 'interested' ||
                                               app.status ===
                                                   'not_interested' ? (
-                                                <span className="text-xs text-blue-600">
+                                                <span className="text-xs text-brand-700">
                                                     Admin contacted tutor
                                                 </span>
                                             ) : (
@@ -622,7 +622,7 @@ export default function GuardianApplicationsIndex({
                                     preserveScroll
                                     className={`rounded-md border px-3 py-1.5 text-sm ${
                                         link.active
-                                            ? 'border-blue-600 bg-blue-50 text-blue-700'
+                                            ? 'border-brand-700 bg-brand-50 text-brand-800'
                                             : 'hover:bg-muted'
                                     } ${link.url ? '' : 'pointer-events-none opacity-50'}`}
                                     dangerouslySetInnerHTML={{
