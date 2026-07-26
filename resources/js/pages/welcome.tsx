@@ -382,6 +382,10 @@ export default function Welcome({
                                     </button>
                                 </form>
                             </div>
+
+                            <div className="mt-10 flex justify-center xl:hidden">
+                                <HeroIllustration className="h-auto w-40 shrink-0 text-brand-700" />
+                            </div>
                         </div>
 
                         <div className="hidden xl:flex xl:items-center xl:justify-center">
