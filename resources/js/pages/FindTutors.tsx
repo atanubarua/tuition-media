@@ -30,7 +30,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { replaceVars, str } from '@/lib/i18n-helpers';
+import { footerLabels, replaceVars, str } from '@/lib/i18n-helpers';
 import { selectStyles } from '@/lib/select-theme';
 
 type T = Record<string, any>;
@@ -1678,17 +1678,7 @@ export default function FindTutors({
                 )}
             </Dialog>
 
-            <PublicFooter
-                labels={{
-                    name: str(t?.brand?.name),
-                    tuition: str(t?.brand?.tuition),
-                    media: str(t?.brand?.media),
-                    copyright: str(t?.find_tutors?.footer_copyright),
-                    terms: str(t?.find_tutors?.footer_terms),
-                    privacy: str(t?.find_tutors?.footer_privacy),
-                    contact: str(t?.find_tutors?.footer_contact),
-                }}
-            />
+            <PublicFooter labels={footerLabels(t)} />
         </div>
     );
 }

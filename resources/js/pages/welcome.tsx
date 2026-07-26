@@ -19,7 +19,7 @@ import AutocompleteInput from '@/components/autocomplete-input';
 import PublicFooter from '@/components/public-footer';
 import PublicNavbar from '@/components/public-navbar';
 import { Spinner } from '@/components/ui/spinner';
-import { replaceVars, str } from '@/lib/i18n-helpers';
+import { footerLabels, replaceVars, str } from '@/lib/i18n-helpers';
 import { login, register } from '@/routes';
 
 type Subject = { id: number; name: string };
@@ -745,17 +745,7 @@ export default function Welcome({
                 </section>
             )}
 
-            <PublicFooter
-                labels={{
-                    name: str(t?.brand?.name),
-                    tuition: str(t?.brand?.tuition),
-                    media: str(t?.brand?.media),
-                    copyright: str(t?.footer?.copyright),
-                    terms: str(t?.footer?.terms),
-                    privacy: str(t?.footer?.privacy),
-                    contact: str(t?.footer?.contact),
-                }}
-            />
+            <PublicFooter labels={footerLabels(t)} />
         </div>
     );
 }

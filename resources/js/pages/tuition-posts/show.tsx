@@ -14,6 +14,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useFlashToast } from '@/hooks/use-flash-toast';
+import { footerLabels } from '@/lib/i18n-helpers';
 
 type Subject = { id: number; name: string };
 
@@ -593,14 +594,7 @@ export default function TuitionPostShow({
                 </div>
             </div>
 
-            <PublicFooter
-                labels={{
-                    name: (translations as any)?.brand?.name,
-                    tuition: (translations as any)?.brand?.tuition,
-                    media: (translations as any)?.brand?.media,
-                    copyright: `© :year Faruqe Sir Tuition Media. ${locale === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}`,
-                }}
-            />
+            <PublicFooter labels={footerLabels(translations)} />
 
             {/* Apply modal */}
             <Dialog open={open} onOpenChange={setOpen}>
