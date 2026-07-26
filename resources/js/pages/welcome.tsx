@@ -14,6 +14,12 @@ import {
 import { useState } from 'react';
 import { toast } from 'sonner';
 import AutocompleteInput from '@/components/autocomplete-input';
+import {
+    CategoryCollege,
+    CategoryHighSchool,
+    CategoryHonours,
+    CategoryPrimary,
+} from '@/components/illustrations';
 import { EmptyState } from '@/components/public/empty-state';
 import { PostCard } from '@/components/public/post-card';
 import PublicFooter from '@/components/public-footer';
@@ -47,10 +53,17 @@ type Post = {
 
 type WelcomeTranslations = Record<string, any>;
 
+type WelcomeStats = {
+    total_posts: number;
+    total_tutors: number;
+    total_hired: number;
+    districts_covered: number;
+};
+
 type WelcomeProps = {
     canRegister?: boolean;
     posts?: Post[];
-    stats?: { total_posts: number; total_tutors: number };
+    stats?: WelcomeStats;
     locale?: 'en' | 'bn';
     translations?: WelcomeTranslations;
 };
@@ -73,7 +86,12 @@ const groupOptions = [
 export default function Welcome({
     canRegister = true,
     posts = [],
-    stats = { total_posts: 0, total_tutors: 0 },
+    stats = {
+        total_posts: 0,
+        total_tutors: 0,
+        total_hired: 0,
+        districts_covered: 0,
+    },
     locale = 'en',
     translations,
 }: WelcomeProps) {
@@ -354,7 +372,7 @@ export default function Welcome({
 
             <section className="border-y border-ink-200 bg-white py-8">
                 <div className="mx-auto max-w-5xl px-4">
-                    <div className="grid grid-cols-1 gap-8 divide-y divide-ink-200 text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                    <div className="grid grid-cols-2 gap-8 divide-y divide-ink-200 text-center sm:grid-cols-4 sm:divide-x sm:divide-y-0">
                         <div className="pt-4 sm:pt-0">
                             <p className="text-4xl font-extrabold text-brand-800">
                                 {stats.total_posts.toLocaleString(
@@ -379,7 +397,18 @@ export default function Welcome({
                         </div>
                         <div className="pt-4 sm:pt-0">
                             <p className="text-4xl font-extrabold text-brand-800">
-                                {(64).toLocaleString(
+                                {stats.total_hired.toLocaleString(
+                                    locale === 'bn' ? 'bn-BD' : 'en-US',
+                                )}
+                                +
+                            </p>
+                            <p className="mt-2 text-sm font-bold tracking-wider text-ink-500 uppercase">
+                                {str(t?.stats?.hired)}
+                            </p>
+                        </div>
+                        <div className="pt-4 sm:pt-0">
+                            <p className="text-4xl font-extrabold text-brand-800">
+                                {stats.districts_covered.toLocaleString(
                                     locale === 'bn' ? 'bn-BD' : 'en-US',
                                 )}
                             </p>
@@ -387,6 +416,55 @@ export default function Welcome({
                                 {str(t?.stats?.districts)}
                             </p>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="bg-white py-16 sm:py-20">
+                <div className="mx-auto max-w-6xl px-4">
+                    <div className="mb-12 text-center">
+                        <h2 className="text-3xl font-bold text-ink-900 md:text-4xl">
+                            {str(t?.categories?.title)}
+                        </h2>
+                        <p className="mx-auto mt-4 max-w-2xl text-lg text-ink-600">
+                            {str(t?.categories?.description)}
+                        </p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+                        {(
+                            [
+                                {
+                                    level: 'primary',
+                                    Illustration: CategoryPrimary,
+                                },
+                                {
+                                    level: 'high_school',
+                                    Illustration: CategoryHighSchool,
+                                },
+                                {
+                                    level: 'college',
+                                    Illustration: CategoryCollege,
+                                },
+                                {
+                                    level: 'honors',
+                                    Illustration: CategoryHonours,
+                                },
+                            ] as const
+                        ).map(({ level, Illustration }) => (
+                            <Link
+                                key={level}
+                                href={`/tuition-jobs?level=${level}`}
+                                className="rounded-2xl border border-ink-200 bg-ink-50 p-6 text-center transition hover:-translate-y-1 hover:border-brand-300 hover:bg-white hover:shadow-md"
+                            >
+                                <Illustration className="mx-auto h-20 w-20" />
+                                <h3 className="mt-4 text-lg font-bold text-ink-900">
+                                    {str(t?.categories?.[level]?.label)}
+                                </h3>
+                                <p className="mt-1 text-sm text-ink-500">
+                                    {str(t?.categories?.[level]?.description)}
+                                </p>
+                            </Link>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -425,7 +503,7 @@ export default function Welcome({
                             </p>
                         </div>
                         <div className="rounded-2xl border border-ink-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-                            <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-money-surface text-money-ink">
+                            <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-ink-100 text-ink-700">
                                 <Lightbulb className="h-7 w-7" />
                             </div>
                             <h3 className="mb-3 text-xl font-bold text-ink-900">
@@ -475,6 +553,7 @@ export default function Welcome({
                                     post={post}
                                     t={t}
                                     locale={locale}
+                                    showPostedTime
                                 />
                             ))}
                         </div>
