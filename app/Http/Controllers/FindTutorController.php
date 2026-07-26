@@ -141,9 +141,6 @@ class FindTutorController extends Controller
 
         $universities = University::orderBy('name')->get(['id', 'name']);
 
-        $locale = session('locale', config('app.locale'));
-        app()->setLocale($locale);
-
         return Inertia::render('FindTutors', [
             'tutors' => $tutors,
             'personalized' => $personalized,
@@ -159,8 +156,8 @@ class FindTutorController extends Controller
                 'gender' => $request->gender ?? 'any',
                 'university' => $request->university ?? '',
             ],
-            'locale' => $locale,
-            'translations' => trans($locale),
+            'locale' => app()->getLocale(),
+            'translations' => trans(app()->getLocale()),
         ]);
     }
 
