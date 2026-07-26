@@ -1,6 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import {
     Select,
@@ -60,6 +60,7 @@ export default function TutorApplicationsIndex({
     useEffect(() => {
         if (!hasMountedRef.current) {
             hasMountedRef.current = true;
+
             return;
         }
 

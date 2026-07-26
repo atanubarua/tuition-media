@@ -1,8 +1,8 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Skeleton } from '@/components/ui/skeleton';
 import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
 import { dashboard } from '@/routes';
 
 type Application = {
@@ -63,6 +63,7 @@ export default function GuardianAllApplications({
     useEffect(() => {
         if (!hasMountedRef.current) {
             hasMountedRef.current = true;
+
             return;
         }
 

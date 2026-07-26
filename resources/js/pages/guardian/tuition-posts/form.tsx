@@ -1,7 +1,7 @@
 import { Head, Link, useForm } from '@inertiajs/react';
+import { ArrowLeft } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowLeft } from 'lucide-react';
 import ReactSelect from 'react-select';
 import { z } from 'zod';
 import InputError from '@/components/input-error';
@@ -436,6 +436,7 @@ export default function TuitionPostForm({
         if (!result.success) {
             result.error.issues.forEach((issue) => {
                 const key = issue.path.join('.');
+
                 if (!nextErrors[key]) {
                     nextErrors[key] = issue.message;
                 }

@@ -1,9 +1,9 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { ArrowLeft, Info, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
 import { dashboard } from '@/routes';
 
 type TutorProfile = {
@@ -114,6 +114,7 @@ export default function GuardianApplicationsIndex({
     useEffect(() => {
         if (!hasMountedRef.current) {
             hasMountedRef.current = true;
+
             return;
         }
 

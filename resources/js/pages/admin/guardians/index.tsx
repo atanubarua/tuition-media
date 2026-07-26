@@ -1,6 +1,7 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { Pencil, Plus, SearchX, Trash2, X } from 'lucide-react';
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import {
@@ -99,6 +100,7 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
                 preserveScroll: true,
                 onSuccess: closeModal,
             });
+
             return;
         }
 
@@ -123,6 +125,7 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
     useEffect(() => {
         if (!hasMountedRef.current) {
             hasMountedRef.current = true;
+
             return;
         }
 

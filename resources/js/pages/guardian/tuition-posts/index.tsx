@@ -1,10 +1,10 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { useEffect, useRef, useState } from 'react';
 import { Eye, Pencil, Trash2, X } from 'lucide-react';
-import { Skeleton } from '@/components/ui/skeleton';
+import { useEffect, useRef, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
     Tooltip,
     TooltipContent,
@@ -64,6 +64,7 @@ export default function TuitionPostIndex({ posts, filters, statuses }: Props) {
     useEffect(() => {
         if (!hasMountedRef.current) {
             hasMountedRef.current = true;
+
             return;
         }
 

@@ -1,11 +1,4 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { useState } from 'react';
-import { Spinner } from '@/components/ui/spinner';
-import AutocompleteInput from '@/components/autocomplete-input';
-import { login, register } from '@/routes';
-import { toast } from 'sonner';
-import PublicNavbar from '@/components/public-navbar';
-import PublicFooter from '@/components/public-footer';
 import {
     BookOpen,
     MapPin,
@@ -20,6 +13,13 @@ import {
     ShieldCheck,
     ChevronDown,
 } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import AutocompleteInput from '@/components/autocomplete-input';
+import PublicFooter from '@/components/public-footer';
+import PublicNavbar from '@/components/public-navbar';
+import { Spinner } from '@/components/ui/spinner';
+import { login, register } from '@/routes';
 
 type Subject = { id: number; name: string };
 type Student = {
@@ -60,7 +60,10 @@ function str(value: unknown, fallback = ''): string {
 
 function salaryLabel(post: Post, t: WelcomeTranslations, locale: 'en' | 'bn') {
     const negotiable = str(t?.card?.salary_negotiable, 'Negotiable');
-    if (post.salary_type === 'negotiable') return negotiable;
+
+    if (post.salary_type === 'negotiable') {
+        return negotiable;
+    }
 
     const formattedMin = post.salary_min
         ? `৳${post.salary_min.toLocaleString(locale === 'bn' ? 'bn-BD' : 'en-US')}`
@@ -69,8 +72,10 @@ function salaryLabel(post: Post, t: WelcomeTranslations, locale: 'en' | 'bn') {
         ? `৳${post.salary_max.toLocaleString(locale === 'bn' ? 'bn-BD' : 'en-US')}`
         : null;
 
-    if (post.salary_type === 'range' && formattedMin && formattedMax)
+    if (post.salary_type === 'range' && formattedMin && formattedMax) {
         return `${formattedMin} - ${formattedMax}`;
+    }
+
     return formattedMin ?? negotiable;
 }
 
@@ -228,6 +233,7 @@ export default function Welcome({
                     'Please enter an Area or Class to begin your search.',
                 ),
             );
+
             return;
         }
 
@@ -400,6 +406,7 @@ export default function Welcome({
                                     onChange={(e) => {
                                         const next = e.target.value;
                                         setClassLevel(next);
+
                                         if (
                                             !['9', '10', '11', '12'].includes(
                                                 next,

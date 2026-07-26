@@ -1,11 +1,10 @@
 import { Head, router } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 import { Label } from '@/components/ui/label';
 import {
     Select,
@@ -14,6 +13,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
+import { Separator } from '@/components/ui/separator';
 
 type TutorRequest = {
     id: number;
@@ -115,6 +115,7 @@ export default function AdminTutorRequestsIndex({
     useEffect(() => {
         if (!hasMountedRef.current) {
             hasMountedRef.current = true;
+
             return;
         }
 
@@ -150,11 +151,14 @@ export default function AdminTutorRequestsIndex({
     };
 
     const save = () => {
-        if (!selected) return;
+        if (!selected) {
+            return;
+        }
 
         if (nextStatus === 'assigned' && !selected.tuition_post_id) {
             if (!selected.tutor) {
                 alert('Please select a tutor before assigning this request.');
+
                 return;
             }
 

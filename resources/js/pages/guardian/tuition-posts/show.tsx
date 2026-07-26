@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
-import { Pencil, Trash2, Users } from 'lucide-react';
 import { router } from '@inertiajs/react';
+import { Pencil, Trash2, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { dashboard } from '@/routes';
@@ -59,20 +59,30 @@ const APP_STATUS_STYLES: Record<string, string> = {
 };
 
 function salaryLabel(post: Post): string {
-    if (post.salary_type === 'negotiable') return 'Negotiable';
-    if (post.salary_type === 'fixed' && post.salary_min)
+    if (post.salary_type === 'negotiable') {
+        return 'Negotiable';
+    }
+
+    if (post.salary_type === 'fixed' && post.salary_min) {
         return `BDT ${post.salary_min.toLocaleString()}`;
-    if (post.salary_type === 'range' && post.salary_min && post.salary_max)
+    }
+
+    if (post.salary_type === 'range' && post.salary_min && post.salary_max) {
         return `BDT ${post.salary_min.toLocaleString()} – ${post.salary_max.toLocaleString()}`;
+    }
+
     return '—';
 }
 
 function classLabel(student: Student): string {
-    if (student.academic_level === 'honors')
+    if (student.academic_level === 'honors') {
         return `Honors – ${student.honors_subject ?? ''}`;
+    }
+
     const level = student.class_level ?? '';
     const prefix = isNaN(Number(level)) ? '' : 'Class ';
     const group = student.academic_group ? ` (${student.academic_group})` : '';
+
     return `${prefix}${level.charAt(0).toUpperCase() + level.slice(1)}${group}`;
 }
 
@@ -98,8 +108,10 @@ export default function GuardianTuitionPostShow({ post }: { post: Post }) {
     );
 
     const handleDelete = () => {
-        if (!confirm('Are you sure you want to delete this tuition post?'))
+        if (!confirm('Are you sure you want to delete this tuition post?')) {
             return;
+        }
+
         router.delete(`/guardian/tuition-posts/${post.id}`, {
             onSuccess: () => router.visit('/guardian/tuition-posts'),
         });

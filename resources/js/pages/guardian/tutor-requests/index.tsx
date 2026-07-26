@@ -1,6 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { dashboard } from '@/routes';
@@ -48,6 +48,7 @@ function formatClassLevel(student: Student): string {
     const level = student.class_level ?? '-';
     const prefix = isNaN(Number(level)) ? '' : 'Class ';
     const group = student.academic_group ? ` (${student.academic_group})` : '';
+
     return `${prefix}${level.charAt(0).toUpperCase() + level.slice(1)}${group}`;
 }
 
@@ -64,6 +65,7 @@ export default function GuardianTutorRequestsIndex({
     useEffect(() => {
         if (!hasMountedRef.current) {
             hasMountedRef.current = true;
+
             return;
         }
 

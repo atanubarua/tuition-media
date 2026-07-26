@@ -36,6 +36,7 @@ export default function AutocompleteInput({
             }
         };
         document.addEventListener('mousedown', handler);
+
         return () => document.removeEventListener('mousedown', handler);
     }, []);
 
@@ -44,8 +45,10 @@ export default function AutocompleteInput({
             if (q.length < 2) {
                 setSuggestions([]);
                 setShow(false);
+
                 return;
             }
+
             const res = await fetch(fetchUrl(q));
             const data = await res.json();
             setSuggestions(data);
@@ -67,7 +70,10 @@ export default function AutocompleteInput({
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (!show) return;
+        if (!show) {
+            return;
+        }
+
         if (e.key === 'ArrowDown') {
             e.preventDefault();
             setActiveIndex((i) => Math.min(i + 1, suggestions.length - 1));

@@ -23,6 +23,7 @@ export function Breadcrumbs({
         const value = new URLSearchParams(window.location.search).get(
             'return_to',
         );
+
         if (!value) {
             return null;
         }
@@ -33,6 +34,7 @@ export function Breadcrumbs({
 
         try {
             const parsed = new URL(value);
+
             return `${parsed.pathname}${parsed.search}`;
         } catch {
             return null;

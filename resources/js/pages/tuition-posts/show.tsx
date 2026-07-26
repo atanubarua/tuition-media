@@ -1,6 +1,8 @@
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useState, useEffect } from 'react';
 import InputError from '@/components/input-error';
+import PublicFooter from '@/components/public-footer';
+import PublicNavbar from '@/components/public-navbar';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -12,8 +14,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useFlashToast } from '@/hooks/use-flash-toast';
-import PublicNavbar from '@/components/public-navbar';
-import PublicFooter from '@/components/public-footer';
 
 type Subject = { id: number; name: string };
 
@@ -63,10 +63,15 @@ function t(
 ): string {
     const keys = `show.${key}`.split('.');
     let val: any = translations;
+
     for (const k of keys) {
         val = val?.[k];
     }
-    if (typeof val !== 'string') return key;
+
+    if (typeof val !== 'string') {
+        return key;
+    }
+
     return Object.entries(vars).reduce(
         (s, [k, v]) => s.replace(`:${k}`, String(v)),
         val,
@@ -74,24 +79,41 @@ function t(
 }
 
 function classLabel(student: Student, tr: Translations): string {
-    if (student.academic_level === 'honors')
+    if (student.academic_level === 'honors') {
         return student.honors_subject ?? t(tr, 'levels.honors');
-    if (student.class_level === 'nursery') return t(tr, 'class_nursery');
-    if (student.class_level === 'kg') return t(tr, 'class_kg');
-    if (student.class_level)
+    }
+
+    if (student.class_level === 'nursery') {
+        return t(tr, 'class_nursery');
+    }
+
+    if (student.class_level === 'kg') {
+        return t(tr, 'class_kg');
+    }
+
+    if (student.class_level) {
         return t(tr, 'class_level', { level: student.class_level });
+    }
+
     return t(tr, `levels.${student.academic_level}`) || student.academic_level;
 }
 
 function salaryText(post: Post, tr: Translations, locale: string): string {
-    if (post.salary_type === 'negotiable') return t(tr, 'salary_negotiable');
+    if (post.salary_type === 'negotiable') {
+        return t(tr, 'salary_negotiable');
+    }
+
     const fmt = (n: number) =>
         `৳${n.toLocaleString(locale === 'bn' ? 'bn-BD' : 'en-US')}`;
+
     if (post.salary_type === 'range' && post.salary_min && post.salary_max) {
         return `${fmt(post.salary_min)} – ${fmt(post.salary_max)} ${t(tr, 'salary_month')}`;
     }
-    if (post.salary_min)
+
+    if (post.salary_min) {
         return `${fmt(post.salary_min)} ${t(tr, 'salary_month')}`;
+    }
+
     return t(tr, 'salary_negotiable');
 }
 
@@ -135,8 +157,11 @@ export default function TuitionPostShow({
         const html = document.documentElement;
         const hadDark = html.classList.contains('dark');
         html.classList.remove('dark');
+
         return () => {
-            if (hadDark) html.classList.add('dark');
+            if (hadDark) {
+                html.classList.add('dark');
+            }
         };
     }, []);
 
@@ -322,6 +347,7 @@ export default function TuitionPostShow({
                                                                   post.required_experience_months /
                                                                       12,
                                                               );
+
                                                           return yrs > 1
                                                               ? tr(
                                                                     'experience_years_plural',

@@ -1,14 +1,14 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { login, logout, register } from '@/routes';
-import { useFlashToast } from '@/hooks/use-flash-toast';
+import { ChevronDown, LayoutDashboard, LogOut, User } from 'lucide-react';
+import AppLogoIcon from '@/components/app-logo-icon';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { ChevronDown, LayoutDashboard, LogOut, User } from 'lucide-react';
-import AppLogoIcon from '@/components/app-logo-icon';
+import { useFlashToast } from '@/hooks/use-flash-toast';
+import { login, logout, register } from '@/routes';
 
 type PublicNavbarProps = {
     canRegister?: boolean;
