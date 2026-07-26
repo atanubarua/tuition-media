@@ -111,10 +111,10 @@ function TuitionCard({
     return (
         <Link
             href={`/tuition-posts/${post.id}`}
-            className="group flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
+            className="group flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-md"
         >
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                <h3 className="line-clamp-2 w-full min-w-0 leading-snug font-bold text-slate-900 transition-colors group-hover:text-blue-700">
+                <h3 className="line-clamp-2 w-full min-w-0 leading-snug font-bold text-slate-900 transition-colors group-hover:text-brand-800">
                     {post.title ||
                         replaceVars(
                             str(
@@ -124,7 +124,7 @@ function TuitionCard({
                             { subdistrict: post.subdistrict_name },
                         )}
                 </h3>
-                <span className="max-w-full shrink-0 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold break-words text-emerald-800">
+                <span className="max-w-full shrink-0 rounded-full bg-money-surface px-3 py-1 text-xs font-bold break-words text-money-ink">
                     {salaryLabel(post, t, locale)}
                 </span>
             </div>
@@ -133,7 +133,7 @@ function TuitionCard({
                 {allSubjects.slice(0, 3).map((s) => (
                     <span
                         key={s}
-                        className="rounded-md border border-blue-100/50 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700"
+                        className="rounded-md border border-facet-subject-border bg-facet-subject-surface px-2.5 py-1 text-xs font-medium text-facet-subject-ink"
                     >
                         {s}
                     </span>
@@ -254,7 +254,7 @@ export default function Welcome({
     };
 
     return (
-        <div className="min-h-screen overflow-x-hidden bg-white font-sans text-slate-900 selection:bg-blue-200 selection:text-blue-900">
+        <div className="min-h-screen overflow-x-hidden bg-white font-sans text-slate-900 selection:bg-brand-200 selection:text-brand-900">
             <Head
                 title={str(
                     t?.meta_title,
@@ -276,7 +276,7 @@ export default function Welcome({
                         fill="none"
                         viewBox="0 0 404 404"
                         aria-hidden="true"
-                        className="text-blue-100 opacity-50"
+                        className="text-brand-100 opacity-50"
                     >
                         <defs>
                             <pattern
@@ -311,7 +311,7 @@ export default function Welcome({
                         fill="none"
                         viewBox="0 0 404 404"
                         aria-hidden="true"
-                        className="text-amber-100 opacity-50"
+                        className="text-gold-100 opacity-50"
                     >
                         <defs>
                             <pattern
@@ -340,7 +340,7 @@ export default function Welcome({
                 </div>
 
                 <div className="relative mx-auto max-w-5xl px-4 text-center">
-                    <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700">
+                    <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-sm font-semibold text-brand-800">
                         <GraduationCap className="h-4 w-4" />
                         <span>{str(t?.hero?.badge)}</span>
                     </div>
@@ -359,7 +359,7 @@ export default function Welcome({
                                     onClick={() => setSearchMode('tutor')}
                                     className={`rounded-full px-6 py-2.5 text-sm font-bold transition-all ${
                                         searchMode === 'tutor'
-                                            ? 'bg-white text-blue-700 shadow-sm'
+                                            ? 'bg-white text-brand-800 shadow-sm'
                                             : 'text-slate-600 hover:text-slate-900'
                                     }`}
                                 >
@@ -369,7 +369,7 @@ export default function Welcome({
                                     onClick={() => setSearchMode('job')}
                                     className={`rounded-full px-6 py-2.5 text-sm font-bold transition-all ${
                                         searchMode === 'job'
-                                            ? 'bg-white text-blue-700 shadow-sm'
+                                            ? 'bg-white text-brand-800 shadow-sm'
                                             : 'text-slate-600 hover:text-slate-900'
                                     }`}
                                 >
@@ -380,7 +380,7 @@ export default function Welcome({
 
                         <form
                             onSubmit={handleSearch}
-                            className="grid grid-cols-1 gap-2 rounded-3xl bg-white p-3 shadow-xl ring-1 shadow-blue-900/5 ring-slate-200 md:grid-cols-[1.5fr_1.5fr_1.5fr_auto] md:items-stretch"
+                            className="grid grid-cols-1 gap-2 rounded-3xl bg-white p-3 shadow-xl ring-1 shadow-brand-900/5 ring-slate-200 md:grid-cols-[1.5fr_1.5fr_1.5fr_auto] md:items-stretch"
                         >
                             <div className="relative flex w-full min-w-0 items-center rounded-2xl border border-slate-200 bg-white px-4 py-3 md:rounded-r-none md:border-r-0">
                                 <MapPin className="h-5 w-5 shrink-0 text-slate-400" />
@@ -468,7 +468,7 @@ export default function Welcome({
                             <button
                                 type="submit"
                                 disabled={searching}
-                                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 py-4 font-bold whitespace-nowrap text-white shadow-md transition hover:bg-blue-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-70 md:self-stretch md:rounded-l-none"
+                                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-700 px-6 py-4 font-bold whitespace-nowrap text-white shadow-md transition hover:bg-brand-800 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-70 md:self-stretch md:rounded-l-none"
                             >
                                 {searching && (
                                     <Spinner className="text-white" />
@@ -486,7 +486,7 @@ export default function Welcome({
                 <div className="mx-auto max-w-5xl px-4">
                     <div className="grid grid-cols-1 gap-8 divide-y divide-slate-200 text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                         <div className="pt-4 sm:pt-0">
-                            <p className="text-4xl font-extrabold text-blue-700">
+                            <p className="text-4xl font-extrabold text-brand-800">
                                 {stats.total_posts.toLocaleString(
                                     locale === 'bn' ? 'bn-BD' : 'en-US',
                                 )}
@@ -497,7 +497,7 @@ export default function Welcome({
                             </p>
                         </div>
                         <div className="pt-4 sm:pt-0">
-                            <p className="text-4xl font-extrabold text-blue-700">
+                            <p className="text-4xl font-extrabold text-brand-800">
                                 {stats.total_tutors.toLocaleString(
                                     locale === 'bn' ? 'bn-BD' : 'en-US',
                                 )}
@@ -508,7 +508,7 @@ export default function Welcome({
                             </p>
                         </div>
                         <div className="pt-4 sm:pt-0">
-                            <p className="text-4xl font-extrabold text-blue-700">
+                            <p className="text-4xl font-extrabold text-brand-800">
                                 {(64).toLocaleString(
                                     locale === 'bn' ? 'bn-BD' : 'en-US',
                                 )}
@@ -533,7 +533,7 @@ export default function Welcome({
                     </div>
                     <div className="grid gap-8 md:grid-cols-3">
                         <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-                            <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
+                            <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-100 text-gold-700">
                                 <ShieldCheck className="h-7 w-7" />
                             </div>
                             <h3 className="mb-3 text-xl font-bold text-slate-900">
@@ -544,7 +544,7 @@ export default function Welcome({
                             </p>
                         </div>
                         <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-                            <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-600">
+                            <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 text-brand-700">
                                 <MapPin className="h-7 w-7" />
                             </div>
                             <h3 className="mb-3 text-xl font-bold text-slate-900">
@@ -555,7 +555,7 @@ export default function Welcome({
                             </p>
                         </div>
                         <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-                            <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">
+                            <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-money-surface text-money-ink">
                                 <Lightbulb className="h-7 w-7" />
                             </div>
                             <h3 className="mb-3 text-xl font-bold text-slate-900">
@@ -585,7 +585,7 @@ export default function Welcome({
                         </div>
                         <Link
                             href="/tuition-jobs"
-                            className="inline-flex items-center self-start rounded-full border border-blue-100 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+                            className="inline-flex items-center self-start rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-sm font-semibold text-brand-800 hover:bg-brand-100"
                         >
                             {str(t?.jobs_section?.view_all)}
                         </Link>
@@ -631,10 +631,10 @@ export default function Welcome({
 
                     <div className="grid gap-8 lg:grid-cols-2">
                         <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm lg:p-12">
-                            <div className="absolute top-0 right-0 -mt-4 -mr-4 h-32 w-32 rounded-bl-full bg-blue-50"></div>
+                            <div className="absolute top-0 right-0 -mt-4 -mr-4 h-32 w-32 rounded-bl-full bg-brand-50"></div>
                             <div className="relative">
                                 <div className="mb-8 flex items-center gap-4">
-                                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
+                                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 text-brand-800">
                                         <Users className="h-7 w-7" />
                                     </div>
                                     <h3 className="text-2xl font-bold text-slate-900">
@@ -647,7 +647,7 @@ export default function Welcome({
                                             key={i}
                                             className="flex items-start gap-4"
                                         >
-                                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white shadow-md">
+                                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-700 text-sm font-bold text-white shadow-md">
                                                 {(i + 1).toLocaleString(
                                                     locale === 'bn'
                                                         ? 'bn-BD'
@@ -664,10 +664,10 @@ export default function Welcome({
                         </div>
 
                         <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm lg:p-12">
-                            <div className="absolute top-0 right-0 -mt-4 -mr-4 h-32 w-32 rounded-bl-full bg-amber-50"></div>
+                            <div className="absolute top-0 right-0 -mt-4 -mr-4 h-32 w-32 rounded-bl-full bg-gold-50"></div>
                             <div className="relative">
                                 <div className="mb-8 flex items-center gap-4">
-                                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+                                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-100 text-gold-800">
                                         <BookMarked className="h-7 w-7" />
                                     </div>
                                     <h3 className="text-2xl font-bold text-slate-900">
@@ -680,7 +680,7 @@ export default function Welcome({
                                             key={i}
                                             className="flex items-start gap-4"
                                         >
-                                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500 text-sm font-bold text-white shadow-md">
+                                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-500 text-sm font-bold text-ink-900 shadow-md">
                                                 {(i + 1).toLocaleString(
                                                     locale === 'bn'
                                                         ? 'bn-BD'
@@ -700,7 +700,7 @@ export default function Welcome({
             </section>
 
             {!auth.user && canRegister && (
-                <section className="relative overflow-hidden bg-blue-900 py-24">
+                <section className="relative overflow-hidden bg-brand-900 py-24">
                     <div className="absolute inset-0 opacity-10">
                         <svg
                             width="100%"
@@ -733,20 +733,20 @@ export default function Welcome({
                         <h2 className="mb-6 text-4xl font-extrabold text-white md:text-5xl">
                             {str(t?.cta?.title)}
                         </h2>
-                        <p className="mb-10 text-xl text-blue-200">
+                        <p className="mb-10 text-xl text-brand-200">
                             {str(t?.cta?.description)}
                         </p>
                         <div className="flex flex-col justify-center gap-4 sm:flex-row">
                             <Link
                                 href={register()}
-                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-8 py-4 font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-amber-400 hover:shadow-xl"
+                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-8 py-4 font-bold text-ink-900 shadow-lg transition hover:-translate-y-1 hover:bg-gold-400 hover:shadow-xl"
                             >
                                 {str(t?.cta?.create_account)}
                                 <ArrowRight className="h-5 w-5" />
                             </Link>
                             <Link
                                 href={login()}
-                                className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-700 bg-blue-800 px-8 py-4 font-bold text-white transition hover:bg-blue-700"
+                                className="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-700 bg-brand-800 px-8 py-4 font-bold text-white transition hover:bg-brand-700"
                             >
                                 {str(t?.cta?.sign_in)}
                             </Link>
