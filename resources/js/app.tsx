@@ -36,7 +36,9 @@ createInertiaApp({
         );
     },
     progress: {
-        color: '#4B5563',
+        // Keep in sync with --color-brand-600 in resources/css/app.css.
+        // This is a JS string outside CSS, so it can't read the token.
+        color: '#008885',
     },
 });
 
