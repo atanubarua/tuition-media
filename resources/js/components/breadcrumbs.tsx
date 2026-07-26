@@ -20,7 +20,9 @@ export function Breadcrumbs({
             return null;
         }
 
-        const value = new URLSearchParams(window.location.search).get('return_to');
+        const value = new URLSearchParams(window.location.search).get(
+            'return_to',
+        );
         if (!value) {
             return null;
         }
@@ -45,7 +47,9 @@ export function Breadcrumbs({
                         {breadcrumbs.map((item, index) => {
                             const isLast = index === breadcrumbs.length - 1;
                             const href =
-                                returnTo && item.href === '/admin/tutors' && returnTo.startsWith('/admin/tutors')
+                                returnTo &&
+                                item.href === '/admin/tutors' &&
+                                returnTo.startsWith('/admin/tutors')
                                     ? returnTo
                                     : item.href;
 

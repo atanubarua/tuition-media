@@ -20,7 +20,13 @@ type GuardianDashboardData = {
     }>;
     recent_applications: Array<{
         id: number;
-        status: 'pending' | 'shortlisted' | 'interested' | 'not_interested' | 'rejected' | 'hired';
+        status:
+            | 'pending'
+            | 'shortlisted'
+            | 'interested'
+            | 'not_interested'
+            | 'rejected'
+            | 'hired';
         created_at: string;
         post: { id: number | null; title: string | null };
         tutor: { id: number | null; name: string | null };
@@ -36,10 +42,20 @@ type TutorDashboardData = {
     };
     recent_applications: Array<{
         id: number;
-        status: 'pending' | 'shortlisted' | 'interested' | 'not_interested' | 'rejected' | 'hired';
+        status:
+            | 'pending'
+            | 'shortlisted'
+            | 'interested'
+            | 'not_interested'
+            | 'rejected'
+            | 'hired';
         expected_salary: number | null;
         created_at: string;
-        post: { id: number | null; title: string | null; status: string | null };
+        post: {
+            id: number | null;
+            title: string | null;
+            status: string | null;
+        };
     }>;
 };
 
@@ -71,10 +87,20 @@ type AdminDashboardData = {
     }>;
     recent_applications: Array<{
         id: number;
-        status: 'pending' | 'shortlisted' | 'interested' | 'not_interested' | 'rejected' | 'hired';
+        status:
+            | 'pending'
+            | 'shortlisted'
+            | 'interested'
+            | 'not_interested'
+            | 'rejected'
+            | 'hired';
         commission_payment_status: 'unpaid' | 'partial' | 'paid' | null;
         created_at: string;
-        post: { id: number; tuition_code: string | null; title: string | null } | null;
+        post: {
+            id: number;
+            tuition_code: string | null;
+            title: string | null;
+        } | null;
         tutor: { id: number; name: string } | null;
     }>;
     recent_tutor_requests: Array<{
@@ -104,9 +130,19 @@ const STATUS_STYLES = {
     hired: 'bg-green-100 text-green-700',
 };
 
-export default function Dashboard({ role, guardian_dashboard, tutor_dashboard, admin_dashboard }: Props) {
+export default function Dashboard({
+    role,
+    guardian_dashboard,
+    tutor_dashboard,
+    admin_dashboard,
+}: Props) {
     if (role === 'admin' && admin_dashboard) {
-        const { stats, recent_posts, recent_applications, recent_tutor_requests } = admin_dashboard;
+        const {
+            stats,
+            recent_posts,
+            recent_applications,
+            recent_tutor_requests,
+        } = admin_dashboard;
 
         return (
             <>
@@ -115,30 +151,97 @@ export default function Dashboard({ role, guardian_dashboard, tutor_dashboard, a
                 <div className="space-y-6 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h1 className="text-2xl font-semibold">Admin Dashboard</h1>
+                            <h1 className="text-2xl font-semibold">
+                                Admin Dashboard
+                            </h1>
                         </div>
                     </div>
 
                     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                        <StatCard title="Guardians" value={stats.guardians} href="/admin/guardians" colorClassName="bg-sky-50 border-sky-200" />
-                        <StatCard title="Tutors" value={stats.tutors} href="/admin/tutors" colorClassName="bg-emerald-50 border-emerald-200" />
-                        <StatCard title="Tuition Posts" value={stats.tuitionPosts} href="/admin/tuition-posts" colorClassName="bg-violet-50 border-violet-200" />
-                        <StatCard title="Applications" value={stats.applications} href="/admin/applications" colorClassName="bg-amber-50 border-amber-200" />
+                        <StatCard
+                            title="Guardians"
+                            value={stats.guardians}
+                            href="/admin/guardians"
+                            colorClassName="bg-sky-50 border-sky-200"
+                        />
+                        <StatCard
+                            title="Tutors"
+                            value={stats.tutors}
+                            href="/admin/tutors"
+                            colorClassName="bg-emerald-50 border-emerald-200"
+                        />
+                        <StatCard
+                            title="Tuition Posts"
+                            value={stats.tuitionPosts}
+                            href="/admin/tuition-posts"
+                            colorClassName="bg-violet-50 border-violet-200"
+                        />
+                        <StatCard
+                            title="Applications"
+                            value={stats.applications}
+                            href="/admin/applications"
+                            colorClassName="bg-amber-50 border-amber-200"
+                        />
                     </div>
 
                     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                        <StatCard title="Published Posts" value={stats.publishedPosts} href="/admin/tuition-posts?status=published" colorClassName="bg-teal-50 border-teal-200" />
-                        <StatCard title="Assigned Posts" value={stats.assignedPosts} href="/admin/tuition-posts?status=assigned" colorClassName="bg-orange-50 border-orange-200" />
-                        <StatCard title="Pending Applications" value={stats.pendingApplications} href="/admin/applications?status=pending" colorClassName="bg-yellow-50 border-yellow-200" />
-                        <StatCard title="Shortlisted Applications" value={stats.shortlistedApplications} href="/admin/applications?status=shortlisted" colorClassName="bg-blue-50 border-blue-200" />
+                        <StatCard
+                            title="Published Posts"
+                            value={stats.publishedPosts}
+                            href="/admin/tuition-posts?status=published"
+                            colorClassName="bg-teal-50 border-teal-200"
+                        />
+                        <StatCard
+                            title="Assigned Posts"
+                            value={stats.assignedPosts}
+                            href="/admin/tuition-posts?status=assigned"
+                            colorClassName="bg-orange-50 border-orange-200"
+                        />
+                        <StatCard
+                            title="Pending Applications"
+                            value={stats.pendingApplications}
+                            href="/admin/applications?status=pending"
+                            colorClassName="bg-yellow-50 border-yellow-200"
+                        />
+                        <StatCard
+                            title="Shortlisted Applications"
+                            value={stats.shortlistedApplications}
+                            href="/admin/applications?status=shortlisted"
+                            colorClassName="bg-blue-50 border-blue-200"
+                        />
                     </div>
 
                     <div className="grid gap-4 xl:grid-cols-4">
-                        <StatCard title="Hired Applications" value={stats.hiredApplications} href="/admin/applications?status=hired" colorClassName="bg-green-50 border-green-200" />
-                        <StatCard title="Interested Applications" value={stats.contactInterested} href="/admin/applications?status=interested" colorClassName="bg-cyan-50 border-cyan-200" />
-                        <StatCard title="Tutor Requests" value={stats.tutorRequestsPending} href="/admin/tutor-requests?status=pending" colorClassName="bg-indigo-50 border-indigo-200" />
-                        <StatCard title="Commission Unpaid" value={stats.commissionUnpaid} href="/admin/commissions?payment_status=unpaid" colorClassName="bg-rose-50 border-rose-200" />
-                        <StatCard title="Commission Partial" value={stats.commissionPartial} href="/admin/commissions?payment_status=partial" colorClassName="bg-fuchsia-50 border-fuchsia-200" />
+                        <StatCard
+                            title="Hired Applications"
+                            value={stats.hiredApplications}
+                            href="/admin/applications?status=hired"
+                            colorClassName="bg-green-50 border-green-200"
+                        />
+                        <StatCard
+                            title="Interested Applications"
+                            value={stats.contactInterested}
+                            href="/admin/applications?status=interested"
+                            colorClassName="bg-cyan-50 border-cyan-200"
+                        />
+                        <StatCard
+                            title="Tutor Requests"
+                            value={stats.tutorRequestsPending}
+                            href="/admin/tutor-requests?status=pending"
+                            colorClassName="bg-indigo-50 border-indigo-200"
+                        />
+                        <StatCard
+                            title="Commission Unpaid"
+                            value={stats.commissionUnpaid}
+                            href="/admin/commissions?payment_status=unpaid"
+                            colorClassName="bg-rose-50 border-rose-200"
+                        />
+                        <StatCard
+                            title="Commission Partial"
+                            value={stats.commissionPartial}
+                            href="/admin/commissions?payment_status=partial"
+                            colorClassName="bg-fuchsia-50 border-fuchsia-200"
+                        />
                     </div>
 
                     <Card>
@@ -148,7 +251,10 @@ export default function Dashboard({ role, guardian_dashboard, tutor_dashboard, a
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="text-3xl font-semibold">
-                            <Link href="/admin/commissions" className="hover:text-blue-600">
+                            <Link
+                                href="/admin/commissions"
+                                className="hover:text-blue-600"
+                            >
                                 BDT {stats.commissionDueAmount.toLocaleString()}
                             </Link>
                         </CardContent>
@@ -161,19 +267,37 @@ export default function Dashboard({ role, guardian_dashboard, tutor_dashboard, a
                             </CardHeader>
                             <CardContent className="space-y-3">
                                 {recent_posts.length === 0 ? (
-                                    <p className="text-sm text-muted-foreground">No tuition posts found.</p>
+                                    <p className="text-sm text-muted-foreground">
+                                        No tuition posts found.
+                                    </p>
                                 ) : (
                                     recent_posts.map((post) => (
-                                        <div key={post.id} className="flex items-center justify-between gap-3 rounded-md border p-3">
+                                        <div
+                                            key={post.id}
+                                            className="flex items-center justify-between gap-3 rounded-md border p-3"
+                                        >
                                             <div>
-                                                <Link href={`/tuition-posts/${post.id}`} className="text-sm font-medium hover:text-blue-600">
-                                                    {post.title ?? `Post #${post.id}`}
+                                                <Link
+                                                    href={`/tuition-posts/${post.id}`}
+                                                    className="text-sm font-medium hover:text-blue-600"
+                                                >
+                                                    {post.title ??
+                                                        `Post #${post.id}`}
                                                 </Link>
                                                 <p className="text-xs text-muted-foreground">
-                                                    {post.tuition_code ?? 'No code'} | {post.guardian?.name ?? 'Unknown guardian'} | {post.applications_count} applications
+                                                    {post.tuition_code ??
+                                                        'No code'}{' '}
+                                                    |{' '}
+                                                    {post.guardian?.name ??
+                                                        'Unknown guardian'}{' '}
+                                                    | {post.applications_count}{' '}
+                                                    applications
                                                 </p>
                                             </div>
-                                            <Link href="/admin/tuition-posts" className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium capitalize hover:bg-muted/80">
+                                            <Link
+                                                href="/admin/tuition-posts"
+                                                className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium capitalize hover:bg-muted/80"
+                                            >
                                                 {post.status}
                                             </Link>
                                         </div>
@@ -188,30 +312,51 @@ export default function Dashboard({ role, guardian_dashboard, tutor_dashboard, a
                             </CardHeader>
                             <CardContent className="space-y-3">
                                 {recent_applications.length === 0 ? (
-                                    <p className="text-sm text-muted-foreground">No applications found.</p>
+                                    <p className="text-sm text-muted-foreground">
+                                        No applications found.
+                                    </p>
                                 ) : (
                                     recent_applications.map((application) => (
-                                        <div key={application.id} className="space-y-2 rounded-md border p-3">
+                                        <div
+                                            key={application.id}
+                                            className="space-y-2 rounded-md border p-3"
+                                        >
                                             <div className="flex items-center justify-between gap-2">
-                                                <Link href={`/admin/applications?status=${application.status}`} className="text-sm font-medium hover:text-blue-600">
-                                                    {application.tutor?.name ?? 'Unknown tutor'}
+                                                <Link
+                                                    href={`/admin/applications?status=${application.status}`}
+                                                    className="text-sm font-medium hover:text-blue-600"
+                                                >
+                                                    {application.tutor?.name ??
+                                                        'Unknown tutor'}
                                                 </Link>
-                                                <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${STATUS_STYLES[application.status]}`}>
+                                                <span
+                                                    className={`rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${STATUS_STYLES[application.status]}`}
+                                                >
                                                     {application.status}
                                                 </span>
                                             </div>
                                             <Link
-                                                href={application.post?.tuition_code
-                                                    ? `/admin/applications?tuition_code=${application.post.tuition_code}`
-                                                    : '/admin/applications'}
+                                                href={
+                                                    application.post
+                                                        ?.tuition_code
+                                                        ? `/admin/applications?tuition_code=${application.post.tuition_code}`
+                                                        : '/admin/applications'
+                                                }
                                                 className="block text-xs text-muted-foreground hover:text-blue-600"
                                             >
-                                                {application.post?.tuition_code ?? 'No code'} | {application.post?.title ?? `Post #${application.post?.id ?? '-'}`}
+                                                {application.post
+                                                    ?.tuition_code ??
+                                                    'No code'}{' '}
+                                                |{' '}
+                                                {application.post?.title ??
+                                                    `Post #${application.post?.id ?? '-'}`}
                                             </Link>
                                             <div className="flex gap-2">
                                                 {application.commission_payment_status && (
-                                                    <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium capitalize text-zinc-700">
-                                                        {application.commission_payment_status}
+                                                    <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 capitalize">
+                                                        {
+                                                            application.commission_payment_status
+                                                        }
                                                     </span>
                                                 )}
                                             </div>
@@ -227,20 +372,36 @@ export default function Dashboard({ role, guardian_dashboard, tutor_dashboard, a
                             </CardHeader>
                             <CardContent className="space-y-3">
                                 {recent_tutor_requests.length === 0 ? (
-                                    <p className="text-sm text-muted-foreground">No tutor requests found.</p>
+                                    <p className="text-sm text-muted-foreground">
+                                        No tutor requests found.
+                                    </p>
                                 ) : (
                                     recent_tutor_requests.map((requestRow) => (
-                                        <div key={requestRow.id} className="space-y-2 rounded-md border p-3">
+                                        <div
+                                            key={requestRow.id}
+                                            className="space-y-2 rounded-md border p-3"
+                                        >
                                             <div className="flex items-center justify-between gap-2">
-                                                <Link href="/admin/tutor-requests" className="text-sm font-medium hover:text-blue-600">
-                                                    {requestRow.tutor?.name ?? 'Unknown tutor'}
+                                                <Link
+                                                    href="/admin/tutor-requests"
+                                                    className="text-sm font-medium hover:text-blue-600"
+                                                >
+                                                    {requestRow.tutor?.name ??
+                                                        'Unknown tutor'}
                                                 </Link>
-                                                <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium capitalize text-indigo-700">
+                                                <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium text-indigo-700 capitalize">
                                                     {requestRow.status}
                                                 </span>
                                             </div>
                                             <p className="text-xs text-muted-foreground">
-                                                {requestRow.subject ?? 'No subject'} | {requestRow.location ?? 'No location'} | {requestRow.guardian?.name ?? 'Unknown guardian'}
+                                                {requestRow.subject ??
+                                                    'No subject'}{' '}
+                                                |{' '}
+                                                {requestRow.location ??
+                                                    'No location'}{' '}
+                                                |{' '}
+                                                {requestRow.guardian?.name ??
+                                                    'Unknown guardian'}
                                             </p>
                                         </div>
                                     ))
@@ -262,19 +423,46 @@ export default function Dashboard({ role, guardian_dashboard, tutor_dashboard, a
                 <div className="space-y-6 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h1 className="text-2xl font-semibold">Guardian Dashboard</h1>
-                            <p className="text-sm text-muted-foreground">Track your tuition posts and incoming applications.</p>
+                            <h1 className="text-2xl font-semibold">
+                                Guardian Dashboard
+                            </h1>
+                            <p className="text-sm text-muted-foreground">
+                                Track your tuition posts and incoming
+                                applications.
+                            </p>
                         </div>
                         <Button asChild>
-                            <Link href="/guardian/tuition-posts/create">Post New Tuition</Link>
+                            <Link href="/guardian/tuition-posts/create">
+                                Post New Tuition
+                            </Link>
                         </Button>
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                        <StatCard title="Total Posts" value={stats.total_posts} href="/guardian/tuition-posts" colorClassName="bg-violet-50 border-violet-200" />
-                        <StatCard title="Published Posts" value={stats.published_posts} href="/guardian/tuition-posts?status=published" colorClassName="bg-teal-50 border-teal-200" />
-                        <StatCard title="All Applications" value={stats.total_applications} href="/guardian/applications" colorClassName="bg-amber-50 border-amber-200" />
-                        <StatCard title="Pending Applications" value={stats.pending_applications} href="/guardian/applications?status=pending" colorClassName="bg-yellow-50 border-yellow-200" />
+                        <StatCard
+                            title="Total Posts"
+                            value={stats.total_posts}
+                            href="/guardian/tuition-posts"
+                            colorClassName="bg-violet-50 border-violet-200"
+                        />
+                        <StatCard
+                            title="Published Posts"
+                            value={stats.published_posts}
+                            href="/guardian/tuition-posts?status=published"
+                            colorClassName="bg-teal-50 border-teal-200"
+                        />
+                        <StatCard
+                            title="All Applications"
+                            value={stats.total_applications}
+                            href="/guardian/applications"
+                            colorClassName="bg-amber-50 border-amber-200"
+                        />
+                        <StatCard
+                            title="Pending Applications"
+                            value={stats.pending_applications}
+                            href="/guardian/applications?status=pending"
+                            colorClassName="bg-yellow-50 border-yellow-200"
+                        />
                     </div>
 
                     <div className="grid gap-4 xl:grid-cols-2">
@@ -284,20 +472,44 @@ export default function Dashboard({ role, guardian_dashboard, tutor_dashboard, a
                             </CardHeader>
                             <CardContent className="space-y-3">
                                 {recent_posts.length === 0 ? (
-                                    <p className="text-sm text-muted-foreground">No posts yet. Create your first tuition post.</p>
+                                    <p className="text-sm text-muted-foreground">
+                                        No posts yet. Create your first tuition
+                                        post.
+                                    </p>
                                 ) : (
                                     recent_posts.map((post) => (
-                                        <div key={post.id} className="flex items-center justify-between rounded-md border p-3">
+                                        <div
+                                            key={post.id}
+                                            className="flex items-center justify-between rounded-md border p-3"
+                                        >
                                             <div>
-                                                <Link href={`/guardian/tuition-posts/${post.id}/edit`} className="text-sm font-medium hover:text-blue-600">
-                                                    {post.title ?? `Tuition Post #${post.id}`}
+                                                <Link
+                                                    href={`/guardian/tuition-posts/${post.id}/edit`}
+                                                    className="text-sm font-medium hover:text-blue-600"
+                                                >
+                                                    {post.title ??
+                                                        `Tuition Post #${post.id}`}
                                                 </Link>
                                                 <p className="text-xs text-muted-foreground capitalize">
-                                                    {post.status} · {post.applications_count} application{post.applications_count !== 1 ? 's' : ''}
+                                                    {post.status} ·{' '}
+                                                    {post.applications_count}{' '}
+                                                    application
+                                                    {post.applications_count !==
+                                                    1
+                                                        ? 's'
+                                                        : ''}
                                                 </p>
                                             </div>
-                                            <Button variant="outline" size="sm" asChild>
-                                                <Link href={`/guardian/tuition-posts/${post.id}/applications`}>View</Link>
+                                            <Button
+                                                variant="outline"
+                                                size="sm"
+                                                asChild
+                                            >
+                                                <Link
+                                                    href={`/guardian/tuition-posts/${post.id}/applications`}
+                                                >
+                                                    View
+                                                </Link>
                                             </Button>
                                         </div>
                                     ))
@@ -311,14 +523,24 @@ export default function Dashboard({ role, guardian_dashboard, tutor_dashboard, a
                             </CardHeader>
                             <CardContent className="space-y-3">
                                 {recent_applications.length === 0 ? (
-                                    <p className="text-sm text-muted-foreground">No applications received yet.</p>
+                                    <p className="text-sm text-muted-foreground">
+                                        No applications received yet.
+                                    </p>
                                 ) : (
                                     recent_applications.map((application) => (
-                                        <div key={application.id} className="flex items-center justify-between gap-3 rounded-md border p-3">
+                                        <div
+                                            key={application.id}
+                                            className="flex items-center justify-between gap-3 rounded-md border p-3"
+                                        >
                                             <div>
-                                                <p className="text-sm font-medium">{application.tutor.name ?? 'Unknown Tutor'}</p>
+                                                <p className="text-sm font-medium">
+                                                    {application.tutor.name ??
+                                                        'Unknown Tutor'}
+                                                </p>
                                                 <p className="text-xs text-muted-foreground">
-                                                    Applied to {application.post.title ?? `Post #${application.post.id}`}
+                                                    Applied to{' '}
+                                                    {application.post.title ??
+                                                        `Post #${application.post.id}`}
                                                 </p>
                                             </div>
                                             <span
@@ -346,16 +568,41 @@ export default function Dashboard({ role, guardian_dashboard, tutor_dashboard, a
                 <div className="space-y-6 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h1 className="text-2xl font-semibold">Tutor Portal</h1>
-                            <p className="text-sm text-muted-foreground">Track your applications and keep your profile ready for new opportunities.</p>
+                            <h1 className="text-2xl font-semibold">
+                                Tutor Portal
+                            </h1>
+                            <p className="text-sm text-muted-foreground">
+                                Track your applications and keep your profile
+                                ready for new opportunities.
+                            </p>
                         </div>
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                        <StatCard title="Total Applications" value={stats.total_applications} href="/tutor/applications" colorClassName="bg-sky-50 border-sky-200" />
-                        <StatCard title="Pending Review" value={stats.pending_applications} href="/tutor/applications?status=pending" colorClassName="bg-yellow-50 border-yellow-200" />
-                        <StatCard title="Shortlisted" value={stats.shortlisted_applications} href="/tutor/applications?status=shortlisted" colorClassName="bg-blue-50 border-blue-200" />
-                        <StatCard title="Hired" value={stats.hired_applications} href="/tutor/applications?status=hired" colorClassName="bg-green-50 border-green-200" />
+                        <StatCard
+                            title="Total Applications"
+                            value={stats.total_applications}
+                            href="/tutor/applications"
+                            colorClassName="bg-sky-50 border-sky-200"
+                        />
+                        <StatCard
+                            title="Pending Review"
+                            value={stats.pending_applications}
+                            href="/tutor/applications?status=pending"
+                            colorClassName="bg-yellow-50 border-yellow-200"
+                        />
+                        <StatCard
+                            title="Shortlisted"
+                            value={stats.shortlisted_applications}
+                            href="/tutor/applications?status=shortlisted"
+                            colorClassName="bg-blue-50 border-blue-200"
+                        />
+                        <StatCard
+                            title="Hired"
+                            value={stats.hired_applications}
+                            href="/tutor/applications?status=hired"
+                            colorClassName="bg-green-50 border-green-200"
+                        />
                     </div>
 
                     <Card>
@@ -364,27 +611,48 @@ export default function Dashboard({ role, guardian_dashboard, tutor_dashboard, a
                         </CardHeader>
                         <CardContent className="space-y-3">
                             {recent_applications.length === 0 ? (
-                                <p className="text-sm text-muted-foreground">You have not applied yet. Explore current tuition posts and apply to relevant ones.</p>
+                                <p className="text-sm text-muted-foreground">
+                                    You have not applied yet. Explore current
+                                    tuition posts and apply to relevant ones.
+                                </p>
                             ) : (
                                 recent_applications.map((application) => (
-                                    <div key={application.id} className="flex items-center justify-between gap-3 rounded-md border p-3">
+                                    <div
+                                        key={application.id}
+                                        className="flex items-center justify-between gap-3 rounded-md border p-3"
+                                    >
                                         <div>
-                                            {application.post.id && application.post.status === 'published' ? (
+                                            {application.post.id &&
+                                            application.post.status ===
+                                                'published' ? (
                                                 <Link
                                                     href={`/tuition-posts/${application.post.id}`}
                                                     className="text-sm font-medium hover:text-blue-600"
                                                 >
-                                                    {application.post.title ?? `Tuition Post #${application.post.id}`}
+                                                    {application.post.title ??
+                                                        `Tuition Post #${application.post.id}`}
                                                 </Link>
                                             ) : (
                                                 <p className="text-sm font-medium">
-                                                    {application.post.title ?? `Tuition Post #${application.post.id ?? application.id}`}
+                                                    {application.post.title ??
+                                                        `Tuition Post #${application.post.id ?? application.id}`}
                                                 </p>
                                             )}
                                             <p className="text-xs text-muted-foreground">
-                                                Applied {new Date(application.created_at).toLocaleDateString('en-BD', { month: 'short', day: 'numeric', year: 'numeric' })}
-                                                {application.expected_salary ? ` - Expected salary ${application.expected_salary.toLocaleString()}` : ''}
-                                                {application.post.status && application.post.status !== 'published'
+                                                Applied{' '}
+                                                {new Date(
+                                                    application.created_at,
+                                                ).toLocaleDateString('en-BD', {
+                                                    month: 'short',
+                                                    day: 'numeric',
+                                                    year: 'numeric',
+                                                })}
+                                                {application.expected_salary
+                                                    ? ` - Expected salary ${application.expected_salary.toLocaleString()}`
+                                                    : ''}
+                                                {application.post.status &&
+                                                application.post.status !==
+                                                    'published'
                                                     ? ` - Post is ${application.post.status}`
                                                     : ''}
                                             </p>
@@ -435,7 +703,9 @@ function StatCard({
     return (
         <Card className={colorClassName}>
             <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
+                <CardTitle className="text-sm font-medium text-muted-foreground">
+                    {title}
+                </CardTitle>
             </CardHeader>
             <CardContent className="text-3xl font-semibold">
                 {isClickable ? (
@@ -443,7 +713,9 @@ function StatCard({
                         {value}
                     </Link>
                 ) : (
-                    <span className={href ? 'text-muted-foreground' : ''}>{value}</span>
+                    <span className={href ? 'text-muted-foreground' : ''}>
+                        {value}
+                    </span>
                 )}
             </CardContent>
         </Card>

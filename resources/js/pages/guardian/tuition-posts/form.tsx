@@ -10,7 +10,14 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-type Option = { id: number; name: string; type?: string; division_id?: number; district_id?: number; group_name?: string };
+type Option = {
+    id: number;
+    name: string;
+    type?: string;
+    division_id?: number;
+    district_id?: number;
+    group_name?: string;
+};
 
 type Student = {
     student_name: string;
@@ -43,7 +50,10 @@ type PostShape = {
     students: Array<Student & { subject_ids: number[] }>;
 };
 
-const CLASS_LEVELS: Record<Exclude<Student['academic_level'], ''>, { value: string; label: string }[]> = {
+const CLASS_LEVELS: Record<
+    Exclude<Student['academic_level'], ''>,
+    { value: string; label: string }[]
+> = {
     primary: [
         { value: 'nursery', label: 'Nursery' },
         { value: 'kg', label: 'KG' },
@@ -68,14 +78,28 @@ const CLASS_LEVELS: Record<Exclude<Student['academic_level'], ''>, { value: stri
 };
 
 const SELECT_STYLES = {
-    control: (base: object) => ({ ...base, backgroundColor: 'var(--background)', borderColor: 'var(--border)', minHeight: '38px' }),
-    menu: (base: object) => ({ ...base, backgroundColor: 'var(--background)', zIndex: 50 }),
+    control: (base: object) => ({
+        ...base,
+        backgroundColor: 'var(--background)',
+        borderColor: 'var(--border)',
+        minHeight: '38px',
+    }),
+    menu: (base: object) => ({
+        ...base,
+        backgroundColor: 'var(--background)',
+        zIndex: 50,
+    }),
     option: (base: object, state: { isFocused: boolean }) => ({
         ...base,
-        backgroundColor: state.isFocused ? 'var(--accent)' : 'var(--background)',
+        backgroundColor: state.isFocused
+            ? 'var(--accent)'
+            : 'var(--background)',
         color: 'var(--foreground)',
     }),
-    multiValue: (base: object) => ({ ...base, backgroundColor: 'var(--accent)' }),
+    multiValue: (base: object) => ({
+        ...base,
+        backgroundColor: 'var(--accent)',
+    }),
     singleValue: (base: object) => ({ ...base, color: 'var(--foreground)' }),
     input: (base: object) => ({ ...base, color: 'var(--foreground)' }),
 };
@@ -119,15 +143,25 @@ export default function TuitionPostForm({
     subjects: Option[];
 }) {
     const isEdit = Boolean(post?.id);
-    const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
+    const [clientErrors, setClientErrors] = useState<Record<string, string>>(
+        {},
+    );
 
-    const { data, setData, post: submitPost, put, processing, errors: rawErrors, clearErrors } = useForm<PostShape>({
+    const {
+        data,
+        setData,
+        post: submitPost,
+        put,
+        processing,
+        errors: rawErrors,
+        clearErrors,
+    } = useForm<PostShape>({
         title: post?.title ?? '',
         division_id: post?.division_id ?? 0,
         district_id: post?.district_id ?? 0,
         subdistrict_id: post?.subdistrict_id ?? 0,
         address_line: post?.address_line ?? '',
-        salary_type: (post?.salary_type === 'range' ? 'range' : 'fixed'),
+        salary_type: post?.salary_type === 'range' ? 'range' : 'fixed',
         // fixed stores the amount in salary_min; salary_max is only used for range
         salary_min: post?.salary_min ?? null,
         salary_max: post?.salary_max ?? null,
@@ -157,126 +191,247 @@ export default function TuitionPostForm({
         [rawErrors, clientErrors],
     );
 
-    const filteredDistricts = districts.filter((d) => d.division_id === data.division_id);
-    const filteredSubdistricts = subdistricts.filter((s) => s.district_id === data.district_id);
-    const subdistrictOptions = filteredSubdistricts.map((s) => ({ value: s.id, label: s.name }));
-    const selectedSubdistrict = subdistrictOptions.find((o) => o.value === data.subdistrict_id) ?? null;
+    const filteredDistricts = districts.filter(
+        (d) => d.division_id === data.division_id,
+    );
+    const filteredSubdistricts = subdistricts.filter(
+        (s) => s.district_id === data.district_id,
+    );
+    const subdistrictOptions = filteredSubdistricts.map((s) => ({
+        value: s.id,
+        label: s.name,
+    }));
+    const selectedSubdistrict =
+        subdistrictOptions.find((o) => o.value === data.subdistrict_id) ?? null;
 
-    const universityOptions = universities.map((u) => ({ value: u.id, label: u.name }));
-    const subjectOptions = subjects.map((s) => ({ value: s.id, label: s.name }));
-    const daysOptions = Array.from({ length: 7 }, (_, i) => ({ value: i + 1, label: `${i + 1} day${i > 0 ? 's' : ''}` }));
+    const universityOptions = universities.map((u) => ({
+        value: u.id,
+        label: u.name,
+    }));
+    const subjectOptions = subjects.map((s) => ({
+        value: s.id,
+        label: s.name,
+    }));
+    const daysOptions = Array.from({ length: 7 }, (_, i) => ({
+        value: i + 1,
+        label: `${i + 1} day${i > 0 ? 's' : ''}`,
+    }));
     const timeSlotOptions = [
-        '6am-7am', '7am-8am', '8am-9am', '9am-10am', '10am-11am', '11am-12pm',
-        '12pm-1pm', '1pm-2pm', '2pm-3pm', '3pm-4pm', '4pm-5pm', '5pm-6pm',
-        '6pm-7pm', '7pm-8pm', '8pm-9pm', '9pm-10pm',
+        '6am-7am',
+        '7am-8am',
+        '8am-9am',
+        '9am-10am',
+        '10am-11am',
+        '11am-12pm',
+        '12pm-1pm',
+        '1pm-2pm',
+        '2pm-3pm',
+        '3pm-4pm',
+        '4pm-5pm',
+        '5pm-6pm',
+        '6pm-7pm',
+        '7pm-8pm',
+        '8pm-9pm',
+        '9pm-10pm',
     ].map((s) => ({ value: s, label: s }));
 
     const validateClient = (): Record<string, string> => {
         const nextErrors: Record<string, string> = {};
         const validDivisionIds = new Set(divisions.map((d) => d.id));
         const validDistrictIds = new Set(filteredDistricts.map((d) => d.id));
-        const validSubdistrictIds = new Set(filteredSubdistricts.map((s) => s.id));
+        const validSubdistrictIds = new Set(
+            filteredSubdistricts.map((s) => s.id),
+        );
         const validUniversityIds = new Set(universities.map((u) => u.id));
         const validSubjectIds = new Set(subjects.map((s) => s.id));
 
-        const result = postClientSchema.superRefine((payload, ctx) => {
-            if (!payload.division_id || !validDivisionIds.has(payload.division_id)) {
-                ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['division_id'], message: 'Please select a valid division.' });
-            }
-
-            if (!payload.district_id || !validDistrictIds.has(payload.district_id)) {
-                ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['district_id'], message: 'Please select a valid district.' });
-            }
-
-            if (!payload.subdistrict_id || !validSubdistrictIds.has(payload.subdistrict_id)) {
-                ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['subdistrict_id'], message: 'Please select a valid area.' });
-            }
-
-            if (!payload.days_per_week || payload.days_per_week < 1 || payload.days_per_week > 7) {
-                ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['days_per_week'], message: 'Days per week must be between 1 and 7.' });
-            }
-
-            if (payload.salary_type === 'fixed' && (payload.salary_min === null || payload.salary_min <= 0)) {
-                ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['salary_min'], message: 'Salary amount is required.' });
-            }
-
-            if (payload.salary_type === 'range') {
-                if (payload.salary_min === null || payload.salary_max === null || payload.salary_min <= 0 || payload.salary_max <= 0) {
-                    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['salary_min'], message: 'Salary range requires both minimum and maximum.' });
-                    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['salary_max'], message: 'Salary range requires both minimum and maximum.' });
-                } else if (payload.salary_max < payload.salary_min) {
-                    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['salary_max'], message: 'Maximum salary must be greater than or equal to minimum salary.' });
+        const result = postClientSchema
+            .superRefine((payload, ctx) => {
+                if (
+                    !payload.division_id ||
+                    !validDivisionIds.has(payload.division_id)
+                ) {
+                    ctx.addIssue({
+                        code: z.ZodIssueCode.custom,
+                        path: ['division_id'],
+                        message: 'Please select a valid division.',
+                    });
                 }
-            }
 
-            if (payload.required_experience_months !== null && (payload.required_experience_months < 0 || payload.required_experience_months > 600)) {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    path: ['required_experience_months'],
-                    message: 'Experience must be between 0 and 600 months.',
+                if (
+                    !payload.district_id ||
+                    !validDistrictIds.has(payload.district_id)
+                ) {
+                    ctx.addIssue({
+                        code: z.ZodIssueCode.custom,
+                        path: ['district_id'],
+                        message: 'Please select a valid district.',
+                    });
+                }
+
+                if (
+                    !payload.subdistrict_id ||
+                    !validSubdistrictIds.has(payload.subdistrict_id)
+                ) {
+                    ctx.addIssue({
+                        code: z.ZodIssueCode.custom,
+                        path: ['subdistrict_id'],
+                        message: 'Please select a valid area.',
+                    });
+                }
+
+                if (
+                    !payload.days_per_week ||
+                    payload.days_per_week < 1 ||
+                    payload.days_per_week > 7
+                ) {
+                    ctx.addIssue({
+                        code: z.ZodIssueCode.custom,
+                        path: ['days_per_week'],
+                        message: 'Days per week must be between 1 and 7.',
+                    });
+                }
+
+                if (
+                    payload.salary_type === 'fixed' &&
+                    (payload.salary_min === null || payload.salary_min <= 0)
+                ) {
+                    ctx.addIssue({
+                        code: z.ZodIssueCode.custom,
+                        path: ['salary_min'],
+                        message: 'Salary amount is required.',
+                    });
+                }
+
+                if (payload.salary_type === 'range') {
+                    if (
+                        payload.salary_min === null ||
+                        payload.salary_max === null ||
+                        payload.salary_min <= 0 ||
+                        payload.salary_max <= 0
+                    ) {
+                        ctx.addIssue({
+                            code: z.ZodIssueCode.custom,
+                            path: ['salary_min'],
+                            message:
+                                'Salary range requires both minimum and maximum.',
+                        });
+                        ctx.addIssue({
+                            code: z.ZodIssueCode.custom,
+                            path: ['salary_max'],
+                            message:
+                                'Salary range requires both minimum and maximum.',
+                        });
+                    } else if (payload.salary_max < payload.salary_min) {
+                        ctx.addIssue({
+                            code: z.ZodIssueCode.custom,
+                            path: ['salary_max'],
+                            message:
+                                'Maximum salary must be greater than or equal to minimum salary.',
+                        });
+                    }
+                }
+
+                if (
+                    payload.required_experience_months !== null &&
+                    (payload.required_experience_months < 0 ||
+                        payload.required_experience_months > 600)
+                ) {
+                    ctx.addIssue({
+                        code: z.ZodIssueCode.custom,
+                        path: ['required_experience_months'],
+                        message: 'Experience must be between 0 and 600 months.',
+                    });
+                }
+
+                if (payload.students.length < 1) {
+                    ctx.addIssue({
+                        code: z.ZodIssueCode.custom,
+                        path: ['students'],
+                        message: 'Please add at least one student.',
+                    });
+                }
+
+                payload.students.forEach((student, index) => {
+                    if (!student.academic_level) {
+                        ctx.addIssue({
+                            code: z.ZodIssueCode.custom,
+                            path: ['students', index, 'academic_level'],
+                            message:
+                                'Please select an academic level for the student.',
+                        });
+                    }
+
+                    if (
+                        student.academic_level !== 'honors' &&
+                        !student.class_level.trim()
+                    ) {
+                        ctx.addIssue({
+                            code: z.ZodIssueCode.custom,
+                            path: ['students', index, 'class_level'],
+                            message:
+                                'Class level is required for this academic level.',
+                        });
+                    }
+
+                    if (
+                        ['9', '10', '11', '12'].includes(student.class_level) &&
+                        !student.academic_group.trim()
+                    ) {
+                        ctx.addIssue({
+                            code: z.ZodIssueCode.custom,
+                            path: ['students', index, 'academic_group'],
+                            message: 'Group is required for class 9 to 12.',
+                        });
+                    }
+
+                    if (
+                        student.academic_level === 'honors' &&
+                        !student.honors_subject.trim()
+                    ) {
+                        ctx.addIssue({
+                            code: z.ZodIssueCode.custom,
+                            path: ['students', index, 'honors_subject'],
+                            message:
+                                'Honors subject is required for honors level.',
+                        });
+                    }
+
+                    if (!student.subject_ids?.length) {
+                        ctx.addIssue({
+                            code: z.ZodIssueCode.custom,
+                            path: ['students', index, 'subject_ids'],
+                            message:
+                                'Please select at least one subject for the student.',
+                        });
+                    } else if (
+                        student.subject_ids.some(
+                            (id) => !validSubjectIds.has(id),
+                        )
+                    ) {
+                        ctx.addIssue({
+                            code: z.ZodIssueCode.custom,
+                            path: ['students', index, 'subject_ids'],
+                            message:
+                                'One or more selected subjects are invalid.',
+                        });
+                    }
                 });
-            }
 
-            if (payload.students.length < 1) {
-                ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['students'], message: 'Please add at least one student.' });
-            }
-
-            payload.students.forEach((student, index) => {
-                if (!student.academic_level) {
+                if (
+                    payload.preferred_university_ids.some(
+                        (id) => !validUniversityIds.has(id),
+                    )
+                ) {
                     ctx.addIssue({
                         code: z.ZodIssueCode.custom,
-                        path: ['students', index, 'academic_level'],
-                        message: 'Please select an academic level for the student.',
+                        path: ['preferred_university_ids'],
+                        message:
+                            'One or more selected universities are invalid.',
                     });
                 }
-
-                if (student.academic_level !== 'honors' && !student.class_level.trim()) {
-                    ctx.addIssue({
-                        code: z.ZodIssueCode.custom,
-                        path: ['students', index, 'class_level'],
-                        message: 'Class level is required for this academic level.',
-                    });
-                }
-
-                if (['9', '10', '11', '12'].includes(student.class_level) && !student.academic_group.trim()) {
-                    ctx.addIssue({
-                        code: z.ZodIssueCode.custom,
-                        path: ['students', index, 'academic_group'],
-                        message: 'Group is required for class 9 to 12.',
-                    });
-                }
-
-                if (student.academic_level === 'honors' && !student.honors_subject.trim()) {
-                    ctx.addIssue({
-                        code: z.ZodIssueCode.custom,
-                        path: ['students', index, 'honors_subject'],
-                        message: 'Honors subject is required for honors level.',
-                    });
-                }
-
-                if (!student.subject_ids?.length) {
-                    ctx.addIssue({
-                        code: z.ZodIssueCode.custom,
-                        path: ['students', index, 'subject_ids'],
-                        message: 'Please select at least one subject for the student.',
-                    });
-                } else if (student.subject_ids.some((id) => !validSubjectIds.has(id))) {
-                    ctx.addIssue({
-                        code: z.ZodIssueCode.custom,
-                        path: ['students', index, 'subject_ids'],
-                        message: 'One or more selected subjects are invalid.',
-                    });
-                }
-            });
-
-            if (payload.preferred_university_ids.some((id) => !validUniversityIds.has(id))) {
-                ctx.addIssue({
-                    code: z.ZodIssueCode.custom,
-                    path: ['preferred_university_ids'],
-                    message: 'One or more selected universities are invalid.',
-                });
-            }
-        }).safeParse(data);
+            })
+            .safeParse(data);
 
         if (!result.success) {
             result.error.issues.forEach((issue) => {
@@ -322,14 +477,19 @@ export default function TuitionPostForm({
     };
 
     const updateStudent = (index: number, patch: Partial<Student>) => {
-        const keys = Object.keys(patch).map((key) => `students.${index}.${key}`);
+        const keys = Object.keys(patch).map(
+            (key) => `students.${index}.${key}`,
+        );
         clearFieldErrors(...keys);
         const next = [...data.students];
         next[index] = { ...next[index], ...patch };
         setData('students', next);
     };
 
-    const handleAcademicLevelChange = (index: number, level: Student['academic_level']) => {
+    const handleAcademicLevelChange = (
+        index: number,
+        level: Student['academic_level'],
+    ) => {
         updateStudent(index, { academic_level: level, class_level: '' });
     };
 
@@ -337,12 +497,18 @@ export default function TuitionPostForm({
         clearFieldErrors('preferred_time_slots');
 
         if (checked) {
-            setData('preferred_time_slots', Array.from(new Set([...data.preferred_time_slots, slot])));
+            setData(
+                'preferred_time_slots',
+                Array.from(new Set([...data.preferred_time_slots, slot])),
+            );
 
             return;
         }
 
-        setData('preferred_time_slots', data.preferred_time_slots.filter((s) => s !== slot));
+        setData(
+            'preferred_time_slots',
+            data.preferred_time_slots.filter((s) => s !== slot),
+        );
     };
 
     return (
@@ -351,11 +517,16 @@ export default function TuitionPostForm({
             <form onSubmit={submit} className="space-y-6 p-4">
                 <div className="flex items-center gap-3">
                     <Button type="button" variant="outline" size="icon" asChild>
-                        <Link href="/guardian/tuition-posts" aria-label="Back to My Tuition Posts">
+                        <Link
+                            href="/guardian/tuition-posts"
+                            aria-label="Back to My Tuition Posts"
+                        >
                             <ArrowLeft className="size-4" />
                         </Link>
                     </Button>
-                    <h1 className="text-2xl font-semibold">{isEdit ? 'Edit Tuition Job' : 'Post Tuition Job'}</h1>
+                    <h1 className="text-2xl font-semibold">
+                        {isEdit ? 'Edit Tuition Job' : 'Post Tuition Job'}
+                    </h1>
                 </div>
 
                 <div className="grid items-end gap-4 md:grid-cols-2">
@@ -378,7 +549,10 @@ export default function TuitionPostForm({
                             value={data.status}
                             onChange={(e) => {
                                 clearFieldErrors('status');
-                                setData('status', e.target.value as PostShape['status']);
+                                setData(
+                                    'status',
+                                    e.target.value as PostShape['status'],
+                                );
                             }}
                         >
                             <option value="draft">Draft</option>
@@ -389,17 +563,25 @@ export default function TuitionPostForm({
 
                 <div>
                     <h3 className="text-sm font-medium">Tuition Location</h3>
-                    <p className="text-xs text-muted-foreground">Where will the tuition sessions take place?</p>
+                    <p className="text-xs text-muted-foreground">
+                        Where will the tuition sessions take place?
+                    </p>
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-3">
                     <div>
-                        <Label>Division <span className="text-destructive">*</span></Label>
+                        <Label>
+                            Division <span className="text-destructive">*</span>
+                        </Label>
                         <select
                             className="mt-1 w-full rounded-md border bg-background px-3 py-2"
                             value={data.division_id}
                             onChange={(e) => {
-                                clearFieldErrors('division_id', 'district_id', 'subdistrict_id');
+                                clearFieldErrors(
+                                    'division_id',
+                                    'district_id',
+                                    'subdistrict_id',
+                                );
                                 setData('division_id', Number(e.target.value));
                                 setData('district_id', 0);
                                 setData('subdistrict_id', 0);
@@ -407,34 +589,54 @@ export default function TuitionPostForm({
                         >
                             <option value={0}>Select division</option>
                             {divisions.map((d) => (
-                                <option key={d.id} value={d.id}>{d.name}</option>
+                                <option key={d.id} value={d.id}>
+                                    {d.name}
+                                </option>
                             ))}
                         </select>
-                        <p className="mt-1 text-xs text-muted-foreground">Step 1: Select a division first.</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                            Step 1: Select a division first.
+                        </p>
                         <InputError message={errors['division_id']} />
                     </div>
                     <div>
-                        <Label>District <span className="text-destructive">*</span></Label>
+                        <Label>
+                            District <span className="text-destructive">*</span>
+                        </Label>
                         <select
                             className="mt-1 w-full rounded-md border bg-background px-3 py-2 disabled:opacity-60"
                             value={data.district_id}
                             onChange={(e) => {
-                                clearFieldErrors('district_id', 'subdistrict_id');
+                                clearFieldErrors(
+                                    'district_id',
+                                    'subdistrict_id',
+                                );
                                 setData('district_id', Number(e.target.value));
                                 setData('subdistrict_id', 0);
                             }}
                             disabled={!data.division_id}
                         >
-                            <option value={0}>{data.division_id ? 'Select district' : 'Select division first'}</option>
+                            <option value={0}>
+                                {data.division_id
+                                    ? 'Select district'
+                                    : 'Select division first'}
+                            </option>
                             {filteredDistricts.map((d) => (
-                                <option key={d.id} value={d.id}>{d.name}</option>
+                                <option key={d.id} value={d.id}>
+                                    {d.name}
+                                </option>
                             ))}
                         </select>
-                        <p className="mt-1 text-xs text-muted-foreground">Step 2: Select a district after choosing division.</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                            Step 2: Select a district after choosing division.
+                        </p>
                         <InputError message={errors['district_id']} />
                     </div>
                     <div>
-                        <Label>Area (Upazila/Thana) <span className="text-destructive">*</span></Label>
+                        <Label>
+                            Area (Upazila/Thana){' '}
+                            <span className="text-destructive">*</span>
+                        </Label>
                         <ReactSelect
                             instanceId="subdistrict"
                             isSearchable
@@ -455,7 +657,10 @@ export default function TuitionPostForm({
                             isDisabled={!data.district_id}
                             className="mt-1"
                         />
-                        <p className="mt-1 text-xs text-muted-foreground">Step 3: Select area (upazila/thana) after choosing district.</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                            Step 3: Select area (upazila/thana) after choosing
+                            district.
+                        </p>
                         <InputError message={errors['subdistrict_id']} />
                     </div>
                 </div>
@@ -463,13 +668,23 @@ export default function TuitionPostForm({
                 {/* Salary */}
                 <div className="grid gap-4 md:grid-cols-3">
                     <div>
-                        <Label>Salary Type <span className="text-destructive">*</span></Label>
+                        <Label>
+                            Salary Type{' '}
+                            <span className="text-destructive">*</span>
+                        </Label>
                         <select
                             className="mt-1 w-full rounded-md border bg-background px-3 py-2"
                             value={data.salary_type}
                             onChange={(e) => {
-                                clearFieldErrors('salary_type', 'salary_min', 'salary_max');
-                                setData('salary_type', e.target.value as PostShape['salary_type']);
+                                clearFieldErrors(
+                                    'salary_type',
+                                    'salary_min',
+                                    'salary_max',
+                                );
+                                setData(
+                                    'salary_type',
+                                    e.target.value as PostShape['salary_type'],
+                                );
                             }}
                         >
                             <option value="fixed">Fixed</option>
@@ -479,14 +694,24 @@ export default function TuitionPostForm({
 
                     {data.salary_type === 'fixed' && (
                         <div>
-                            <Label>Salary Amount <span className="text-destructive">*</span></Label>
+                            <Label>
+                                Salary Amount{' '}
+                                <span className="text-destructive">*</span>
+                            </Label>
                             <Input
                                 type="number"
                                 min={0}
                                 value={data.salary_min ?? ''}
                                 onChange={(e) => {
-                                    clearFieldErrors('salary_min', 'salary_max');
-                                    setData('salary_min', Math.max(0, Number(e.target.value)) || null);
+                                    clearFieldErrors(
+                                        'salary_min',
+                                        'salary_max',
+                                    );
+                                    setData(
+                                        'salary_min',
+                                        Math.max(0, Number(e.target.value)) ||
+                                            null,
+                                    );
                                     setData('salary_max', null);
                                 }}
                             />
@@ -497,27 +722,45 @@ export default function TuitionPostForm({
                     {data.salary_type === 'range' && (
                         <>
                             <div>
-                                <Label>Salary Min <span className="text-destructive">*</span></Label>
+                                <Label>
+                                    Salary Min{' '}
+                                    <span className="text-destructive">*</span>
+                                </Label>
                                 <Input
                                     type="number"
                                     min={0}
                                     value={data.salary_min ?? ''}
                                     onChange={(e) => {
                                         clearFieldErrors('salary_min');
-                                        setData('salary_min', Math.max(0, Number(e.target.value)) || null);
+                                        setData(
+                                            'salary_min',
+                                            Math.max(
+                                                0,
+                                                Number(e.target.value),
+                                            ) || null,
+                                        );
                                     }}
                                 />
                                 <InputError message={errors['salary_min']} />
                             </div>
                             <div>
-                                <Label>Salary Max <span className="text-destructive">*</span></Label>
+                                <Label>
+                                    Salary Max{' '}
+                                    <span className="text-destructive">*</span>
+                                </Label>
                                 <Input
                                     type="number"
                                     min={0}
                                     value={data.salary_max ?? ''}
                                     onChange={(e) => {
                                         clearFieldErrors('salary_max');
-                                        setData('salary_max', Math.max(0, Number(e.target.value)) || null);
+                                        setData(
+                                            'salary_max',
+                                            Math.max(
+                                                0,
+                                                Number(e.target.value),
+                                            ) || null,
+                                        );
                                     }}
                                 />
                                 <InputError message={errors['salary_max']} />
@@ -528,12 +771,19 @@ export default function TuitionPostForm({
 
                 <div className="grid gap-4 md:grid-cols-3">
                     <div>
-                        <Label>Days per week <span className="text-destructive">*</span></Label>
+                        <Label>
+                            Days per week{' '}
+                            <span className="text-destructive">*</span>
+                        </Label>
                         <ReactSelect
                             instanceId="days-per-week"
                             styles={SELECT_STYLES}
                             options={daysOptions}
-                            value={daysOptions.find((o) => o.value === data.days_per_week) ?? null}
+                            value={
+                                daysOptions.find(
+                                    (o) => o.value === data.days_per_week,
+                                ) ?? null
+                            }
                             onChange={(opt) => {
                                 clearFieldErrors('days_per_week');
 
@@ -552,7 +802,11 @@ export default function TuitionPostForm({
                             value={data.tutor_gender_preference}
                             onChange={(e) => {
                                 clearFieldErrors('tutor_gender_preference');
-                                setData('tutor_gender_preference', e.target.value as PostShape['tutor_gender_preference']);
+                                setData(
+                                    'tutor_gender_preference',
+                                    e.target
+                                        .value as PostShape['tutor_gender_preference'],
+                                );
                             }}
                         >
                             <option value="any">Any</option>
@@ -567,10 +821,15 @@ export default function TuitionPostForm({
                             value={data.required_experience_months ?? ''}
                             onChange={(e) => {
                                 clearFieldErrors('required_experience_months');
-                                setData('required_experience_months', Number(e.target.value) || null);
+                                setData(
+                                    'required_experience_months',
+                                    Number(e.target.value) || null,
+                                );
                             }}
                         />
-                        <InputError message={errors['required_experience_months']} />
+                        <InputError
+                            message={errors['required_experience_months']}
+                        />
                     </div>
                 </div>
 
@@ -578,10 +837,20 @@ export default function TuitionPostForm({
                     <Label>Preferred Time Slots</Label>
                     <div className="mt-2 grid grid-cols-2 gap-2 rounded-md border p-3 md:grid-cols-4">
                         {timeSlotOptions.map((slot) => (
-                            <label key={slot.value} className="flex items-center gap-2 text-sm">
+                            <label
+                                key={slot.value}
+                                className="flex items-center gap-2 text-sm"
+                            >
                                 <Checkbox
-                                    checked={data.preferred_time_slots.includes(slot.value)}
-                                    onCheckedChange={(checked) => toggleTimeSlot(slot.value, checked === true)}
+                                    checked={data.preferred_time_slots.includes(
+                                        slot.value,
+                                    )}
+                                    onCheckedChange={(checked) =>
+                                        toggleTimeSlot(
+                                            slot.value,
+                                            checked === true,
+                                        )
+                                    }
                                 />
                                 <span>{slot.label}</span>
                             </label>
@@ -596,10 +865,15 @@ export default function TuitionPostForm({
                         isMulti
                         styles={SELECT_STYLES}
                         options={universityOptions}
-                        value={universityOptions.filter((o) => data.preferred_university_ids.includes(o.value))}
+                        value={universityOptions.filter((o) =>
+                            data.preferred_university_ids.includes(o.value),
+                        )}
                         onChange={(selected) => {
                             clearFieldErrors('preferred_university_ids');
-                            setData('preferred_university_ids', selected.map((o) => o.value));
+                            setData(
+                                'preferred_university_ids',
+                                selected.map((o) => o.value),
+                            );
                         }}
                         placeholder="Search and select universities..."
                         noOptionsMessage={() => 'No universities found'}
@@ -611,7 +885,9 @@ export default function TuitionPostForm({
                 {/* Students */}
                 <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                        <h2 className="text-lg font-semibold">Student Requirements</h2>
+                        <h2 className="text-lg font-semibold">
+                            Student Requirements
+                        </h2>
                         <Button
                             type="button"
                             variant="outline"
@@ -636,79 +912,182 @@ export default function TuitionPostForm({
                     </div>
 
                     {data.students.map((student, index) => (
-                        <div key={index} className="space-y-3 rounded-lg border p-4">
+                        <div
+                            key={index}
+                            className="space-y-3 rounded-lg border p-4"
+                        >
                             <div className="grid gap-4 md:grid-cols-4">
                                 <div>
                                     <Label>Student Name</Label>
-                                    <Input className="mt-1" value={student.student_name} onChange={(e) => updateStudent(index, { student_name: e.target.value })} />
-                                    <InputError message={errors[`students.${index}.student_name`]} />
+                                    <Input
+                                        className="mt-1"
+                                        value={student.student_name}
+                                        onChange={(e) =>
+                                            updateStudent(index, {
+                                                student_name: e.target.value,
+                                            })
+                                        }
+                                    />
+                                    <InputError
+                                        message={
+                                            errors[
+                                                `students.${index}.student_name`
+                                            ]
+                                        }
+                                    />
                                 </div>
                                 <div>
-                                    <Label>Academic Level <span className="text-destructive">*</span></Label>
+                                    <Label>
+                                        Academic Level{' '}
+                                        <span className="text-destructive">
+                                            *
+                                        </span>
+                                    </Label>
                                     <select
                                         className="mt-1 w-full rounded-md border bg-background px-3 py-2"
                                         value={student.academic_level}
-                                        onChange={(e) => handleAcademicLevelChange(index, e.target.value as Student['academic_level'])}
+                                        onChange={(e) =>
+                                            handleAcademicLevelChange(
+                                                index,
+                                                e.target
+                                                    .value as Student['academic_level'],
+                                            )
+                                        }
                                     >
-                                        <option value="">Select academic level</option>
+                                        <option value="">
+                                            Select academic level
+                                        </option>
                                         <option value="primary">Primary</option>
-                                        <option value="high_school">High School</option>
+                                        <option value="high_school">
+                                            High School
+                                        </option>
                                         <option value="college">College</option>
                                         <option value="honors">Honors</option>
                                     </select>
-                                    <InputError message={errors[`students.${index}.academic_level`]} />
+                                    <InputError
+                                        message={
+                                            errors[
+                                                `students.${index}.academic_level`
+                                            ]
+                                        }
+                                    />
                                 </div>
 
                                 <div>
-                                    <Label>Class Level <span className="text-destructive">*</span></Label>
+                                    <Label>
+                                        Class Level{' '}
+                                        <span className="text-destructive">
+                                            *
+                                        </span>
+                                    </Label>
                                     <select
                                         className="mt-1 w-full rounded-md border bg-background px-3 py-2 disabled:opacity-60"
                                         value={student.class_level}
-                                        onChange={(e) => updateStudent(index, { class_level: e.target.value, academic_group: '' })}
-                                        disabled={student.academic_level === '' || student.academic_level === 'honors'}
+                                        onChange={(e) =>
+                                            updateStudent(index, {
+                                                class_level: e.target.value,
+                                                academic_group: '',
+                                            })
+                                        }
+                                        disabled={
+                                            student.academic_level === '' ||
+                                            student.academic_level === 'honors'
+                                        }
                                     >
                                         <option value="">
                                             {student.academic_level === ''
                                                 ? 'Select academic level first'
-                                                : student.academic_level === 'honors'
+                                                : student.academic_level ===
+                                                    'honors'
                                                   ? 'Not required for honors'
                                                   : 'Select class level'}
                                         </option>
-                                        {student.academic_level !== '' && student.academic_level !== 'honors' &&
-                                            CLASS_LEVELS[student.academic_level].map((opt) => (
-                                                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                        {student.academic_level !== '' &&
+                                            student.academic_level !==
+                                                'honors' &&
+                                            CLASS_LEVELS[
+                                                student.academic_level
+                                            ].map((opt) => (
+                                                <option
+                                                    key={opt.value}
+                                                    value={opt.value}
+                                                >
+                                                    {opt.label}
+                                                </option>
                                             ))}
                                     </select>
-                                    <InputError message={errors[`students.${index}.class_level`]} />
+                                    <InputError
+                                        message={
+                                            errors[
+                                                `students.${index}.class_level`
+                                            ]
+                                        }
+                                    />
                                 </div>
 
-                                {['9', '10', '11', '12'].includes(student.class_level) && (
+                                {['9', '10', '11', '12'].includes(
+                                    student.class_level,
+                                ) && (
                                     <div>
-                                        <Label>Group <span className="text-destructive">*</span></Label>
+                                        <Label>
+                                            Group{' '}
+                                            <span className="text-destructive">
+                                                *
+                                            </span>
+                                        </Label>
                                         <select
                                             className="mt-1 w-full rounded-md border bg-background px-3 py-2"
                                             value={student.academic_group}
-                                            onChange={(e) => updateStudent(index, { academic_group: e.target.value as Student['academic_group'] })}
+                                            onChange={(e) =>
+                                                updateStudent(index, {
+                                                    academic_group: e.target
+                                                        .value as Student['academic_group'],
+                                                })
+                                            }
                                         >
-                                            <option value="">Select group</option>
-                                            <option value="science">Science</option>
-                                            <option value="commerce">Commerce</option>
+                                            <option value="">
+                                                Select group
+                                            </option>
+                                            <option value="science">
+                                                Science
+                                            </option>
+                                            <option value="commerce">
+                                                Commerce
+                                            </option>
                                             <option value="arts">Arts</option>
                                         </select>
-                                        <InputError message={errors[`students.${index}.academic_group`]} />
+                                        <InputError
+                                            message={
+                                                errors[
+                                                    `students.${index}.academic_group`
+                                                ]
+                                            }
+                                        />
                                     </div>
                                 )}
 
                                 <div>
-                                    <Label>Medium <span className="text-destructive">*</span></Label>
+                                    <Label>
+                                        Medium{' '}
+                                        <span className="text-destructive">
+                                            *
+                                        </span>
+                                    </Label>
                                     <select
                                         className="mt-1 w-full rounded-md border bg-background px-3 py-2"
                                         value={student.medium}
-                                        onChange={(e) => updateStudent(index, { medium: e.target.value as Student['medium'] })}
+                                        onChange={(e) =>
+                                            updateStudent(index, {
+                                                medium: e.target
+                                                    .value as Student['medium'],
+                                            })
+                                        }
                                     >
                                         <option value="bangla">Bangla</option>
                                         <option value="english">English</option>
-                                        <option value="madrasha">Madrasha</option>
+                                        <option value="madrasha">
+                                            Madrasha
+                                        </option>
                                         <option value="other">Other</option>
                                     </select>
                                 </div>
@@ -717,24 +1096,52 @@ export default function TuitionPostForm({
                             {student.academic_level === 'honors' && (
                                 <div>
                                     <Label>Honors Subject/Department</Label>
-                                    <Input value={student.honors_subject ?? ''} onChange={(e) => updateStudent(index, { honors_subject: e.target.value })} />
-                                    <InputError message={errors[`students.${index}.honors_subject`]} />
+                                    <Input
+                                        value={student.honors_subject ?? ''}
+                                        onChange={(e) =>
+                                            updateStudent(index, {
+                                                honors_subject: e.target.value,
+                                            })
+                                        }
+                                    />
+                                    <InputError
+                                        message={
+                                            errors[
+                                                `students.${index}.honors_subject`
+                                            ]
+                                        }
+                                    />
                                 </div>
                             )}
 
                             <div>
-                                <Label>Subjects to Teach <span className="text-destructive">*</span></Label>
+                                <Label>
+                                    Subjects to Teach{' '}
+                                    <span className="text-destructive">*</span>
+                                </Label>
                                 <ReactSelect
                                     instanceId={`student-subjects-${index}`}
                                     isMulti
                                     styles={SELECT_STYLES}
                                     options={subjectOptions}
-                                    value={subjectOptions.filter((o) => student.subject_ids.includes(o.value))}
-                                    onChange={(selected) => updateStudent(index, { subject_ids: selected.map((o) => o.value) })}
+                                    value={subjectOptions.filter((o) =>
+                                        student.subject_ids.includes(o.value),
+                                    )}
+                                    onChange={(selected) =>
+                                        updateStudent(index, {
+                                            subject_ids: selected.map(
+                                                (o) => o.value,
+                                            ),
+                                        })
+                                    }
                                     placeholder="Search and select subjects..."
                                     className="mt-1"
                                 />
-                                <InputError message={errors[`students.${index}.subject_ids`]} />
+                                <InputError
+                                    message={
+                                        errors[`students.${index}.subject_ids`]
+                                    }
+                                />
                             </div>
 
                             {data.students.length > 1 && (
@@ -743,7 +1150,12 @@ export default function TuitionPostForm({
                                     variant="destructive"
                                     onClick={() => {
                                         clearFieldErrors('students');
-                                        setData('students', data.students.filter((_, i) => i !== index));
+                                        setData(
+                                            'students',
+                                            data.students.filter(
+                                                (_, i) => i !== index,
+                                            ),
+                                        );
                                     }}
                                 >
                                     Remove Student
@@ -754,7 +1166,9 @@ export default function TuitionPostForm({
                 </div>
 
                 <InputError message={errors['students']} />
-                <Button type="submit" disabled={processing}>{isEdit ? 'Update Post' : 'Create Post'}</Button>
+                <Button type="submit" disabled={processing}>
+                    {isEdit ? 'Update Post' : 'Create Post'}
+                </Button>
             </form>
         </>
     );

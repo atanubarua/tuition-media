@@ -54,18 +54,25 @@ export default function Login({
                                         placeholder="01812345678"
                                         className="border-0 shadow-none focus-visible:ring-0"
                                         onInput={(event) => {
-                                            const digits = event.currentTarget.value.replace(/\D/g, '');
-                                            const normalized = digits.startsWith('88') && digits.length > 11
-                                                ? digits.slice(-11)
-                                                : digits.startsWith('01')
-                                                    ? digits.slice(0, 11)
-                                                    : digits.startsWith('1')
+                                            const digits =
+                                                event.currentTarget.value.replace(
+                                                    /\D/g,
+                                                    '',
+                                                );
+                                            const normalized =
+                                                digits.startsWith('88') &&
+                                                digits.length > 11
+                                                    ? digits.slice(-11)
+                                                    : digits.startsWith('01')
+                                                      ? digits.slice(0, 11)
+                                                      : digits.startsWith('1')
                                                         ? `0${digits.slice(0, 10)}`
                                                         : digits.length > 11
-                                                            ? digits.slice(-11)
-                                                            : digits;
+                                                          ? digits.slice(-11)
+                                                          : digits;
 
-                                            event.currentTarget.value = normalized.slice(0, 11);
+                                            event.currentTarget.value =
+                                                normalized.slice(0, 11);
                                         }}
                                     />
                                 </div>

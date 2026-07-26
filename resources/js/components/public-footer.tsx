@@ -18,13 +18,21 @@ function fill(template: string, vars: Record<string, string | number>) {
     );
 }
 
-export default function PublicFooter({ labels = {} }: { labels?: PublicFooterLabels }) {
+export default function PublicFooter({
+    labels = {},
+}: {
+    labels?: PublicFooterLabels;
+}) {
     const name = labels.name || 'Faruqe Sir';
     const tuition = labels.tuition || 'Tuition';
     const media = labels.media || 'Media';
-    const copyright = fill(labels.copyright || '© :year Faruqe Sir Tuition Media. All rights reserved.', {
-        year: new Date().getFullYear(),
-    });
+    const copyright = fill(
+        labels.copyright ||
+            '© :year Faruqe Sir Tuition Media. All rights reserved.',
+        {
+            year: new Date().getFullYear(),
+        },
+    );
 
     return (
         <footer className="bg-slate-900 py-8 text-slate-400">
@@ -32,7 +40,9 @@ export default function PublicFooter({ labels = {} }: { labels?: PublicFooterLab
                 <div className="flex items-center gap-3 text-white">
                     <AppLogoIcon className="h-10 w-10 shrink-0 rounded-xl" />
                     <div className="flex flex-col leading-none">
-                        <span className="text-lg font-extrabold tracking-tight text-white sm:text-xl">{name}</span>
+                        <span className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
+                            {name}
+                        </span>
                         <span className="text-[0.95rem] font-bold tracking-[0.08em] text-amber-500 sm:text-base">
                             {tuition} {media}
                         </span>

@@ -3,7 +3,14 @@ import { Pencil, Plus, SearchX, Trash2, X } from 'lucide-react';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -32,18 +39,22 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
     const [phone, setPhone] = useState(filters.phone);
     const [loading, setLoading] = useState(false);
     const [modalMode, setModalMode] = useState<'create' | 'edit' | null>(null);
-    const [editingGuardianId, setEditingGuardianId] = useState<number | null>(null);
+    const [editingGuardianId, setEditingGuardianId] = useState<number | null>(
+        null,
+    );
     const hasMountedRef = useRef(false);
 
-    const { data, setData, post, put, processing, errors, reset, clearErrors } = useForm({
-        name: '',
-        email: '',
-        phone: '',
-        password: '',
-        password_confirmation: '',
-    });
+    const { data, setData, post, put, processing, errors, reset, clearErrors } =
+        useForm({
+            name: '',
+            email: '',
+            phone: '',
+            password: '',
+            password_confirmation: '',
+        });
 
-    const formatDate = (value: string) => new Date(value).toISOString().slice(0, 10);
+    const formatDate = (value: string) =>
+        new Date(value).toISOString().slice(0, 10);
     const isModalOpen = modalMode !== null;
     const isEdit = modalMode === 'edit';
 
@@ -98,7 +109,11 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
     };
 
     const deleteGuardian = (guardian: Guardian) => {
-        if (!confirm(`Delete guardian "${guardian.name}"? This will also delete related tuition posts.`)) {
+        if (
+            !confirm(
+                `Delete guardian "${guardian.name}"? This will also delete related tuition posts.`,
+            )
+        ) {
             return;
         }
 
@@ -120,7 +135,11 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
                     email: email || undefined,
                     phone: phone || undefined,
                 },
-                { preserveState: true, replace: true, onFinish: () => setLoading(false) }
+                {
+                    preserveState: true,
+                    replace: true,
+                    onFinish: () => setLoading(false),
+                },
             );
         }, 250);
 
@@ -133,7 +152,9 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
 
             <div className="space-y-6 p-4">
                 <div className="flex items-start justify-between gap-4">
-                    <h1 className="text-2xl font-semibold">Guardian Management</h1>
+                    <h1 className="text-2xl font-semibold">
+                        Guardian Management
+                    </h1>
                     <Button onClick={openCreateModal}>
                         <Plus className="mr-2 h-4 w-4" />
                         Add Guardian
@@ -141,26 +162,56 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
                 </div>
 
                 <div className="flex items-end gap-4">
-                <div className="grid flex-1 gap-4 md:grid-cols-3">
-                    <div>
-                        <label htmlFor="name" className="mb-2 block text-sm font-medium">
-                            Filter by name
-                        </label>
-                        <Input id="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Rahim" />
+                    <div className="grid flex-1 gap-4 md:grid-cols-3">
+                        <div>
+                            <label
+                                htmlFor="name"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Filter by name
+                            </label>
+                            <Input
+                                id="name"
+                                value={name}
+                                onChange={(event) =>
+                                    setName(event.target.value)
+                                }
+                                placeholder="e.g. Rahim"
+                            />
+                        </div>
+                        <div>
+                            <label
+                                htmlFor="email"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Filter by email
+                            </label>
+                            <Input
+                                id="email"
+                                value={email}
+                                onChange={(event) =>
+                                    setEmail(event.target.value)
+                                }
+                                placeholder="e.g. user@mail.com"
+                            />
+                        </div>
+                        <div>
+                            <label
+                                htmlFor="phone"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Filter by phone
+                            </label>
+                            <Input
+                                id="phone"
+                                value={phone}
+                                onChange={(event) =>
+                                    setPhone(event.target.value)
+                                }
+                                placeholder="e.g. 017XXXXXXXX"
+                            />
+                        </div>
                     </div>
-                    <div>
-                        <label htmlFor="email" className="mb-2 block text-sm font-medium">
-                            Filter by email
-                        </label>
-                        <Input id="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="e.g. user@mail.com" />
-                    </div>
-                    <div>
-                        <label htmlFor="phone" className="mb-2 block text-sm font-medium">
-                            Filter by phone
-                        </label>
-                        <Input id="phone" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="e.g. 017XXXXXXXX" />
-                    </div>
-                </div>
                     {(name || email || phone) && (
                         <button
                             type="button"
@@ -181,7 +232,9 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
                                 <th className="px-4 py-3 text-left">Name</th>
                                 <th className="px-4 py-3 text-left">Email</th>
                                 <th className="px-4 py-3 text-left">Phone</th>
-                                <th className="px-4 py-3 text-left">Tuition Posts</th>
+                                <th className="px-4 py-3 text-left">
+                                    Tuition Posts
+                                </th>
                                 <th className="px-4 py-3 text-left">Created</th>
                                 <th className="px-4 py-3 text-left">Actions</th>
                             </tr>
@@ -190,33 +243,58 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
                             {loading ? (
                                 Array.from({ length: 6 }).map((_, i) => (
                                     <tr key={i} className="border-t">
-                                        {Array.from({ length: 6 }).map((_, j) => (
-                                            <td key={j} className="px-4 py-3"><Skeleton className="h-4 w-full" /></td>
-                                        ))}
+                                        {Array.from({ length: 6 }).map(
+                                            (_, j) => (
+                                                <td
+                                                    key={j}
+                                                    className="px-4 py-3"
+                                                >
+                                                    <Skeleton className="h-4 w-full" />
+                                                </td>
+                                            ),
+                                        )}
                                     </tr>
                                 ))
                             ) : guardians.data.length === 0 ? (
                                 <tr>
-                                    <td className="px-4 py-6 text-muted-foreground" colSpan={6}>
+                                    <td
+                                        className="px-4 py-6 text-muted-foreground"
+                                        colSpan={6}
+                                    >
                                         <div className="flex flex-col items-center justify-center gap-2">
                                             <SearchX className="h-8 w-8 text-muted-foreground/50" />
-                                            <span>No guardians found matching your filters.</span>
+                                            <span>
+                                                No guardians found matching your
+                                                filters.
+                                            </span>
                                         </div>
                                     </td>
                                 </tr>
                             ) : (
                                 guardians.data.map((guardian) => (
                                     <tr key={guardian.id} className="border-t">
-                                        <td className="px-4 py-3 font-medium">{guardian.name}</td>
-                                        <td className="px-4 py-3">{guardian.email}</td>
-                                        <td className="px-4 py-3">{guardian.phone || '-'}</td>
-                                        <td className="px-4 py-3">{guardian.tuition_posts_count}</td>
-                                        <td className="px-4 py-3">{formatDate(guardian.created_at)}</td>
+                                        <td className="px-4 py-3 font-medium">
+                                            {guardian.name}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            {guardian.email}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            {guardian.phone || '-'}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            {guardian.tuition_posts_count}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            {formatDate(guardian.created_at)}
+                                        </td>
                                         <td className="px-4 py-3">
                                             <div className="flex items-center gap-2">
                                                 <button
                                                     type="button"
-                                                    onClick={() => openEditModal(guardian)}
+                                                    onClick={() =>
+                                                        openEditModal(guardian)
+                                                    }
                                                     className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-input bg-background text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                                                     title="Edit guardian"
                                                 >
@@ -224,7 +302,9 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    onClick={() => deleteGuardian(guardian)}
+                                                    onClick={() =>
+                                                        deleteGuardian(guardian)
+                                                    }
                                                     className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-input bg-background text-rose-600 transition-colors hover:bg-rose-50"
                                                     title="Delete guardian"
                                                 >
@@ -255,12 +335,19 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
                 )}
             </div>
 
-            <Dialog open={isModalOpen} onOpenChange={(open) => !open && closeModal()}>
+            <Dialog
+                open={isModalOpen}
+                onOpenChange={(open) => !open && closeModal()}
+            >
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>{isEdit ? 'Edit Guardian' : 'Add Guardian'}</DialogTitle>
+                        <DialogTitle>
+                            {isEdit ? 'Edit Guardian' : 'Add Guardian'}
+                        </DialogTitle>
                         <DialogDescription>
-                            {isEdit ? 'Update guardian information.' : 'Create a new guardian account.'}
+                            {isEdit
+                                ? 'Update guardian information.'
+                                : 'Create a new guardian account.'}
                         </DialogDescription>
                     </DialogHeader>
 
@@ -270,7 +357,9 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
                             <Input
                                 id="guardian-name"
                                 value={data.name}
-                                onChange={(event) => setData('name', event.target.value)}
+                                onChange={(event) =>
+                                    setData('name', event.target.value)
+                                }
                             />
                             <InputError message={errors.name} />
                         </div>
@@ -281,7 +370,9 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
                                 id="guardian-email"
                                 type="email"
                                 value={data.email}
-                                onChange={(event) => setData('email', event.target.value)}
+                                onChange={(event) =>
+                                    setData('email', event.target.value)
+                                }
                             />
                             <InputError message={errors.email} />
                         </div>
@@ -291,38 +382,57 @@ export default function AdminGuardiansIndex({ guardians, filters }: Props) {
                             <Input
                                 id="guardian-phone"
                                 value={data.phone}
-                                onChange={(event) => setData('phone', event.target.value)}
+                                onChange={(event) =>
+                                    setData('phone', event.target.value)
+                                }
                             />
                             <InputError message={errors.phone} />
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="guardian-password">{isEdit ? 'New Password (optional)' : 'Password'}</Label>
+                            <Label htmlFor="guardian-password">
+                                {isEdit
+                                    ? 'New Password (optional)'
+                                    : 'Password'}
+                            </Label>
                             <Input
                                 id="guardian-password"
                                 type="password"
                                 minLength={4}
                                 value={data.password}
-                                onChange={(event) => setData('password', event.target.value)}
+                                onChange={(event) =>
+                                    setData('password', event.target.value)
+                                }
                             />
                             <InputError message={errors.password} />
                         </div>
 
                         <div className="space-y-2">
                             <Label htmlFor="guardian-password-confirmation">
-                                {isEdit ? 'Confirm New Password' : 'Confirm Password'}
+                                {isEdit
+                                    ? 'Confirm New Password'
+                                    : 'Confirm Password'}
                             </Label>
                             <Input
                                 id="guardian-password-confirmation"
                                 type="password"
                                 minLength={4}
                                 value={data.password_confirmation}
-                                onChange={(event) => setData('password_confirmation', event.target.value)}
+                                onChange={(event) =>
+                                    setData(
+                                        'password_confirmation',
+                                        event.target.value,
+                                    )
+                                }
                             />
                         </div>
 
                         <DialogFooter>
-                            <Button type="button" variant="outline" onClick={closeModal}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={closeModal}
+                            >
                                 Cancel
                             </Button>
                             <Button type="submit" disabled={processing}>

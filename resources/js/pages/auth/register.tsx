@@ -56,7 +56,10 @@ export default function Register() {
                                     name="name"
                                     placeholder="Full name"
                                 />
-                                <InputError message={errors.name} className="mt-2" />
+                                <InputError
+                                    message={errors.name}
+                                    className="mt-2"
+                                />
                             </div>
 
                             <div className="grid gap-2">
@@ -98,19 +101,28 @@ export default function Register() {
                                             );
                                         }}
                                         onInput={(event) => {
-                                            event.currentTarget.setCustomValidity('');
-                                            const digits = event.currentTarget.value.replace(/\D/g, '');
-                                            const normalized = digits.startsWith('88') && digits.length > 11
-                                                ? digits.slice(-11)
-                                                : digits.startsWith('01')
-                                                    ? digits.slice(0, 11)
-                                                    : digits.startsWith('1')
+                                            event.currentTarget.setCustomValidity(
+                                                '',
+                                            );
+                                            const digits =
+                                                event.currentTarget.value.replace(
+                                                    /\D/g,
+                                                    '',
+                                                );
+                                            const normalized =
+                                                digits.startsWith('88') &&
+                                                digits.length > 11
+                                                    ? digits.slice(-11)
+                                                    : digits.startsWith('01')
+                                                      ? digits.slice(0, 11)
+                                                      : digits.startsWith('1')
                                                         ? `0${digits.slice(0, 10)}`
                                                         : digits.length > 11
-                                                            ? digits.slice(-11)
-                                                            : digits;
+                                                          ? digits.slice(-11)
+                                                          : digits;
 
-                                            event.currentTarget.value = normalized.slice(0, 11);
+                                            event.currentTarget.value =
+                                                normalized.slice(0, 11);
                                         }}
                                     />
                                 </div>
@@ -173,7 +185,9 @@ export default function Register() {
                                     name="password_confirmation"
                                     placeholder="Confirm password"
                                 />
-                                <InputError message={errors.password_confirmation} />
+                                <InputError
+                                    message={errors.password_confirmation}
+                                />
                             </div>
 
                             <Button

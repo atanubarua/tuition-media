@@ -26,9 +26,23 @@ type Application = {
     commission_due_amount: number;
     commission_due_date: string | null;
     tuition_amount: number | null;
-    post: { id: number; tuition_code: string | null; title: string | null } | null;
-    tutor: { id: number; name: string; email: string; phone: string | null } | null;
-    guardian: { id: number; name: string; email: string; phone: string | null } | null;
+    post: {
+        id: number;
+        tuition_code: string | null;
+        title: string | null;
+    } | null;
+    tutor: {
+        id: number;
+        name: string;
+        email: string;
+        phone: string | null;
+    } | null;
+    guardian: {
+        id: number;
+        name: string;
+        email: string;
+        phone: string | null;
+    } | null;
     payment_history: Array<{
         id: number;
         amount: number;
@@ -46,18 +60,29 @@ type Props = {
     filters: { search: string; payment_status: string };
 };
 
-export default function AdminCommissionsIndex({ applications, filters }: Props) {
-    const formatDate = (value: string | null) => (value ? new Date(value).toISOString().slice(0, 10) : '-');
-    const formatCurrency = (value: number | null | undefined) => `BDT ${value ?? 0}`;
+export default function AdminCommissionsIndex({
+    applications,
+    filters,
+}: Props) {
+    const formatDate = (value: string | null) =>
+        value ? new Date(value).toISOString().slice(0, 10) : '-';
+    const formatCurrency = (value: number | null | undefined) =>
+        `BDT ${value ?? 0}`;
     const [search, setSearch] = useState(filters.search ?? '');
-    const [paymentStatus, setPaymentStatus] = useState(filters.payment_status ?? '');
+    const [paymentStatus, setPaymentStatus] = useState(
+        filters.payment_status ?? '',
+    );
     const [loading, setLoading] = useState(false);
     const hasMounted = useRef(false);
 
     const hasFilters = !!(search || paymentStatus);
-    const clearFilters = () => { setSearch(''); setPaymentStatus(''); };
+    const clearFilters = () => {
+        setSearch('');
+        setPaymentStatus('');
+    };
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-    const [selectedApplication, setSelectedApplication] = useState<Application | null>(null);
+    const [selectedApplication, setSelectedApplication] =
+        useState<Application | null>(null);
     const [receivedAmountInput, setReceivedAmountInput] = useState('');
     const [paymentNoteInput, setPaymentNoteInput] = useState('');
     const [dueDateInput, setDueDateInput] = useState('');
@@ -76,7 +101,8 @@ export default function AdminCommissionsIndex({ applications, filters }: Props) 
         }
 
         const total = selectedApplication.commission_amount ?? 0;
-        const currentReceived = selectedApplication.commission_received_amount ?? 0;
+        const currentReceived =
+            selectedApplication.commission_received_amount ?? 0;
         const incoming = Number(receivedAmountInput || 0);
 
         if (Number.isNaN(incoming) || incoming < 0) {
@@ -117,21 +143,30 @@ export default function AdminCommissionsIndex({ applications, filters }: Props) 
                     search: search || undefined,
                     payment_status: paymentStatus || undefined,
                 },
-                { preserveState: true, replace: true, onFinish: () => setLoading(false) },
+                {
+                    preserveState: true,
+                    replace: true,
+                    onFinish: () => setLoading(false),
+                },
             );
         }, 300);
 
-        return () => { clearTimeout(timeout); setLoading(false); };
+        return () => {
+            clearTimeout(timeout);
+            setLoading(false);
+        };
     }, [search, paymentStatus]);
 
-    const paymentStatusBadgeClass = (status: Application['commission_payment_status']) => {
+    const paymentStatusBadgeClass = (
+        status: Application['commission_payment_status'],
+    ) => {
         if (status === 'paid') {
-return 'bg-green-100 text-green-800 border-green-200';
-}
+            return 'bg-green-100 text-green-800 border-green-200';
+        }
 
         if (status === 'partial') {
-return 'bg-blue-100 text-blue-800 border-blue-200';
-}
+            return 'bg-blue-100 text-blue-800 border-blue-200';
+        }
 
         return 'bg-amber-100 text-amber-800 border-amber-200';
     };
@@ -156,7 +191,9 @@ return 'bg-blue-100 text-blue-800 border-blue-200';
         }
 
         if (received > selectedApplication.commission_due_amount) {
-            alert(`Received amount cannot exceed due amount (BDT ${selectedApplication.commission_due_amount}).`);
+            alert(
+                `Received amount cannot exceed due amount (BDT ${selectedApplication.commission_due_amount}).`,
+            );
 
             return;
         }
@@ -166,7 +203,10 @@ return 'bg-blue-100 text-blue-800 border-blue-200';
             {
                 received_amount: Math.round(received),
                 note: paymentNoteInput || undefined,
-                due_date: duePreview !== null && duePreview > 0 ? (dueDateInput || undefined) : undefined,
+                due_date:
+                    duePreview !== null && duePreview > 0
+                        ? dueDateInput || undefined
+                        : undefined,
             },
             {
                 preserveScroll: true,
@@ -181,39 +221,51 @@ return 'bg-blue-100 text-blue-800 border-blue-200';
             <div className="space-y-6 p-4">
                 <div>
                     <h1 className="text-2xl font-semibold">Commissions</h1>
-                    <p className="text-sm text-muted-foreground">Track commission collection from hired placements.</p>
+                    <p className="text-sm text-muted-foreground">
+                        Track commission collection from hired placements.
+                    </p>
                 </div>
 
                 <div className="flex items-end gap-4">
-                <div className="grid flex-1 gap-3 md:grid-cols-2">
-                    <div>
-                        <label htmlFor="search" className="mb-2 block text-sm font-medium">
-                            Search
-                        </label>
-                        <Input
-                            id="search"
-                            placeholder="Tutor, guardian, tuition code, title, application ID"
-                            value={search}
-                            onChange={(event) => setSearch(event.target.value)}
-                        />
+                    <div className="grid flex-1 gap-3 md:grid-cols-2">
+                        <div>
+                            <label
+                                htmlFor="search"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Search
+                            </label>
+                            <Input
+                                id="search"
+                                placeholder="Tutor, guardian, tuition code, title, application ID"
+                                value={search}
+                                onChange={(event) =>
+                                    setSearch(event.target.value)
+                                }
+                            />
+                        </div>
+                        <div>
+                            <label
+                                htmlFor="payment-status"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Payment status
+                            </label>
+                            <select
+                                id="payment-status"
+                                value={paymentStatus}
+                                onChange={(event) =>
+                                    setPaymentStatus(event.target.value)
+                                }
+                                className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+                            >
+                                <option value="">All statuses</option>
+                                <option value="unpaid">Unpaid</option>
+                                <option value="partial">Partial</option>
+                                <option value="paid">Paid</option>
+                            </select>
+                        </div>
                     </div>
-                    <div>
-                        <label htmlFor="payment-status" className="mb-2 block text-sm font-medium">
-                            Payment status
-                        </label>
-                        <select
-                            id="payment-status"
-                            value={paymentStatus}
-                            onChange={(event) => setPaymentStatus(event.target.value)}
-                            className="w-full rounded-md border bg-background px-3 py-2 text-sm"
-                        >
-                            <option value="">All statuses</option>
-                            <option value="unpaid">Unpaid</option>
-                            <option value="partial">Partial</option>
-                            <option value="paid">Paid</option>
-                        </select>
-                    </div>
-                </div>
                     {hasFilters && (
                         <button
                             type="button"
@@ -231,17 +283,35 @@ return 'bg-blue-100 text-blue-800 border-blue-200';
                     <table className="w-full text-sm">
                         <thead className="bg-muted/40">
                             <tr>
-                                <th className="px-4 py-3 text-left">Tuition ID</th>
+                                <th className="px-4 py-3 text-left">
+                                    Tuition ID
+                                </th>
                                 <th className="px-4 py-3 text-left">Tutor</th>
-                                <th className="px-4 py-3 text-left">Tutor Phone</th>
-                                <th className="px-4 py-3 text-left">Guardian</th>
-                                <th className="px-4 py-3 text-left">Guardian Phone</th>
-                                <th className="px-4 py-3 text-left">Tuition Amount</th>
-                                <th className="px-4 py-3 text-left">Commission</th>
-                                <th className="px-4 py-3 text-left">Received</th>
+                                <th className="px-4 py-3 text-left">
+                                    Tutor Phone
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    Guardian
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    Guardian Phone
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    Tuition Amount
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    Commission
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    Received
+                                </th>
                                 <th className="px-4 py-3 text-left">Due</th>
-                                <th className="px-4 py-3 text-left">Payment Status</th>
-                                <th className="px-4 py-3 text-left">Hired At</th>
+                                <th className="px-4 py-3 text-left">
+                                    Payment Status
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    Hired At
+                                </th>
                                 <th className="px-4 py-3 text-left">Actions</th>
                             </tr>
                         </thead>
@@ -249,64 +319,145 @@ return 'bg-blue-100 text-blue-800 border-blue-200';
                             {loading ? (
                                 Array.from({ length: 8 }).map((_, i) => (
                                     <tr key={i} className="border-t">
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-20" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-28" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-24" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-28" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-24" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-20" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-20" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-16" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-16" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-5 w-16 rounded-full" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-20" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-8 w-20 rounded-md" /></td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-20" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-28" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-24" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-28" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-24" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-20" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-20" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-16" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-16" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-5 w-16 rounded-full" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-20" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-8 w-20 rounded-md" />
+                                        </td>
                                     </tr>
                                 ))
                             ) : (
-                            <>
-                            {applications.data.length === 0 && (
-                                <tr>
-                                    <td className="px-4 py-6 text-muted-foreground" colSpan={12}>
-                                        No hired placements yet.
-                                    </td>
-                                </tr>
-                            )}
-                            {applications.data.map((application) => (
-                                <tr key={application.id} className="border-t">
-                                    <td className="px-4 py-3 font-mono text-xs">{application.post?.tuition_code ?? '-'}</td>
-                                    <td className="px-4 py-3">{application.tutor?.name ?? '-'}</td>
-                                    <td className="px-4 py-3">{application.tutor?.phone ?? '-'}</td>
-                                    <td className="px-4 py-3">{application.guardian?.name ?? '-'}</td>
-                                    <td className="px-4 py-3">{application.guardian?.phone ?? '-'}</td>
-                                    <td className="px-4 py-3">
-                                        {application.tuition_amount ? formatCurrency(application.tuition_amount) : '-'}
-                                    </td>
-                                    <td className="px-4 py-3">
-                                        {formatCurrency(application.commission_amount)}
-                                        {application.commission_type === 'percentage' ? ` (${application.commission_value}%)` : ''}
-                                    </td>
-                                    <td className="px-4 py-3">{formatCurrency(application.commission_received_amount)}</td>
-                                    <td className="px-4 py-3">{formatCurrency(application.commission_due_amount)}</td>
-                                    <td className="px-4 py-3">
-                                        <Badge
-                                            variant="outline"
-                                            className={paymentStatusBadgeClass(application.commission_payment_status)}
+                                <>
+                                    {applications.data.length === 0 && (
+                                        <tr>
+                                            <td
+                                                className="px-4 py-6 text-muted-foreground"
+                                                colSpan={12}
+                                            >
+                                                No hired placements yet.
+                                            </td>
+                                        </tr>
+                                    )}
+                                    {applications.data.map((application) => (
+                                        <tr
+                                            key={application.id}
+                                            className="border-t"
                                         >
-                                            {application.commission_payment_status ?? 'unpaid'}
-                                        </Badge>
-                                    </td>
-                                    <td className="px-4 py-3">{formatDate(application.hired_at)}</td>
-                                    <td className="px-4 py-3">
-                                        <div className="flex flex-wrap gap-2">
-                                            <Button size="sm" variant={application.commission_due_amount > 0 ? 'outline' : 'ghost'} onClick={() => openPaymentModal(application)}>
-                                                Manage
-                                            </Button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
-                            </>
+                                            <td className="px-4 py-3 font-mono text-xs">
+                                                {application.post
+                                                    ?.tuition_code ?? '-'}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                {application.tutor?.name ?? '-'}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                {application.tutor?.phone ??
+                                                    '-'}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                {application.guardian?.name ??
+                                                    '-'}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                {application.guardian?.phone ??
+                                                    '-'}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                {application.tuition_amount
+                                                    ? formatCurrency(
+                                                          application.tuition_amount,
+                                                      )
+                                                    : '-'}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                {formatCurrency(
+                                                    application.commission_amount,
+                                                )}
+                                                {application.commission_type ===
+                                                'percentage'
+                                                    ? ` (${application.commission_value}%)`
+                                                    : ''}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                {formatCurrency(
+                                                    application.commission_received_amount,
+                                                )}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                {formatCurrency(
+                                                    application.commission_due_amount,
+                                                )}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                <Badge
+                                                    variant="outline"
+                                                    className={paymentStatusBadgeClass(
+                                                        application.commission_payment_status,
+                                                    )}
+                                                >
+                                                    {application.commission_payment_status ??
+                                                        'unpaid'}
+                                                </Badge>
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                {formatDate(
+                                                    application.hired_at,
+                                                )}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                <div className="flex flex-wrap gap-2">
+                                                    <Button
+                                                        size="sm"
+                                                        variant={
+                                                            application.commission_due_amount >
+                                                            0
+                                                                ? 'outline'
+                                                                : 'ghost'
+                                                        }
+                                                        onClick={() =>
+                                                            openPaymentModal(
+                                                                application,
+                                                            )
+                                                        }
+                                                    >
+                                                        Manage
+                                                    </Button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </>
                             )}
                         </tbody>
                     </table>
@@ -328,82 +479,145 @@ return 'bg-blue-100 text-blue-800 border-blue-200';
                 )}
             </div>
 
-            <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
+            <Dialog
+                open={isPaymentModalOpen}
+                onOpenChange={setIsPaymentModalOpen}
+            >
                 <DialogContent className="flex max-h-[85vh] flex-col">
                     <DialogHeader>
                         <DialogTitle>Manage Commission</DialogTitle>
                         <DialogDescription>
-                            Review summary, add a payment, and track installment history.
+                            Review summary, add a payment, and track installment
+                            history.
                         </DialogDescription>
                     </DialogHeader>
 
                     <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
                         <div className="grid gap-2 text-sm sm:grid-cols-3">
                             <div className="rounded-md border p-3">
-                                <p className="text-xs text-muted-foreground">Total Commission</p>
-                                <p className="mt-1 font-semibold">{formatCurrency(selectedApplication?.commission_amount)}</p>
+                                <p className="text-xs text-muted-foreground">
+                                    Total Commission
+                                </p>
+                                <p className="mt-1 font-semibold">
+                                    {formatCurrency(
+                                        selectedApplication?.commission_amount,
+                                    )}
+                                </p>
                             </div>
                             <div className="rounded-md border p-3">
-                                <p className="text-xs text-muted-foreground">Received</p>
-                                <p className="mt-1 font-semibold">{formatCurrency(selectedApplication?.commission_received_amount)}</p>
+                                <p className="text-xs text-muted-foreground">
+                                    Received
+                                </p>
+                                <p className="mt-1 font-semibold">
+                                    {formatCurrency(
+                                        selectedApplication?.commission_received_amount,
+                                    )}
+                                </p>
                             </div>
                             <div className="rounded-md border p-3">
-                                <p className="text-xs text-muted-foreground">Due</p>
-                                <p className="mt-1 font-semibold">{formatCurrency(selectedApplication?.commission_due_amount)}</p>
+                                <p className="text-xs text-muted-foreground">
+                                    Due
+                                </p>
+                                <p className="mt-1 font-semibold">
+                                    {formatCurrency(
+                                        selectedApplication?.commission_due_amount,
+                                    )}
+                                </p>
                                 <p className="mt-1 text-xs text-muted-foreground">
-                                    Due date: {selectedApplication?.commission_due_date ? formatDate(selectedApplication.commission_due_date) : '-'}
+                                    Due date:{' '}
+                                    {selectedApplication?.commission_due_date
+                                        ? formatDate(
+                                              selectedApplication.commission_due_date,
+                                          )
+                                        : '-'}
                                 </p>
                             </div>
                         </div>
 
-                        {(selectedApplication?.commission_due_amount ?? 0) > 0 ? (
+                        {(selectedApplication?.commission_due_amount ?? 0) >
+                        0 ? (
                             <div className="space-y-3 rounded-md border p-3">
-                                <p className="font-medium text-sm">Add New Installment</p>
+                                <p className="text-sm font-medium">
+                                    Add New Installment
+                                </p>
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium">Amount</label>
+                                    <label className="text-sm font-medium">
+                                        Amount
+                                    </label>
                                     <Input
                                         type="number"
                                         min={1}
-                                        max={selectedApplication?.commission_due_amount ?? undefined}
+                                        max={
+                                            selectedApplication?.commission_due_amount ??
+                                            undefined
+                                        }
                                         value={receivedAmountInput}
-                                        onChange={(event) => setReceivedAmountInput(event.target.value)}
+                                        onChange={(event) =>
+                                            setReceivedAmountInput(
+                                                event.target.value,
+                                            )
+                                        }
                                         placeholder={`Max ${formatCurrency(selectedApplication?.commission_due_amount)}`}
                                     />
                                     <p className="text-xs text-muted-foreground">
-                                        You can add up to {formatCurrency(selectedApplication?.commission_due_amount)} in this installment.
+                                        You can add up to{' '}
+                                        {formatCurrency(
+                                            selectedApplication?.commission_due_amount,
+                                        )}{' '}
+                                        in this installment.
                                     </p>
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium">Note (optional)</label>
+                                    <label className="text-sm font-medium">
+                                        Note (optional)
+                                    </label>
                                     <Input
                                         value={paymentNoteInput}
-                                        onChange={(event) => setPaymentNoteInput(event.target.value)}
+                                        onChange={(event) =>
+                                            setPaymentNoteInput(
+                                                event.target.value,
+                                            )
+                                        }
                                         placeholder="e.g. first installment via bKash"
                                     />
                                 </div>
 
                                 {duePreview !== null && duePreview > 0 && (
                                     <div className="space-y-2">
-                                        <label className="text-sm font-medium">Due Date (optional)</label>
+                                        <label className="text-sm font-medium">
+                                            Due Date (optional)
+                                        </label>
                                         <Input
                                             type="date"
                                             value={dueDateInput}
-                                            onChange={(event) => setDueDateInput(event.target.value)}
+                                            onChange={(event) =>
+                                                setDueDateInput(
+                                                    event.target.value,
+                                                )
+                                            }
                                         />
                                     </div>
                                 )}
 
                                 <div className="rounded-md border bg-muted/30 p-3 text-sm">
                                     <p className="font-medium">
-                                        Due after this installment: {duePreview !== null ? formatCurrency(duePreview) : '-'}
+                                        Due after this installment:{' '}
+                                        {duePreview !== null
+                                            ? formatCurrency(duePreview)
+                                            : '-'}
                                     </p>
                                 </div>
                             </div>
                         ) : (
                             <div className="rounded-md border bg-muted/30 p-3 text-sm">
-                                <p className="font-medium">This commission is fully paid.</p>
-                                <p className="text-muted-foreground">Installment updates are locked. You can review history below.</p>
+                                <p className="font-medium">
+                                    This commission is fully paid.
+                                </p>
+                                <p className="text-muted-foreground">
+                                    Installment updates are locked. You can
+                                    review history below.
+                                </p>
                             </div>
                         )}
 
@@ -411,31 +625,63 @@ return 'bg-blue-100 text-blue-800 border-blue-200';
                             <p className="font-medium">Payment History</p>
                             {selectedApplication?.payment_history.length ? (
                                 <div className="max-h-56 space-y-2 overflow-y-auto pr-1">
-                                    {selectedApplication.payment_history.map((payment) => (
-                                        <div key={payment.id} className="rounded border px-2 py-1.5">
-                                            <p className="text-sm font-medium">+{formatCurrency(payment.amount)}</p>
-                                            <p className="text-xs text-muted-foreground">{formatDate(payment.received_at)}</p>
-                                            {payment.note && <p className="text-xs text-muted-foreground">{payment.note}</p>}
-                                            {payment.due_on && (
-                                                <p className="text-xs text-muted-foreground">
-                                                    Due follow-up date: {formatDate(payment.due_on)}
+                                    {selectedApplication.payment_history.map(
+                                        (payment) => (
+                                            <div
+                                                key={payment.id}
+                                                className="rounded border px-2 py-1.5"
+                                            >
+                                                <p className="text-sm font-medium">
+                                                    +
+                                                    {formatCurrency(
+                                                        payment.amount,
+                                                    )}
                                                 </p>
-                                            )}
-                                        </div>
-                                    ))}
+                                                <p className="text-xs text-muted-foreground">
+                                                    {formatDate(
+                                                        payment.received_at,
+                                                    )}
+                                                </p>
+                                                {payment.note && (
+                                                    <p className="text-xs text-muted-foreground">
+                                                        {payment.note}
+                                                    </p>
+                                                )}
+                                                {payment.due_on && (
+                                                    <p className="text-xs text-muted-foreground">
+                                                        Due follow-up date:{' '}
+                                                        {formatDate(
+                                                            payment.due_on,
+                                                        )}
+                                                    </p>
+                                                )}
+                                            </div>
+                                        ),
+                                    )}
                                 </div>
                             ) : (
-                                <p className="text-muted-foreground">No payments recorded yet.</p>
+                                <p className="text-muted-foreground">
+                                    No payments recorded yet.
+                                </p>
                             )}
                         </div>
                     </div>
 
                     <DialogFooter className="mt-2 border-t pt-3">
-                        <Button type="button" variant="outline" onClick={() => setIsPaymentModalOpen(false)}>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setIsPaymentModalOpen(false)}
+                        >
                             Close
                         </Button>
-                        {(selectedApplication?.commission_due_amount ?? 0) > 0 && (
-                            <Button type="button" onClick={confirmPaymentUpdate} disabled={!isIncomingAmountValid}>
+                        {(selectedApplication?.commission_due_amount ?? 0) >
+                            0 && (
+                            <Button
+                                type="button"
+                                onClick={confirmPaymentUpdate}
+                                disabled={!isIncomingAmountValid}
+                            >
                                 Save Payment
                             </Button>
                         )}
