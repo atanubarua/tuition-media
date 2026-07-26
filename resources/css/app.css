@@ -5,6 +5,26 @@
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
+/* Tailwind v4 only emits a @theme custom property into the built CSS when
+   some generated utility class actually references it. Every ramp step that
+   isn't used by a literal class in the app (e.g. brand-500, most of gold-950)
+   gets dead-code-eliminated — so var(--color-brand-500) silently resolves to
+   nothing in production. This forces the full ramp to always exist so the
+   /design-system reference page can read every step, and so a later phase
+   picking an unused step doesn't get a value that quietly isn't there.
+
+   Same problem hit the semantic triplets: danger-surface/danger-ink were
+   defined but never used TOGETHER as a chip anywhere in the Phase 0 sweep
+   (only the solid `danger` and `danger-border` were), so the pairing was
+   silently absent from the built CSS — caught by the design-system page
+   reporting a contrast ratio computed against an empty string. Force every
+   semantic token to exist too, regardless of which specific one a given page
+   currently reaches for. */
+@source inline("{bg,text,border,ring,fill}-{brand,gold,ink}-{50,100,200,300,400,500,600,700,800,900,950}");
+@source inline("{bg,text,border}-{money,warning,danger}-{surface,border,ink,solid}");
+@source inline("{bg,text,border,fill}-{trust,saved,saved-surface}");
+@source inline("{bg,text,border}-facet-{subject,location,university,class}-{surface,border,ink}");
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
