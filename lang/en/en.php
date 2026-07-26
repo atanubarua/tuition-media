@@ -30,14 +30,38 @@ return [
         'location_placeholder' => 'Area or District...',
         'subject_placeholder_tutor' => 'Subject (e.g. Math)',
         'subject_placeholder_job' => 'Subject or Class',
+        'class_placeholder' => 'Select class',
+        'group_placeholder' => 'Select group',
+        'group_disabled_label' => 'Group 9-12',
         'find_tutors' => 'Find Tutors',
         'find_tuitions' => 'Find Tuitions',
         'empty_search_error' => 'Please enter an Area or Subject to begin your search.',
     ],
     'stats' => [
         'jobs' => 'Tuition Jobs',
-        'tutors' => 'Expert Tutors',
+        'tutors' => 'Registered Tutors',
         'districts' => 'Districts Covered',
+        'hired' => 'Successful Placements',
+    ],
+    'categories' => [
+        'title' => 'Browse by Level',
+        'description' => 'Find tuition jobs and tutors matched to the right academic stage.',
+        'primary' => [
+            'label' => 'Primary',
+            'description' => 'Class 1 to 5, Nursery & KG',
+        ],
+        'high_school' => [
+            'label' => 'High School',
+            'description' => 'Class 6 to 10, SSC',
+        ],
+        'college' => [
+            'label' => 'College',
+            'description' => 'Class 11 to 12, HSC',
+        ],
+        'honors' => [
+            'label' => 'Honours / University',
+            'description' => 'Undergraduate & postgraduate',
+        ],
     ],
     'features' => [
         'title' => 'Why Choose TuitionMedia?',

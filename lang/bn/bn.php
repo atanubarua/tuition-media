@@ -30,14 +30,38 @@ return [
         'location_placeholder' => 'এলাকা বা জেলা...',
         'subject_placeholder_tutor' => 'বিষয় (যেমন: গণিত)',
         'subject_placeholder_job' => 'বিষয় বা শ্রেণি',
+        'class_placeholder' => 'শ্রেণি নির্বাচন করুন',
+        'group_placeholder' => 'গ্রুপ নির্বাচন করুন',
+        'group_disabled_label' => 'গ্রুপ ৯-১২',
         'find_tutors' => 'টিউটর খুঁজুন',
         'find_tuitions' => 'টিউশন খুঁজুন',
         'empty_search_error' => 'সার্চ শুরু করতে এলাকা বা বিষয় লিখুন।',
     ],
     'stats' => [
         'jobs' => 'টিউশন জব',
-        'tutors' => 'দক্ষ টিউটর',
+        'tutors' => 'নিবন্ধিত টিউটর',
         'districts' => 'আবৃত জেলা',
+        'hired' => 'সফল নিয়োগ',
+    ],
+    'categories' => [
+        'title' => 'লেভেল অনুযায়ী খুঁজুন',
+        'description' => 'সঠিক একাডেমিক স্তর অনুযায়ী টিউশন জব ও টিউটর খুঁজে নিন।',
+        'primary' => [
+            'label' => 'প্রাইমারি',
+            'description' => 'শ্রেণি ১ থেকে ৫, নার্সারি ও কেজি',
+        ],
+        'high_school' => [
+            'label' => 'হাই স্কুল',
+            'description' => 'শ্রেণি ৬ থেকে ১০, এসএসসি',
+        ],
+        'college' => [
+            'label' => 'কলেজ',
+            'description' => 'শ্রেণি ১১ থেকে ১২, এইচএসসি',
+        ],
+        'honors' => [
+            'label' => 'অনার্স / বিশ্ববিদ্যালয়',
+            'description' => 'স্নাতক ও স্নাতকোত্তর',
+        ],
     ],
     'features' => [
         'title' => 'কেন TuitionMedia?',
