@@ -2,8 +2,6 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     BookOpen,
     MapPin,
-    Calendar,
-    User,
     Search,
     GraduationCap,
     ArrowRight,
@@ -16,10 +14,12 @@ import {
 import { useState } from 'react';
 import { toast } from 'sonner';
 import AutocompleteInput from '@/components/autocomplete-input';
+import { EmptyState } from '@/components/public/empty-state';
+import { PostCard } from '@/components/public/post-card';
 import PublicFooter from '@/components/public-footer';
 import PublicNavbar from '@/components/public-navbar';
 import { Spinner } from '@/components/ui/spinner';
-import { footerLabels, replaceVars, str } from '@/lib/i18n-helpers';
+import { footerLabels, str } from '@/lib/i18n-helpers';
 import { login, register } from '@/routes';
 
 type Subject = { id: number; name: string };
@@ -54,126 +54,6 @@ type WelcomeProps = {
     locale?: 'en' | 'bn';
     translations?: WelcomeTranslations;
 };
-
-function salaryLabel(post: Post, t: WelcomeTranslations, locale: 'en' | 'bn') {
-    const negotiable = str(t?.card?.salary_negotiable, 'Negotiable');
-
-    if (post.salary_type === 'negotiable') {
-        return negotiable;
-    }
-
-    const formattedMin = post.salary_min
-        ? `৳${post.salary_min.toLocaleString(locale === 'bn' ? 'bn-BD' : 'en-US')}`
-        : null;
-    const formattedMax = post.salary_max
-        ? `৳${post.salary_max.toLocaleString(locale === 'bn' ? 'bn-BD' : 'en-US')}`
-        : null;
-
-    if (post.salary_type === 'range' && formattedMin && formattedMax) {
-        return `${formattedMin} - ${formattedMax}`;
-    }
-
-    return formattedMin ?? negotiable;
-}
-
-function levelLabel(level: string, t: WelcomeTranslations) {
-    return str(t?.card?.levels?.[level], level);
-}
-
-function TuitionCard({
-    post,
-    t,
-    locale,
-}: {
-    post: Post;
-    t: WelcomeTranslations;
-    locale: 'en' | 'bn';
-}) {
-    const allSubjects = [
-        ...new Set(
-            post.students.flatMap((s) => s.subjects.map((sub) => sub.name)),
-        ),
-    ];
-    const levels = [
-        ...new Set(post.students.map((s) => levelLabel(s.academic_level, t))),
-    ];
-
-    return (
-        <Link
-            href={`/tuition-posts/${post.id}`}
-            className="group flex flex-col gap-4 rounded-2xl border border-ink-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-md"
-        >
-            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                <h3 className="line-clamp-2 w-full min-w-0 leading-snug font-bold text-ink-900 transition-colors group-hover:text-brand-800">
-                    {post.title ||
-                        replaceVars(
-                            str(
-                                t?.card?.default_title,
-                                'Tuition in :subdistrict',
-                            ),
-                            { subdistrict: post.subdistrict_name },
-                        )}
-                </h3>
-                <span className="max-w-full shrink-0 rounded-full bg-money-surface px-3 py-1 text-xs font-bold break-words text-money-ink">
-                    {salaryLabel(post, t, locale)}
-                </span>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-                {allSubjects.slice(0, 3).map((s) => (
-                    <span
-                        key={s}
-                        className="rounded-md border border-facet-subject-border bg-facet-subject-surface px-2.5 py-1 text-xs font-medium text-facet-subject-ink"
-                    >
-                        {s}
-                    </span>
-                ))}
-                {allSubjects.length > 3 && (
-                    <span className="rounded-md border border-ink-200/50 bg-ink-100 px-2.5 py-1 text-xs font-medium text-ink-600">
-                        {replaceVars(str(t?.card?.more_count, '+:count more'), {
-                            count: allSubjects.length - 3,
-                        })}
-                    </span>
-                )}
-            </div>
-
-            <div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 border-t border-ink-100 pt-4 text-sm text-ink-500">
-                <div className="flex w-full items-center gap-1.5 sm:w-auto">
-                    <MapPin className="h-4 w-4 text-ink-400" />
-                    <span className="min-w-0 break-words sm:truncate">
-                        {post.subdistrict_name}, {post.district_name}
-                    </span>
-                </div>
-                <div className="flex w-full items-center gap-1.5 sm:w-auto">
-                    <GraduationCap className="h-4 w-4 text-ink-400" />
-                    <span className="min-w-0 break-words sm:truncate">
-                        {levels.join(', ')}
-                    </span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                    <Calendar className="h-4 w-4 text-ink-400" />
-                    <span>
-                        {replaceVars(
-                            str(t?.card?.days_per_week, ':count d/wk'),
-                            { count: post.days_per_week },
-                        )}
-                    </span>
-                </div>
-                {post.tutor_gender_preference !== 'any' && (
-                    <div className="flex w-full items-center gap-1.5 sm:w-auto">
-                        <User className="h-4 w-4 text-ink-400" />
-                        <span className="min-w-0 break-words capitalize">
-                            {replaceVars(
-                                str(t?.card?.tutor_suffix, ':gender Tutor'),
-                                { gender: post.tutor_gender_preference },
-                            )}
-                        </span>
-                    </div>
-                )}
-            </div>
-        </Link>
-    );
-}
 
 const classOptions = [
     { value: 'nursery', label: 'Nursery' },
@@ -582,21 +462,15 @@ export default function Welcome({
                     </div>
 
                     {posts.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-ink-200 bg-ink-50 py-24 text-center">
-                            <div className="mb-5 rounded-full bg-white p-5 shadow-sm">
-                                <Search className="h-8 w-8 text-ink-400" />
-                            </div>
-                            <h3 className="text-xl font-bold text-ink-900">
-                                {str(t?.jobs_section?.none_title)}
-                            </h3>
-                            <p className="mt-2 max-w-sm text-ink-600">
-                                {str(t?.jobs_section?.none_description)}
-                            </p>
-                        </div>
+                        <EmptyState
+                            icon={Search}
+                            title={str(t?.jobs_section?.none_title)}
+                            description={str(t?.jobs_section?.none_description)}
+                        />
                     ) : (
                         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                             {posts.map((post) => (
-                                <TuitionCard
+                                <PostCard
                                     key={post.id}
                                     post={post}
                                     t={t}
