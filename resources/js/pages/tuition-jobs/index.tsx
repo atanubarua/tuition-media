@@ -206,10 +206,10 @@ function TuitionCard({
     return (
         <Link
             href={`/tuition-posts/${post.id}`}
-            className="group flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
+            className="group flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-md"
         >
             <div className="flex items-start justify-between gap-3">
-                <h3 className="line-clamp-2 leading-snug font-bold text-slate-900 transition-colors group-hover:text-blue-700">
+                <h3 className="line-clamp-2 leading-snug font-bold text-slate-900 transition-colors group-hover:text-brand-800">
                     {post.title ||
                         replaceVars(
                             str(
@@ -220,7 +220,7 @@ function TuitionCard({
                         )}
                 </h3>
                 <div className="flex shrink-0 items-center gap-2">
-                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+                    <span className="rounded-full bg-money-surface px-3 py-1 text-xs font-bold text-money-ink">
                         {salaryLabel(post, t)}
                     </span>
                     {saveable && (
@@ -248,10 +248,10 @@ function TuitionCard({
                                       )
                                     : str(t?.tuition_jobs?.save, 'Save job')
                             }
-                            className="rounded-full p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-500"
+                            className="rounded-full p-1.5 text-slate-400 transition hover:bg-saved-surface hover:text-saved"
                         >
                             <Heart
-                                className={`h-5 w-5 ${saved ? 'fill-rose-500 text-rose-500' : ''}`}
+                                className={`h-5 w-5 ${saved ? 'fill-saved text-saved' : ''}`}
                             />
                         </button>
                     )}
@@ -263,7 +263,7 @@ function TuitionCard({
                     {reasonLabels.map((label) => (
                         <span
                             key={label}
-                            className="inline-flex items-center gap-1 rounded-full bg-blue-600/10 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700"
+                            className="inline-flex items-center gap-1 rounded-full bg-brand-600/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand-700"
                         >
                             <Sparkles className="h-3 w-3" />
                             {label}
@@ -276,7 +276,7 @@ function TuitionCard({
                 {allSubjects.slice(0, 3).map((s) => (
                     <span
                         key={s}
-                        className="rounded-md border border-blue-100/50 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700"
+                        className="rounded-md border border-facet-subject-border bg-facet-subject-surface px-2.5 py-1 text-xs font-medium text-facet-subject-ink"
                     >
                         {s}
                     </span>
@@ -296,7 +296,7 @@ function TuitionCard({
                     {classLevels.slice(0, 3).map((label) => (
                         <span
                             key={label}
-                            className="rounded-md border border-amber-100/60 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700"
+                            className="rounded-md border border-facet-class-border bg-facet-class-surface px-2.5 py-1 text-xs font-medium text-facet-class-ink"
                         >
                             {label}
                         </span>
@@ -370,12 +370,12 @@ function FilterChip({
     onRemove: () => void;
 }) {
     return (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-sm font-medium text-blue-800">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-sm font-medium text-brand-900">
             {label}
             <button
                 type="button"
                 onClick={onRemove}
-                className="rounded-full p-0.5 text-blue-500 transition hover:bg-blue-100 hover:text-blue-700"
+                className="rounded-full p-0.5 text-brand-600 transition hover:bg-brand-100 hover:text-brand-800"
                 aria-label="Remove filter"
             >
                 <X className="h-3 w-3" />
@@ -630,7 +630,7 @@ export default function TuitionJobsPage({
             {isFiltering && (
                 <div className="fixed inset-0 z-[90] flex items-center justify-center bg-white/75 backdrop-blur-sm">
                     <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-lg">
-                        <Loader2 className="h-5 w-5 animate-spin text-blue-600" />
+                        <Loader2 className="h-5 w-5 animate-spin text-brand-700" />
                         <p className="text-sm font-semibold text-slate-700">
                             {str(
                                 t?.tuition_jobs?.applying_filters,
@@ -664,7 +664,7 @@ export default function TuitionJobsPage({
                             className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
                         >
                             <div className="mb-6 flex items-center gap-2 border-b border-slate-100 pb-4">
-                                <Filter className="h-5 w-5 text-blue-600" />
+                                <Filter className="h-5 w-5 text-brand-700" />
                                 <h2 className="text-lg font-bold text-slate-900">
                                     {str(
                                         t?.tuition_jobs?.filter_heading,
@@ -931,7 +931,7 @@ export default function TuitionJobsPage({
                                 <button
                                     type="submit"
                                     disabled={isFiltering}
-                                    className="flex-1 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
+                                    className="flex-1 rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-70"
                                 >
                                     {str(t?.tuition_jobs?.apply, 'Apply')}
                                 </button>
@@ -975,7 +975,7 @@ export default function TuitionJobsPage({
                                         onClick={() => selectTab(key)}
                                         className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
                                             tab === key
-                                                ? 'border-blue-600 text-blue-700'
+                                                ? 'border-brand-700 text-brand-800'
                                                 : 'border-transparent text-slate-500 hover:text-slate-800'
                                         }`}
                                     >
@@ -1101,7 +1101,7 @@ export default function TuitionJobsPage({
                                 {hasActiveFilters && tab !== 'saved' && (
                                     <Link
                                         href="/tuition-jobs"
-                                        className="mt-6 font-semibold text-blue-600 hover:text-blue-700"
+                                        className="mt-6 font-semibold text-brand-700 hover:text-brand-800"
                                     >
                                         {str(
                                             t?.tuition_jobs?.empty_clear,
@@ -1143,7 +1143,7 @@ export default function TuitionJobsPage({
                                                             ),
                                                     });
                                                 }}
-                                                className={`cursor-pointer px-4 py-2 text-sm ${link.active ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-50'}`}
+                                                className={`cursor-pointer px-4 py-2 text-sm ${link.active ? 'bg-brand-700 text-white' : 'text-slate-600 hover:bg-slate-50'}`}
                                                 dangerouslySetInnerHTML={{
                                                     __html: link.label,
                                                 }}
