@@ -145,8 +145,8 @@ export default function PublicFooter({
                     </FooterColumn>
                 </div>
 
-                <div className="mt-10 border-t border-white/10 pt-6 text-center text-sm sm:text-left">
-                    {copyright}
+                <div className="mt-10 border-t border-white/10 pt-6 text-center text-sm">
+                    <span>{copyright}</span>
                 </div>
             </div>
         </footer>

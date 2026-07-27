@@ -285,6 +285,16 @@ export function PostCard({
                             {label}
                         </span>
                     ))}
+                    {classLevels.length > 3 && (
+                        <span className="rounded-md border border-ink-200/50 bg-ink-100 px-2.5 py-1 text-xs font-medium text-ink-600">
+                            {replaceVars(
+                                str(t?.card?.more_count, '+:count more'),
+                                {
+                                    count: classLevels.length - 3,
+                                },
+                            )}
+                        </span>
+                    )}
                 </div>
             )}
 

@@ -3,6 +3,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
 import AppLayout from '@/layouts/app-layout';
+import AuthIllustratedLayout from '@/layouts/auth-illustrated-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 import { armNotificationSound } from '@/lib/notification-sound';
@@ -19,7 +20,11 @@ createInertiaApp({
             case name === 'FindTutors':
             case name.startsWith('tuition-jobs/'):
             case name.startsWith('tuition-posts/'):
+            case name.startsWith('tutors/'):
                 return null;
+            case name === 'auth/login':
+            case name === 'auth/register':
+                return AuthIllustratedLayout;
             case name.startsWith('auth/'):
                 return AuthLayout;
             case name.startsWith('settings/'):

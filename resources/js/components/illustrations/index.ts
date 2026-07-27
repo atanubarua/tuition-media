@@ -1,3 +1,5 @@
+export { AuthIllustration } from './auth-illustration';
+export { AuthIllustrationLogin } from './auth-illustration-login';
 export { CategoryCollege } from './category-college';
 export { CategoryHighSchool } from './category-high-school';
 export { CategoryHonours } from './category-honours';

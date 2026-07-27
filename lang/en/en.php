@@ -188,6 +188,41 @@ return [
         'nav_log_out' => 'Log out',
         'nav_register' => 'Register',
     ],
+    'tutors' => [
+        'request_tutor' => 'Request Tutor',
+        'teaching_details_heading' => 'Teaching Details',
+        'summary_locations' => 'Locations',
+        'requesting' => 'Requesting :name',
+        'guardians_only' => 'Only guardians can request tutors.',
+        'login_prompt' => 'Log in as a guardian to request this tutor.',
+        'log_in_to_request' => 'Log in to Request',
+        'view_all_tutors' => '← View all tutors',
+        'groups_heading' => 'Groups',
+        'mediums_heading' => 'Teaching Mediums',
+        'location_heading' => 'Location',
+        'division' => 'Division',
+        'any_division' => 'Any division',
+        'select_division_first' => 'Select division first',
+        'district' => 'District',
+        'any_district' => 'Any district',
+        'select_district_first' => 'Select district first',
+        'area' => 'Area',
+        'search_area' => 'Search area...',
+        'student_singular' => 'Student',
+        'student_plural' => 'Students',
+        'add_student' => 'Add Student',
+        'student_number' => 'Student :n',
+        'remove_student' => 'Remove student',
+        'class_level_label' => 'Class Level',
+        'select_class' => 'Select class',
+        'academic_group_label' => 'Academic Group',
+        'select_group' => 'Select group',
+        'message_label' => 'Message',
+        'message_placeholder' => 'Any specific requirements for this student...',
+        'cancel' => 'Cancel',
+        'submit_request' => 'Submit Request',
+        'submitting' => 'Submitting...',
+    ],
     'tuition_jobs' => [
         'page_title' => 'All Tuition Jobs - Tuition Media',
         'heading' => 'All Tuition Jobs',
@@ -321,5 +356,216 @@ return [
         'privacy_title' => 'Privacy Policy',
         'contact_title' => 'Contact Us',
         'coming_soon' => 'Content coming soon.',
+        'terms_updated' => 'Last updated: July 2026',
+        'privacy_updated' => 'Last updated: July 2026',
+        'terms_sections' => [
+            [
+                'heading' => 'Acceptance & Accounts',
+                'body' => [
+                    'By creating an account or using Faruqe Sir Tuition Media ("the Platform"), you agree to these Terms of Service.',
+                    'You register using your Bangladesh mobile phone number as your primary login, along with your name and email address. You may register as a guardian (posting tuition requirements or requesting tutors) or as a tutor (creating a profile and applying to tuition posts).',
+                    "You agree to provide accurate information and to keep one account per person. You're responsible for keeping your password confidential.",
+                ],
+            ],
+            [
+                'heading' => 'How the Platform Works',
+                'body' => [
+                    'Guardians can post tuition requirements or browse tutor profiles and send a request directly to a tutor. Tutors can browse and apply to tuition posts, or receive requests from guardians.',
+                    'All hiring decisions are mediated by our admin team — when a guardian and tutor are matched, an administrator records the hire and notifies both parties. The Platform does not provide direct in-app messaging between guardians and tutors; all communication about applications and requests goes through our admin team.',
+                ],
+            ],
+            [
+                'heading' => 'Tutor Profiles',
+                'body' => [
+                    'Tutors provide profile information including education, subjects taught, experience, and a short bio, which is shown to guardians browsing the Platform. Tutor phone numbers and email addresses are never shown on public profiles.',
+                    'Some tutor profiles carry a "Verified" badge. This indicates the profile has been reviewed by our team; it does not guarantee the accuracy of every detail a tutor provides or serve as a background check.',
+                ],
+            ],
+            [
+                'heading' => 'Commission & Fees',
+                'body' => [
+                    'When a tutor is hired for a tuition arrangement made through the Platform, the tutor agrees to pay a commission to Faruqe Sir Tuition Media. The commission amount — a fixed taka amount or a percentage of the agreed salary — is set by our admin team at the time of hire.',
+                    'Commission is currently collected manually and tracked by our admin team; the Platform does not process automated payments. Any outstanding commission balance and its due date will be communicated to the tutor directly.',
+                    'You agree to use the Platform in good faith, including honoring commission obligations for placements arranged through it.',
+                ],
+            ],
+            [
+                'heading' => 'Prohibited Conduct',
+                'body' => [
+                    'You agree not to engage in any of the following while using the Platform:',
+                ],
+                'list' => [
+                    'Providing false or misleading information in your profile or posts',
+                    'Creating multiple accounts or impersonating another person',
+                    'Harassing, threatening, or discriminating against other users',
+                    'Using the Platform to send spam or unsolicited commercial messages',
+                ],
+            ],
+            [
+                'heading' => 'Termination',
+                'body' => [
+                    'We may suspend or terminate accounts that violate these Terms, provide false information, or misuse the Platform. You may stop using the Platform at any time by contacting us.',
+                ],
+            ],
+            [
+                'heading' => 'Disclaimers',
+                'body' => [
+                    'Faruqe Sir Tuition Media is a matching service that connects guardians and tutors — we are not a party to any tuition arrangement made between them. We do not guarantee the quality, reliability, or conduct of any guardian or tutor, and we encourage you to use your own judgment when arranging a tuition.',
+                ],
+            ],
+            [
+                'heading' => 'Changes to These Terms',
+                'body' => [
+                    'We may update these Terms from time to time. Continued use of the Platform after changes are posted means you accept the updated Terms.',
+                ],
+            ],
+            [
+                'heading' => 'Governing Law',
+                'body' => [
+                    'These Terms are governed by the laws of Bangladesh.',
+                ],
+            ],
+            [
+                'heading' => 'Contact',
+                'body' => [
+                    'If you have questions about these Terms, please reach out via our Contact page.',
+                ],
+            ],
+        ],
+        'privacy_sections' => [
+            [
+                'heading' => 'Information We Collect',
+                'body' => [
+                    'We collect the following information when you use the Platform:',
+                ],
+                'list' => [
+                    'Account information: your name, phone number, email address, gender, and role (guardian or tutor)',
+                    'Tutor profile information (if you register as a tutor): education, subjects, teaching experience, bio, and a profile photo if you choose to add one',
+                    'Tuition post details (if you register as a guardian): location, address, salary range, and preferences for a tutor, which you provide when posting a tuition requirement',
+                ],
+            ],
+            [
+                'heading' => 'How We Use Your Information',
+                'body' => [
+                    'We use this information to match guardians with tutors, show tutor profiles to guardians browsing the Platform, and send you notifications about applications, requests, and hires — both in-app and, if you enable them, browser push notifications.',
+                ],
+            ],
+            [
+                'heading' => "What's Visible to Other Users",
+                'body' => [
+                    "We try to share only what's necessary for guardians and tutors to find each other:",
+                ],
+                'list' => [
+                    'Public tutor profiles show your name, gender, education, subjects, experience, and bio — never your phone number or email address',
+                    'A tuition post you create as a guardian, including the address you provide, is visible to tutors browsing or applying to that post',
+                    'There is no direct messaging between guardians and tutors on the Platform — all communication about a specific application or request goes through our admin team',
+                ],
+            ],
+            [
+                'heading' => 'Data Sharing',
+                'body' => [
+                    'We do not sell your personal information. We share it only with the infrastructure and hosting providers necessary to run the Platform, or when required by law.',
+                ],
+            ],
+            [
+                'heading' => 'Data Security',
+                'body' => [
+                    'Your password is stored in encrypted (hashed) form and is never visible to our team. We do not store any payment card information, since the Platform does not currently process payments directly.',
+                ],
+            ],
+            [
+                'heading' => 'Data Retention',
+                'body' => [
+                    "We keep your information for as long as your account is active. If you'd like your account or data removed, please contact us and we'll act on your request.",
+                ],
+            ],
+            [
+                'heading' => 'Your Choices',
+                'body' => [
+                    'You can update your profile information at any time while logged in. If you have questions about the information we hold about you, contact us via our Contact page.',
+                ],
+            ],
+            [
+                'heading' => "Children's Privacy",
+                'body' => [
+                    'Faruqe Sir Tuition Media accounts are for guardians and tutors managing tuition arrangements — students themselves are not Platform users and do not create accounts.',
+                ],
+            ],
+            [
+                'heading' => 'Changes to This Policy',
+                'body' => [
+                    'We may update this Privacy Policy from time to time. Continued use of the Platform after changes are posted means you accept the updated policy.',
+                ],
+            ],
+            [
+                'heading' => 'Contact Us',
+                'body' => [
+                    'If you have questions about this Privacy Policy or how your data is handled, please reach out via our Contact page.',
+                ],
+            ],
+        ],
+        'contact_intro' => 'Have a question, need help with your account, or want to report an issue? Reach out to us directly.',
+        'contact_email_label' => 'Email',
+        'contact_phone_label' => 'Phone',
+        'contact_note' => "We aim to respond as soon as we can, though we don't guarantee a fixed response time.",
+    ],
+
+    'auth' => [
+        'login_title' => 'Log in to your account',
+        'login_description' => 'Enter your phone number and password below to log in',
+        'register_title' => 'Create an account',
+        'forgot_password_title' => 'Forgot password',
+        'forgot_password_description' => 'Enter your email to receive a password reset link',
+        'reset_password_title' => 'Reset password',
+        'reset_password_description' => 'Please enter your new password below',
+        'verify_email_title' => 'Verify email',
+        'verify_email_description' => 'Please verify your email address by clicking on the link we just emailed to you.',
+        'confirm_password_title' => 'Confirm your password',
+        'confirm_password_description' => 'This is a secure area of the application. Please confirm your password before continuing.',
+        'two_factor_title' => 'Authentication code',
+        'two_factor_description' => 'Enter the authentication code provided by your authenticator application.',
+        'two_factor_recovery_title' => 'Recovery code',
+        'two_factor_recovery_description' => 'Please confirm access to your account by entering one of your emergency recovery codes.',
+
+        'phone_label' => 'Phone number',
+        'phone_placeholder' => '01812345678',
+        'phone_invalid_message' => 'Please enter an 11-digit mobile number starting with 01 (e.g. 01812345678).',
+        'password_label' => 'Password',
+        'password_placeholder' => 'Password',
+        'password_confirmation_label' => 'Confirm password',
+        'password_confirmation_placeholder' => 'Confirm password',
+        'remember_me' => 'Remember me',
+        'name_label' => 'Name',
+        'name_placeholder' => 'Full name',
+        'email_label' => 'Email address',
+        'email_placeholder' => 'email@example.com',
+        'gender_label' => 'Gender',
+        'gender_male' => 'Male',
+        'gender_female' => 'Female',
+        'role_guardian' => 'Guardian',
+        'role_tutor' => 'Tutor',
+
+        'log_in_button' => 'Log in',
+        'create_account_button' => 'Create account',
+        'email_reset_link_button' => 'Email password reset link',
+        'reset_password_button' => 'Reset password',
+        'confirm_password_button' => 'Confirm password',
+        'resend_verification_button' => 'Resend verification email',
+        'continue_button' => 'Continue',
+        'log_out_link' => 'Log out',
+
+        'forgot_password_link' => 'Forgot password?',
+        'no_account_text' => "Don't have an account?",
+        'sign_up_link' => 'Sign up',
+        'have_account_text' => 'Already have an account?',
+        'log_in_link' => 'Log in',
+        'return_to_login_text' => 'Or, return to',
+
+        'two_factor_toggle_to_recovery' => 'login using a recovery code',
+        'two_factor_toggle_to_code' => 'login using an authentication code',
+        'two_factor_or_text' => 'or you can',
+        'recovery_code_placeholder' => 'Enter recovery code',
+
+        'verification_sent_message' => 'A new verification link has been sent to the email address you provided during registration.',
     ],
 ];

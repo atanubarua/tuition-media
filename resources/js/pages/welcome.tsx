@@ -384,12 +384,12 @@ export default function Welcome({
                             </div>
 
                             <div className="mt-10 flex justify-center xl:hidden">
-                                <HeroIllustration className="h-auto w-40 shrink-0 text-brand-700" />
+                                <HeroIllustration className="h-auto w-40 shrink-0" />
                             </div>
                         </div>
 
                         <div className="hidden xl:flex xl:items-center xl:justify-center">
-                            <HeroIllustration className="h-auto w-64 shrink-0 text-brand-700" />
+                            <HeroIllustration className="h-auto w-80 shrink-0" />
                         </div>
                     </div>
                 </div>
@@ -609,7 +609,7 @@ export default function Welcome({
                                         {str(t?.how?.guardians_title)}
                                     </h3>
                                 </div>
-                                <HowGuardian className="mb-8 h-32 w-full max-w-56 text-brand-700" />
+                                <HowGuardian className="mx-auto mb-8 h-48 w-48" />
                                 <ul className="space-y-6">
                                     {stepsGuardians.map((step, i) => (
                                         <li
@@ -643,7 +643,7 @@ export default function Welcome({
                                         {str(t?.how?.tutors_title)}
                                     </h3>
                                 </div>
-                                <HowTutor className="mb-8 h-32 w-full max-w-56 text-gold-700" />
+                                <HowTutor className="mx-auto mb-8 h-48 w-48" />
                                 <ul className="space-y-6">
                                     {stepsTutors.map((step, i) => (
                                         <li

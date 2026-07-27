@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\University;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class FindTutorController extends Controller
@@ -146,9 +145,6 @@ class FindTutorController extends Controller
             'personalized' => $personalized,
             'showPostNudge' => $request->user()?->role === 'guardian' && ! $personalized,
             'universities' => $universities,
-            'divisions' => DB::table('divisions')->select('id', 'name')->orderBy('name')->get(),
-            'districts' => DB::table('districts')->select('id', 'division_id', 'name')->orderBy('name')->get(),
-            'subdistricts' => DB::table('subdistricts')->select('id', 'district_id', 'name', 'type')->orderBy('name')->get(),
             'filters' => [
                 'location' => $request->location ?? '',
                 'class_level' => $request->class_level ?? '',

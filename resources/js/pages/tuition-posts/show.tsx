@@ -578,7 +578,10 @@ export default function TuitionPostShow({
                                     <span className="font-medium text-ink-900 capitalize">
                                         {post.tutor_gender_preference === 'any'
                                             ? tr('summary_gender_any')
-                                            : post.tutor_gender_preference}
+                                            : post.tutor_gender_preference ===
+                                                'male'
+                                              ? tr('gender_male')
+                                              : tr('gender_female')}
                                     </span>
                                 </div>
                             </div>
