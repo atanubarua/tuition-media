@@ -37,13 +37,6 @@ type Props = {
     genders: string[];
 };
 
-const STATUS_STYLES: Record<string, string> = {
-    pending: 'bg-amber-100 text-amber-700',
-    shortlisted: 'bg-brand-100 text-brand-800',
-    hired: 'bg-green-100 text-green-700',
-    rejected: 'bg-red-100 text-red-700',
-};
-
 const SELECT_STYLES = {
     control: (base: object) => ({
         ...base,
@@ -114,6 +107,7 @@ export default function AdminTutorsIndex({
             return;
         }
 
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- debounced search: flip loading on immediately, cleared by onSuccess/onError
         setIsLoading(true);
         const timeout = setTimeout(() => {
             startTransition(() => {

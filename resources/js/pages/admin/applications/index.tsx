@@ -142,6 +142,9 @@ export default function AdminApplicationsIndex({
     const [commissionReceivedAmount, setCommissionReceivedAmount] =
         useState('');
     const [commissionDueDate, setCommissionDueDate] = useState('');
+    const [minCommissionDueDate] = useState(
+        () => new Date(Date.now() + 86400000).toISOString().split('T')[0],
+    );
     const [isHiring, setIsHiring] = useState(false);
     const [status, setStatus] = useState(filters.status);
     const [tutorId, setTutorId] = useState(filters.tutor_id ?? '');
@@ -1039,11 +1042,7 @@ export default function AdminApplicationsIndex({
                                     </label>
                                     <Input
                                         type="date"
-                                        min={
-                                            new Date(Date.now() + 86400000)
-                                                .toISOString()
-                                                .split('T')[0]
-                                        }
+                                        min={minCommissionDueDate}
                                         value={commissionDueDate}
                                         onChange={(event) =>
                                             setCommissionDueDate(

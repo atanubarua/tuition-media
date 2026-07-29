@@ -69,6 +69,7 @@ export default function AdminTuitionPostsIndex({
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- debounced search: flip loading on immediately, cleared by onFinish
         setLoading(true);
         const timeout = setTimeout(() => {
             router.get(
