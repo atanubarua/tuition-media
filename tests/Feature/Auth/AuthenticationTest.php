@@ -2,7 +2,6 @@
 
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
-use Illuminate\Support\Facades\RateLimiter;
 use Laravel\Fortify\Features;
 
 beforeEach(function () {
@@ -86,7 +85,12 @@ test('users can logout', function () {
 test('users are rate limited', function () {
     $user = User::factory()->create();
 
-    RateLimiter::increment('login|'.$user->phone.'|127.0.0.1', amount: 5);
+    for ($i = 0; $i < 5; $i++) {
+        $this->post(route('login.store'), [
+            'phone' => $user->phone,
+            'password' => 'wrong-password',
+        ]);
+    }
 
     $response = $this->post(route('login.store'), [
         'phone' => $user->phone,
