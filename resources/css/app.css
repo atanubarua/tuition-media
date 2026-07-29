@@ -5,17 +5,208 @@
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
+/* Tailwind v4 only emits a @theme custom property into the built CSS when
+   some generated utility class actually references it. Every ramp step that
+   isn't used by a literal class in the app (e.g. brand-500, most of gold-950)
+   gets dead-code-eliminated — so var(--color-brand-500) silently resolves to
+   nothing in production. This forces the full ramp to always exist so the
+   /design-system reference page can read every step, and so a later phase
+   picking an unused step doesn't get a value that quietly isn't there.
+
+   Same problem hit the semantic triplets: danger-surface/danger-ink were
+   defined but never used TOGETHER as a chip anywhere in the Phase 0 sweep
+   (only the solid `danger` and `danger-border` were), so the pairing was
+   silently absent from the built CSS — caught by the design-system page
+   reporting a contrast ratio computed against an empty string. Force every
+   semantic token to exist too, regardless of which specific one a given page
+   currently reaches for. */
+@source inline("{bg,text,border,ring,fill}-{brand,gold,ink}-{50,100,200,300,400,500,600,700,800,900,950}");
+@source inline("{bg,text,border}-{money,warning,danger}-{surface,border,ink,solid}");
+@source inline("{bg,text,border,fill}-{trust,saved,saved-surface}");
+@source inline("{bg,text,border}-facet-{subject,location,university,class}-{surface,border,ink}");
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+    /* Instrument Sans covers Latin + Latin-Ext only; Hind Siliguri covers the
+       Bengali block (U+0980-09FF). Their unicode-ranges are disjoint, so the
+       browser falls back per GLYPH rather than per element — which is what
+       makes mixed-script strings ("SSC · এসএসসি", "৳ 8,000/month") render
+       correctly. Do not replace this with a [lang="bn"] selector. */
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Instrument Sans', 'Hind Siliguri', ui-sans-serif, system-ui,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+
+    --font-bangla: 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Brand — deep teal, hue 192.
+       One hue knob retunes the whole brand. 192 sits bluer than Tailwind's
+       `teal` (180-186) so it reads as a chosen colour, not the framework
+       default.
+
+       brand-700 is the primary, NOT brand-600. Teal is a high-luminance hue:
+       white on brand-600 is ~4.5:1 (exactly on the AA line, fails under
+       rounding) while white on brand-700 is ~6.7:1. The old bg-blue-600
+       buttons passed comfortably, so blue-600 -> brand-700 is the mapping
+       that preserves both weight and accessibility. Everything downstream
+       shifts one step darker.
+       ───────────────────────────────────────────────────────────────────── */
+    --color-brand-50: oklch(0.982 0.012 192);
+    --color-brand-100: oklch(0.952 0.031 192);
+    --color-brand-200: oklch(0.908 0.056 192);
+    --color-brand-300: oklch(0.848 0.083 192);
+    --color-brand-400: oklch(0.762 0.101 192);
+    --color-brand-500: oklch(0.665 0.106 192);
+    --color-brand-600: oklch(0.567 0.098 192);
+    --color-brand-700: oklch(0.472 0.083 192);
+    --color-brand-800: oklch(0.398 0.069 192);
+    --color-brand-900: oklch(0.336 0.056 192);
+    --color-brand-950: oklch(0.238 0.04 192);
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Accent — warm gold.
+       Hard rule: gold 50-500 never carries white text (~2.0:1). Gold
+       surfaces take ink-900. Gold AS TEXT on white starts at gold-700.
+       ───────────────────────────────────────────────────────────────────── */
+    --color-gold-50: oklch(0.985 0.02 88);
+    --color-gold-100: oklch(0.962 0.049 88);
+    --color-gold-200: oklch(0.924 0.093 86);
+    --color-gold-300: oklch(0.879 0.136 84);
+    --color-gold-400: oklch(0.826 0.164 80);
+    --color-gold-500: oklch(0.775 0.161 74);
+    --color-gold-600: oklch(0.681 0.152 62);
+    --color-gold-700: oklch(0.564 0.134 55);
+    --color-gold-800: oklch(0.472 0.111 51);
+    --color-gold-900: oklch(0.406 0.092 49);
+    --color-gold-950: oklch(0.279 0.066 48);
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Neutrals — values are byte-identical to Tailwind `slate`, so
+       slate-* -> ink-* is a zero-pixel rename and gray-* -> ink-* is the
+       normalisation target for the one off-scale file.
+       ───────────────────────────────────────────────────────────────────── */
+    --color-ink-50: oklch(0.984 0.003 247.858);
+    --color-ink-100: oklch(0.968 0.007 247.896);
+    --color-ink-200: oklch(0.929 0.013 255.508);
+    --color-ink-300: oklch(0.869 0.022 252.894);
+    --color-ink-400: oklch(0.704 0.04 256.788);
+    --color-ink-500: oklch(0.554 0.046 257.417);
+    --color-ink-600: oklch(0.446 0.043 257.281);
+    --color-ink-700: oklch(0.372 0.044 257.287);
+    --color-ink-800: oklch(0.279 0.041 260.031);
+    --color-ink-900: oklch(0.208 0.042 265.755);
+    --color-ink-950: oklch(0.129 0.042 264.695);
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Semantics. Emitted as surface / border / ink triplets so every
+       existing chip is a 1:1 utility swap with no markup change.
+       ───────────────────────────────────────────────────────────────────── */
+
+    /* Money — salary and rates. Green now means ONLY money. */
+    --color-money-surface: oklch(0.951 0.043 158);
+    --color-money-border: oklch(0.905 0.078 158);
+    --color-money-ink: oklch(0.432 0.093 158);
+    --color-money-solid: oklch(0.512 0.117 158);
+
+    /* Verified / trust — icon-only. Deliberately still green in Phase 0;
+       recolouring it to gold is a design change, so it belongs in Phase 1. */
+    --color-trust: oklch(0.556 0.128 152);
+
+    /* Facets — categorical filter chips. These four must stay mutually
+       decodable; they are well separated in both lightness and hue angle.
+       The class-level facet took over the vacated blue slot, which is what
+       freed green to mean only money. */
+    --color-facet-subject-surface: var(--color-brand-50);
+    --color-facet-subject-border: var(--color-brand-200);
+    --color-facet-subject-ink: var(--color-brand-800);
+
+    --color-facet-location-surface: oklch(0.96 0.03 55);
+    --color-facet-location-border: oklch(0.905 0.062 55);
+    --color-facet-location-ink: oklch(0.462 0.108 48);
+
+    --color-facet-university-surface: oklch(0.948 0.028 300);
+    --color-facet-university-border: oklch(0.898 0.055 300);
+    --color-facet-university-ink: oklch(0.448 0.146 300);
+
+    --color-facet-class-surface: oklch(0.947 0.032 258);
+    --color-facet-class-border: oklch(0.898 0.061 258);
+    --color-facet-class-ink: oklch(0.452 0.153 258);
+
+    /* Saved / bookmark */
+    --color-saved: oklch(0.615 0.208 15);
+    --color-saved-surface: oklch(0.96 0.03 15);
+
+    /* Warning — advisory notices. Split out of amber so warnings never read
+       as a brand callout. */
+    --color-warning-surface: oklch(0.968 0.036 82);
+    --color-warning-border: oklch(0.92 0.078 78);
+    --color-warning-ink: oklch(0.472 0.111 55);
+    --color-warning-solid: oklch(0.681 0.152 62);
+
+    /* Danger — form validation and the notification count badge */
+    --color-danger: oklch(0.577 0.221 26);
+    --color-danger-surface: oklch(0.958 0.033 26);
+    --color-danger-border: oklch(0.885 0.07 26);
+    --color-danger-ink: oklch(0.462 0.176 26);
+
+    /* ─────────────────────────────────────────────────────────────────────
+       Type scale — fluid from 2xl up only. xs-xl stay static: making body
+       and UI sizes fluid would re-densify every dashboard table and form
+       label, which Phase 0 explicitly must not do.
+
+       Each clamp's MINIMUM equals the previous static value, so mobile is
+       pixel-identical and only >=640px grows.
+
+       Every overridden size MUST ship its paired --line-height. Tailwind v4
+       discards the default pairing when you override --text-*, so omitting
+       it silently drops headings to `line-height: normal`.
+       ───────────────────────────────────────────────────────────────────── */
+    --text-2xl: clamp(1.5rem, 1.36rem + 0.7vw, 1.875rem);
+    --text-2xl--line-height: 1.25;
+    --text-2xl--letter-spacing: -0.012em;
+
+    --text-3xl: clamp(1.875rem, 1.62rem + 1.25vw, 2.5rem);
+    --text-3xl--line-height: 1.2;
+    --text-3xl--letter-spacing: -0.016em;
+
+    --text-4xl: clamp(2.25rem, 1.85rem + 2vw, 3.25rem);
+    --text-4xl--line-height: 1.12;
+    --text-4xl--letter-spacing: -0.02em;
+
+    --text-5xl: clamp(2.75rem, 2.1rem + 3.2vw, 4.25rem);
+    --text-5xl--line-height: 1.06;
+    --text-5xl--letter-spacing: -0.024em;
+
+    /* Display sizes — nothing uses these yet; later phases opt in. */
+    --text-display-sm: clamp(2rem, 1.7rem + 1.5vw, 2.75rem);
+    --text-display-sm--line-height: 1.15;
+    --text-display-sm--letter-spacing: -0.02em;
+
+    --text-display-md: clamp(2.5rem, 1.95rem + 2.75vw, 3.75rem);
+    --text-display-md--line-height: 1.08;
+    --text-display-md--letter-spacing: -0.024em;
+
+    --text-display-lg: clamp(3rem, 2.1rem + 4.5vw, 5rem);
+    --text-display-lg--line-height: 1.02;
+    --text-display-lg--letter-spacing: -0.028em;
+
+    /* Standalone leading / tracking for later phases.
+       leading-relaxed is the Bangla-friendly step. */
+    --leading-tight: 1.15;
+    --leading-snug: 1.35;
+    --leading-normal: 1.55;
+    --leading-relaxed: 1.75;
+
+    --tracking-tighter: -0.024em;
+    --tracking-tight: -0.012em;
+    --tracking-wide: 0.06em;
+    --tracking-widest: 0.18em;
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -68,7 +259,7 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.546 0.245 262.881);
+    --primary: var(--color-brand-700);
     --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
@@ -76,11 +267,13 @@
     --muted-foreground: oklch(0.556 0 0);
     --accent: oklch(0.97 0 0);
     --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --destructive: var(--color-danger);
+    --destructive-foreground: var(--color-danger);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
-    --ring: oklch(0.546 0.245 262.881);
+    /* Deliberately brand-600, one step lighter than the brand-700 fill, so
+       the focus ring stays visible on top of a primary button. */
+    --ring: var(--color-brand-600);
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.704);
     --chart-3: oklch(0.398 0.07 227.392);
@@ -89,14 +282,22 @@
     --radius: 0.625rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.546 0.245 262.881);
+    /* Aliased, not copied. These three used to be literal duplicates of the
+       --primary value, so changing the brand silently left focus rings and
+       the sidebar active state on the old hue. */
+    --sidebar-primary: var(--primary);
     --sidebar-primary-foreground: oklch(0.985 0 0);
     --sidebar-accent: oklch(0.97 0 0);
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.546 0.245 262.881);
+    --sidebar-ring: var(--ring);
 }
 
+/* UNREACHABLE. The app is light-only: use-appearance.tsx force-removes the
+   `dark` class and app.blade.php hard-pins a white root. These values are the
+   original blue-era palette and are intentionally left un-migrated — half
+   updating them would be a trap for whoever enables dark mode later. Treat
+   this whole block as needing a fresh pass at that time, not a patch now. */
 .dark {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);

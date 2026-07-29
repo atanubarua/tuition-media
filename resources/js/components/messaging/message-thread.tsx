@@ -184,7 +184,7 @@ export function MessageThread({
                                     <div
                                         className={`px-3.5 py-2 text-sm break-words whitespace-pre-wrap shadow-sm ${
                                             isMine
-                                                ? 'bg-blue-600 text-white'
+                                                ? 'bg-brand-700 text-white'
                                                 : 'bg-muted text-foreground'
                                         } ${
                                             isMine

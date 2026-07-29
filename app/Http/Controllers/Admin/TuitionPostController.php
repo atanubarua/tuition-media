@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\TuitionPost;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -79,7 +80,7 @@ class TuitionPostController extends Controller
             'guardian:id,name,email',
         ]);
 
-        $location = \Illuminate\Support\Facades\DB::table('subdistricts')
+        $location = DB::table('subdistricts')
             ->join('districts', 'subdistricts.district_id', '=', 'districts.id')
             ->join('divisions', 'districts.division_id', '=', 'divisions.id')
             ->where('subdistricts.id', $tuitionPost->subdistrict_id)

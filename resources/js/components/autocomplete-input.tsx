@@ -28,22 +28,35 @@ export default function AutocompleteInput({
 
     useEffect(() => {
         const handler = (e: MouseEvent) => {
-            if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+            if (
+                containerRef.current &&
+                !containerRef.current.contains(e.target as Node)
+            ) {
                 setShow(false);
             }
         };
         document.addEventListener('mousedown', handler);
+
         return () => document.removeEventListener('mousedown', handler);
     }, []);
 
-    const fetchSuggestions = useCallback(async (q: string) => {
-        if (q.length < 2) { setSuggestions([]); setShow(false); return; }
-        const res = await fetch(fetchUrl(q));
-        const data = await res.json();
-        setSuggestions(data);
-        setShow(data.length > 0);
-        setActiveIndex(-1);
-    }, [fetchUrl]);
+    const fetchSuggestions = useCallback(
+        async (q: string) => {
+            if (q.length < 2) {
+                setSuggestions([]);
+                setShow(false);
+
+                return;
+            }
+
+            const res = await fetch(fetchUrl(q));
+            const data = await res.json();
+            setSuggestions(data);
+            setShow(data.length > 0);
+            setActiveIndex(-1);
+        },
+        [fetchUrl],
+    );
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         onChange(e.target.value);
@@ -57,13 +70,16 @@ export default function AutocompleteInput({
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (!show) return;
+        if (!show) {
+            return;
+        }
+
         if (e.key === 'ArrowDown') {
             e.preventDefault();
-            setActiveIndex(i => Math.min(i + 1, suggestions.length - 1));
+            setActiveIndex((i) => Math.min(i + 1, suggestions.length - 1));
         } else if (e.key === 'ArrowUp') {
             e.preventDefault();
-            setActiveIndex(i => Math.max(i - 1, 0));
+            setActiveIndex((i) => Math.max(i - 1, 0));
         } else if (e.key === 'Enter' && activeIndex >= 0) {
             e.preventDefault();
             select(suggestions[activeIndex]);
@@ -76,7 +92,7 @@ export default function AutocompleteInput({
     return (
         <div ref={containerRef} className="relative">
             {icon && (
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2">
                     {icon}
                 </span>
             )}
@@ -90,12 +106,12 @@ export default function AutocompleteInput({
                 className={className}
             />
             {show && (
-                <ul className="absolute left-0 top-full z-50 mt-1 w-full rounded-xl border border-slate-200 bg-white shadow-lg overflow-hidden">
+                <ul className="absolute top-full left-0 z-50 mt-1 w-full overflow-hidden rounded-xl border border-ink-200 bg-white shadow-lg">
                     {suggestions.map((item, i) => (
                         <li
                             key={i}
                             onMouseDown={() => select(item)}
-                            className={`cursor-pointer px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 ${i === activeIndex ? 'bg-blue-50 text-blue-700' : ''}`}
+                            className={`cursor-pointer px-4 py-2.5 text-sm text-ink-700 hover:bg-brand-50 hover:text-brand-700 ${i === activeIndex ? 'bg-brand-50 text-brand-700' : ''}`}
                         >
                             {mapLabel(item)}
                         </li>

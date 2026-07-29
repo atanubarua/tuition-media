@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\TuitionApplication;
 use App\Models\TuitionPost;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -34,7 +33,7 @@ class ApplicationsController extends Controller
                 fn ($query) => $query->where('status', $status)
             )
             ->when($search !== '', function ($query) use ($search): void {
-                $query->whereHas('tutor', fn ($q) => $q->where('name', 'like', '%' . $search . '%'));
+                $query->whereHas('tutor', fn ($q) => $q->where('name', 'like', '%'.$search.'%'));
             })
             ->latest()
             ->paginate(15)

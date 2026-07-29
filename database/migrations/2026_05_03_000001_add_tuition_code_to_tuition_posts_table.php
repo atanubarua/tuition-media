@@ -24,7 +24,7 @@ return new class extends Migration
             ->chunkById(200, function ($posts): void {
                 foreach ($posts as $post) {
                     do {
-                        $code = 'TID' . strtoupper(Str::random(8));
+                        $code = 'TID'.strtoupper(Str::random(8));
                     } while (DB::table('tuition_posts')->where('tuition_code', $code)->exists());
 
                     DB::table('tuition_posts')

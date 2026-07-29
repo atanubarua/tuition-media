@@ -62,14 +62,14 @@ test('admin can hire a shortlisted and interested application', function () {
     $application = TuitionApplication::create([
         'tuition_post_id' => $post->id,
         'tutor_id' => $tutor->id,
-        'status' => 'shortlisted',
-        'admin_contact_status' => 'interested',
+        'status' => 'interested',
     ]);
 
     $response = $this->actingAs($admin)
         ->patch(route('admin.applications.hire', $application), [
             'commission_type' => 'fixed',
             'commission_value' => 2000,
+            'commission_received_amount' => 1000,
         ]);
 
     $response->assertRedirect();
@@ -107,11 +107,14 @@ test('admin cannot hire unless application is shortlisted and interested', funct
         'tuition_post_id' => $post->id,
         'tutor_id' => $tutor->id,
         'status' => 'shortlisted',
-        'admin_contact_status' => 'contacted',
     ]);
 
     $response = $this->actingAs($admin)
-        ->patch(route('admin.applications.hire', $application));
+        ->patch(route('admin.applications.hire', $application), [
+            'commission_type' => 'fixed',
+            'commission_value' => 2000,
+            'commission_received_amount' => 1000,
+        ]);
 
     $response->assertRedirect();
     $application->refresh();
@@ -141,8 +144,7 @@ test('guardian cannot access admin hire endpoint', function () {
     $application = TuitionApplication::create([
         'tuition_post_id' => $post->id,
         'tutor_id' => $tutor->id,
-        'status' => 'shortlisted',
-        'admin_contact_status' => 'interested',
+        'status' => 'interested',
     ]);
 
     $this->actingAs($guardian)

@@ -38,6 +38,7 @@ export function PushPrompt() {
     // none of the push APIs exist, so the first client render must also produce
     // nothing — otherwise React reports a hydration mismatch.
     const [mounted, setMounted] = useState(false);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time post-hydration flip, not a sync loop
     useEffect(() => setMounted(true), []);
 
     // Only nudge users who can subscribe but haven't decided yet. The hook's

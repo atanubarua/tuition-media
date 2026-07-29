@@ -119,10 +119,10 @@ class TutorController extends Controller
             } else {
                 $parsed = parse_url($returnTo);
                 $path = $parsed['path'] ?? '';
-                $query = isset($parsed['query']) ? ('?' . $parsed['query']) : '';
+                $query = isset($parsed['query']) ? ('?'.$parsed['query']) : '';
 
                 if (str_starts_with($path, '/admin/tutors')) {
-                    $backUrl = $path . $query;
+                    $backUrl = $path.$query;
                 }
             }
         }

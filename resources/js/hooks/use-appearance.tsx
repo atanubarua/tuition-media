@@ -60,6 +60,7 @@ export function useAppearance(): UseAppearanceReturn {
 
     const resolvedAppearance: ResolvedAppearance = 'light';
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- signature must match UseAppearanceReturn; appearance is fixed to light
     const updateAppearance = (_mode: Appearance): void => {
         currentAppearance = 'light';
 

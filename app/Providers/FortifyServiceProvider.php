@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
+use App\Models\User;
 use App\Support\BangladeshPhoneNumber;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -11,7 +12,6 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use App\Models\User;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
@@ -89,6 +89,7 @@ class FortifyServiceProvider extends ServiceProvider
             if ($redirect = $request->query('redirect')) {
                 session(['url.intended' => $redirect]);
             }
+
             return Inertia::render('auth/login', [
                 'canResetPassword' => Features::enabled(Features::resetPasswords()),
                 'canRegister' => Features::enabled(Features::registration()),
@@ -113,6 +114,7 @@ class FortifyServiceProvider extends ServiceProvider
             if ($redirect = $request->query('redirect')) {
                 session(['url.intended' => $redirect]);
             }
+
             return Inertia::render('auth/register');
         });
 

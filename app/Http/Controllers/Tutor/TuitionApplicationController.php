@@ -47,8 +47,8 @@ class TuitionApplicationController extends Controller
             'user_id' => $tuitionPost->guardian_id,
             'type' => 'new_application',
             'title' => 'New Application Received',
-            'message' => $request->user()->name . ' applied for "' . $postTitle . '".',
-            'link' => '/guardian/tuition-posts/' . $tuitionPost->id . '/applications',
+            'message' => $request->user()->name.' applied for "'.$postTitle.'".',
+            'link' => '/guardian/tuition-posts/'.$tuitionPost->id.'/applications',
         ]);
 
         return back()->with('toast', [

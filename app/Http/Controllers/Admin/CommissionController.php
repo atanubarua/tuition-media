@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -152,13 +153,13 @@ class CommissionController extends Controller
             $incoming = (int) $validated['received_amount'];
 
             if ($total <= 0 || $due <= 0) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'received_amount' => 'Commission is already fully paid for this application.',
                 ]);
             }
 
             if ($incoming > $due) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'received_amount' => "Received amount cannot exceed due amount (BDT {$due}).",
                 ]);
             }

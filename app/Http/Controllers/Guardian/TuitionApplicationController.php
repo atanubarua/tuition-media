@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Guardian;
 
 use App\Http\Controllers\Controller;
+use App\Models\Notification;
 use App\Models\TuitionApplication;
 use App\Models\TuitionPost;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -33,7 +35,7 @@ class TuitionApplicationController extends Controller
             )
             ->when($search !== '', function ($query) use ($search): void {
                 $query->whereHas('tutor', function ($tutorQuery) use ($search): void {
-                    $tutorQuery->where('name', 'like', '%' . $search . '%');
+                    $tutorQuery->where('name', 'like', '%'.$search.'%');
                 });
             })
             ->when($university !== '', function ($query) use ($university): void {
@@ -92,7 +94,7 @@ class TuitionApplicationController extends Controller
         ]);
     }
 
-    public function updateStatus(Request $request, TuitionPost $tuitionPost, TuitionApplication $application): \Illuminate\Http\RedirectResponse
+    public function updateStatus(Request $request, TuitionPost $tuitionPost, TuitionApplication $application): RedirectResponse
     {
         abort_unless($request->user()->role === 'guardian', 403);
         abort_unless($tuitionPost->guardian_id === $request->user()->id, 403);
@@ -112,7 +114,7 @@ class TuitionApplicationController extends Controller
         ];
 
         // Check if transition is allowed
-        if (!isset($allowedTransitions[$currentStatus]) || !in_array($nextStatus, $allowedTransitions[$currentStatus], true)) {
+        if (! isset($allowedTransitions[$currentStatus]) || ! in_array($nextStatus, $allowedTransitions[$currentStatus], true)) {
             return back()->with('toast', [
                 'type' => 'error',
                 'message' => 'Invalid status change. You can only change applications that haven\'t been contacted by admin yet.',
@@ -136,7 +138,7 @@ class TuitionApplicationController extends Controller
                 ->whereIn('status', ['shortlisted', 'interested'])
                 ->exists();
 
-            if (!$hasViableCandidates) {
+            if (! $hasViableCandidates) {
                 $tuitionPost->update(['status' => 'published']);
             }
         }
@@ -144,17 +146,17 @@ class TuitionApplicationController extends Controller
         $statusLabels = [
             'pending' => 'Your shortlist status has been removed',
             'shortlisted' => 'You have been shortlisted',
-            'rejected'    => 'Your application was not selected',
+            'rejected' => 'Your application was not selected',
         ];
 
         if (isset($statusLabels[$validated['status']])) {
             $postTitle = $tuitionPost->title ?? 'a tuition post';
-            \App\Models\Notification::create([
+            Notification::create([
                 'user_id' => $application->tutor_id,
-                'type'    => $validated['status'],
-                'title'   => $statusLabels[$validated['status']],
-                'message' => 'Regarding "' . $postTitle . '".',
-                'link'    => '/tutor/applications',
+                'type' => $validated['status'],
+                'title' => $statusLabels[$validated['status']],
+                'message' => 'Regarding "'.$postTitle.'".',
+                'link' => '/tutor/applications',
             ]);
         }
 
