@@ -1,21 +1,33 @@
-// Components
-import { Form, Head } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
+import { Form, Head, setLayoutProps, usePage } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Spinner } from '@/components/ui/spinner';
+import { str } from '@/lib/i18n-helpers';
 import { login } from '@/routes';
 import { email } from '@/routes/password';
 
 export default function ForgotPassword({ status }: { status?: string }) {
+    const { translations: t } = usePage().props as any;
+
+    setLayoutProps({
+        title: str(t?.auth?.forgot_password_title, 'Forgot password'),
+        description: str(
+            t?.auth?.forgot_password_description,
+            'Enter your email to receive a password reset link',
+        ),
+    });
+
     return (
         <>
-            <Head title="Forgot password" />
+            <Head
+                title={str(t?.auth?.forgot_password_title, 'Forgot password')}
+            />
 
             {status && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
+                <div className="mb-4 rounded-lg bg-trust/10 px-4 py-3 text-center text-sm font-medium text-trust">
                     {status}
                 </div>
             )}
@@ -25,14 +37,19 @@ export default function ForgotPassword({ status }: { status?: string }) {
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
+                                <Label htmlFor="email">
+                                    {str(t?.auth?.email_label, 'Email address')}
+                                </Label>
                                 <Input
                                     id="email"
                                     type="email"
                                     name="email"
                                     autoComplete="off"
                                     autoFocus
-                                    placeholder="email@example.com"
+                                    placeholder={str(
+                                        t?.auth?.email_placeholder,
+                                        'email@example.com',
+                                    )}
                                 />
 
                                 <InputError message={errors.email} />
@@ -44,19 +61,24 @@ export default function ForgotPassword({ status }: { status?: string }) {
                                     disabled={processing}
                                     data-test="email-password-reset-link-button"
                                 >
-                                    {processing && (
-                                        <LoaderCircle className="h-4 w-4 animate-spin" />
+                                    {processing && <Spinner />}
+                                    {str(
+                                        t?.auth?.email_reset_link_button,
+                                        'Email password reset link',
                                     )}
-                                    Email password reset link
                                 </Button>
                             </div>
                         </>
                     )}
                 </Form>
 
-                <div className="space-x-1 text-center text-sm text-muted-foreground">
-                    <span>Or, return to</span>
-                    <TextLink href={login()}>log in</TextLink>
+                <div className="space-x-1 text-center text-sm text-ink-500">
+                    <span>
+                        {str(t?.auth?.return_to_login_text, 'Or, return to')}
+                    </span>
+                    <TextLink href={login()}>
+                        {str(t?.auth?.log_in_link, 'Log in')}
+                    </TextLink>
                 </div>
             </div>
         </>

@@ -3,29 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\TuitionPost;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
+use Laravel\Fortify\Features;
 
 class HomeController extends Controller
 {
-    public function __invoke(Request $request): Response
+    public function __invoke(): Response
     {
-        $supportedLocales = ['en', 'bn'];
-        $locale = $request->query('lang');
-
-        if (! is_string($locale) || ! in_array($locale, $supportedLocales, true)) {
-            $locale = $request->session()->get('locale', config('app.locale'));
-        }
-
-        if (! in_array($locale, $supportedLocales, true)) {
-            $locale = config('app.fallback_locale');
-        }
-
-        app()->setLocale($locale);
-        $request->session()->put('locale', $locale);
-
         $posts = TuitionPost::query()
             ->whereIn('status', ['published', 'shortlisted'])
             ->with([
@@ -42,13 +28,15 @@ class HomeController extends Controller
         $stats = [
             'total_posts' => TuitionPost::whereIn('status', ['published', 'shortlisted'])->count(),
             'total_tutors' => DB::table('tutor_profiles')->count(),
+            'total_hired' => DB::table('tuition_applications')->where('status', 'hired')->count(),
+            'districts_covered' => DB::table('districts')->count(),
         ];
 
         return Inertia::render('welcome', [
-            'canRegister' => \Laravel\Fortify\Features::enabled(\Laravel\Fortify\Features::registration()),
+            'canRegister' => Features::enabled(Features::registration()),
             'posts' => $posts,
             'stats' => $stats,
-            'locale' => $locale,
+            'locale' => app()->getLocale(),
         ]);
     }
 }

@@ -1,10 +1,10 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { Eye, UserCircle, SearchX, X } from 'lucide-react';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Input } from '@/components/ui/input';
 import Select from 'react-select';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
 
 type Tutor = {
     id: number;
@@ -37,35 +37,48 @@ type Props = {
     genders: string[];
 };
 
-const STATUS_STYLES: Record<string, string> = {
-    pending: 'bg-amber-100 text-amber-700',
-    shortlisted: 'bg-blue-100 text-blue-700',
-    hired: 'bg-green-100 text-green-700',
-    rejected: 'bg-red-100 text-red-700',
-};
-
 const SELECT_STYLES = {
-    control: (base: object) => ({ ...base, backgroundColor: 'var(--background)', borderColor: 'var(--border)', minHeight: '40px' }),
-    menu: (base: object) => ({ ...base, backgroundColor: 'var(--background)', zIndex: 50 }),
+    control: (base: object) => ({
+        ...base,
+        backgroundColor: 'var(--background)',
+        borderColor: 'var(--border)',
+        minHeight: '40px',
+    }),
+    menu: (base: object) => ({
+        ...base,
+        backgroundColor: 'var(--background)',
+        zIndex: 50,
+    }),
     option: (base: object, state: { isFocused: boolean }) => ({
         ...base,
-        backgroundColor: state.isFocused ? 'var(--accent)' : 'var(--background)',
+        backgroundColor: state.isFocused
+            ? 'var(--accent)'
+            : 'var(--background)',
         color: 'var(--foreground)',
     }),
     singleValue: (base: object) => ({ ...base, color: 'var(--foreground)' }),
     input: (base: object) => ({ ...base, color: 'var(--foreground)' }),
 };
 
-export default function AdminTutorsIndex({ tutors, filters, universities, genders }: Props) {
+export default function AdminTutorsIndex({
+    tutors,
+    filters,
+    universities,
+    genders,
+}: Props) {
     const { url } = usePage();
-    const formatDate = (value: string) => new Date(value).toISOString().slice(0, 10);
+    const formatDate = (value: string) =>
+        new Date(value).toISOString().slice(0, 10);
     const [search, setSearch] = useState(filters.search);
     const [gender, setGender] = useState(filters.gender);
     const [university, setUniversity] = useState(filters.university);
     const [isLoading, setIsLoading] = useState(false);
     const [, startTransition] = useTransition();
     const hasMountedRef = useRef(false);
-    const returnTo = typeof window !== 'undefined' ? `${window.location.pathname}${window.location.search}` : url;
+    const returnTo =
+        typeof window !== 'undefined'
+            ? `${window.location.pathname}${window.location.search}`
+            : url;
 
     const clearAllFilters = () => {
         setSearch('');
@@ -74,7 +87,10 @@ export default function AdminTutorsIndex({ tutors, filters, universities, gender
     };
 
     useEffect(() => {
-        const hasFilterChanged = search !== filters.search || gender !== filters.gender || university !== filters.university;
+        const hasFilterChanged =
+            search !== filters.search ||
+            gender !== filters.gender ||
+            university !== filters.university;
 
         if (!hasMountedRef.current) {
             hasMountedRef.current = true;
@@ -91,6 +107,7 @@ export default function AdminTutorsIndex({ tutors, filters, universities, gender
             return;
         }
 
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- debounced search: flip loading on immediately, cleared by onSuccess/onError
         setIsLoading(true);
         const timeout = setTimeout(() => {
             startTransition(() => {
@@ -106,7 +123,7 @@ export default function AdminTutorsIndex({ tutors, filters, universities, gender
                         replace: true,
                         onSuccess: () => setIsLoading(false),
                         onError: () => setIsLoading(false),
-                    }
+                    },
                 );
             });
         }, 200);
@@ -123,60 +140,86 @@ export default function AdminTutorsIndex({ tutors, filters, universities, gender
                     <h1 className="text-2xl font-semibold">Tutor Management</h1>
                 </div>
 
-
                 <div className="flex items-end gap-4">
-                <div className="grid flex-1 gap-4 md:grid-cols-4">
-                    <div>
-                        <label htmlFor="search" className="mb-2 block text-sm font-medium">
-                            Search {search.length > 0 && search.length < 3 && (
-                                <span className="text-xs text-muted-foreground ml-1">
-                                    (min 3 characters)
-                                </span>
-                            )}
-                        </label>
-                        <Input
-                            id="search"
-                            placeholder="Search by name, email, phone"
-                            value={search}
-                            onChange={(event) => setSearch(event.target.value)}
-                        />
-                    </div>
+                    <div className="grid flex-1 gap-4 md:grid-cols-4">
+                        <div>
+                            <label
+                                htmlFor="search"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Search{' '}
+                                {search.length > 0 && search.length < 3 && (
+                                    <span className="ml-1 text-xs text-muted-foreground">
+                                        (min 3 characters)
+                                    </span>
+                                )}
+                            </label>
+                            <Input
+                                id="search"
+                                placeholder="Search by name, email, phone"
+                                value={search}
+                                onChange={(event) =>
+                                    setSearch(event.target.value)
+                                }
+                            />
+                        </div>
 
-                    <div>
-                        <label htmlFor="gender" className="mb-2 block text-sm font-medium">
-                            Filter by gender
-                        </label>
-                        <select
-                            id="gender"
-                            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                            value={gender}
-                            onChange={(event) => setGender(event.target.value)}
-                        >
-                            <option value="">All genders</option>
-                            {genders.map((gender) => (
-                                <option key={gender} value={gender}>
-                                    {gender.charAt(0).toUpperCase() + gender.slice(1)}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
+                        <div>
+                            <label
+                                htmlFor="gender"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Filter by gender
+                            </label>
+                            <select
+                                id="gender"
+                                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                                value={gender}
+                                onChange={(event) =>
+                                    setGender(event.target.value)
+                                }
+                            >
+                                <option value="">All genders</option>
+                                {genders.map((gender) => (
+                                    <option key={gender} value={gender}>
+                                        {gender.charAt(0).toUpperCase() +
+                                            gender.slice(1)}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
 
-                    <div>
-                        <label htmlFor="university" className="mb-2 block text-sm font-medium">
-                            Filter by university
-                        </label>
-                        <Select
-                            inputId="university"
-                            value={university ? { value: university, label: university } : null}
-                            onChange={(selected) => setUniversity(selected?.value || '')}
-                            options={universities.map((univ) => ({ value: univ.name, label: univ.name }))}
-                            placeholder="All universities"
-                            isClearable
-                            isSearchable
-                            styles={SELECT_STYLES}
-                        />
+                        <div>
+                            <label
+                                htmlFor="university"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Filter by university
+                            </label>
+                            <Select
+                                inputId="university"
+                                value={
+                                    university
+                                        ? {
+                                              value: university,
+                                              label: university,
+                                          }
+                                        : null
+                                }
+                                onChange={(selected) =>
+                                    setUniversity(selected?.value || '')
+                                }
+                                options={universities.map((univ) => ({
+                                    value: univ.name,
+                                    label: univ.name,
+                                }))}
+                                placeholder="All universities"
+                                isClearable
+                                isSearchable
+                                styles={SELECT_STYLES}
+                            />
+                        </div>
                     </div>
-                </div>
                     {(search || gender || university) && (
                         <button
                             type="button"
@@ -198,8 +241,12 @@ export default function AdminTutorsIndex({ tutors, filters, universities, gender
                                 <th className="px-4 py-3 text-left">Contact</th>
                                 <th className="px-4 py-3 text-left">Gender</th>
                                 <th className="px-4 py-3 text-left">Profile</th>
-                                <th className="px-4 py-3 text-left">Total Applications</th>
-                                <th className="px-4 py-3 text-left">University</th>
+                                <th className="px-4 py-3 text-left">
+                                    Total Applications
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    University
+                                </th>
                                 <th className="px-4 py-3 text-left">Created</th>
                                 <th className="px-4 py-3 text-left">Actions</th>
                             </tr>
@@ -242,10 +289,16 @@ export default function AdminTutorsIndex({ tutors, filters, universities, gender
                                 ))
                             ) : tutors.data.length === 0 ? (
                                 <tr>
-                                    <td className="px-4 py-6 text-muted-foreground" colSpan={8}>
+                                    <td
+                                        className="px-4 py-6 text-muted-foreground"
+                                        colSpan={8}
+                                    >
                                         <div className="flex flex-col items-center justify-center gap-2">
                                             <SearchX className="h-8 w-8 text-muted-foreground/50" />
-                                            <span>No tutors found matching your filters.</span>
+                                            <span>
+                                                No tutors found matching your
+                                                filters.
+                                            </span>
                                         </div>
                                     </td>
                                 </tr>
@@ -258,27 +311,47 @@ export default function AdminTutorsIndex({ tutors, filters, universities, gender
                                                     <UserCircle className="h-5 w-5 text-muted-foreground" />
                                                 </div>
                                                 <div>
-                                                    <p className="font-medium">{tutor.name}</p>
-                                                    <p className="text-xs text-muted-foreground">{tutor.email}</p>
+                                                    <p className="font-medium">
+                                                        {tutor.name}
+                                                    </p>
+                                                    <p className="text-xs text-muted-foreground">
+                                                        {tutor.email}
+                                                    </p>
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="px-4 py-3">{tutor.phone || '-' }</td>
-                                        <td className="px-4 py-3 capitalize">{tutor.gender || '-' }</td>
+                                        <td className="px-4 py-3">
+                                            {tutor.phone || '-'}
+                                        </td>
+                                        <td className="px-4 py-3 capitalize">
+                                            {tutor.gender || '-'}
+                                        </td>
                                         <td className="px-4 py-3">
                                             {tutor.has_profile ? (
-                                                <Badge variant="outline" className="bg-green-100 text-green-700 border-green-200">
+                                                <Badge
+                                                    variant="outline"
+                                                    className="border-green-200 bg-green-100 text-green-700"
+                                                >
                                                     Complete
                                                 </Badge>
                                             ) : (
-                                                <Badge variant="outline" className="bg-amber-100 text-amber-700 border-amber-200">
+                                                <Badge
+                                                    variant="outline"
+                                                    className="border-amber-200 bg-amber-100 text-amber-700"
+                                                >
                                                     Incomplete
                                                 </Badge>
                                             )}
                                         </td>
-                                        <td className="px-4 py-3 font-medium">{tutor.applications_count}</td>
-                                        <td className="px-4 py-3">{tutor.university || '-' }</td>
-                                        <td className="px-4 py-3">{formatDate(tutor.created_at)}</td>
+                                        <td className="px-4 py-3 font-medium">
+                                            {tutor.applications_count}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            {tutor.university || '-'}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            {formatDate(tutor.created_at)}
+                                        </td>
                                         <td className="px-4 py-3">
                                             <div className="flex flex-wrap gap-2">
                                                 <Link

@@ -3,8 +3,8 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
-use Inertia\Middleware;
 use Illuminate\Support\Str;
+use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {

@@ -1,12 +1,13 @@
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, setLayoutProps, usePage } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
+import PhoneInput from '@/components/phone-input';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { str } from '@/lib/i18n-helpers';
 import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
@@ -22,9 +23,15 @@ export default function Login({
     canResetPassword,
     canRegister,
 }: Props) {
+    const { translations: t } = usePage().props as any;
+
+    setLayoutProps({
+        title: str(t?.auth?.login_title, 'Log in to your account'),
+    });
+
     return (
         <>
-            <Head title="Log in" />
+            <Head title={str(t?.auth?.login_title, 'Log in to your account')} />
 
             <Form
                 {...store()}
@@ -35,53 +42,38 @@ export default function Login({
                     <>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="phone">Phone number</Label>
-                                <div className="flex rounded-md border border-input focus-within:ring-[3px] focus-within:ring-ring/50">
-                                    <span className="flex items-center border-r border-input bg-muted px-3 text-sm text-muted-foreground">
-                                        +88
-                                    </span>
-                                    <Input
-                                        id="phone"
-                                        type="tel"
-                                        name="phone"
-                                        required
-                                        autoFocus
-                                        tabIndex={1}
-                                        autoComplete="tel-national"
-                                        inputMode="numeric"
-                                        pattern="01[0-9]{9}"
-                                        minLength={11}
-                                        placeholder="01812345678"
-                                        className="border-0 shadow-none focus-visible:ring-0"
-                                        onInput={(event) => {
-                                            const digits = event.currentTarget.value.replace(/\D/g, '');
-                                            const normalized = digits.startsWith('88') && digits.length > 11
-                                                ? digits.slice(-11)
-                                                : digits.startsWith('01')
-                                                    ? digits.slice(0, 11)
-                                                    : digits.startsWith('1')
-                                                        ? `0${digits.slice(0, 10)}`
-                                                        : digits.length > 11
-                                                            ? digits.slice(-11)
-                                                            : digits;
-
-                                            event.currentTarget.value = normalized.slice(0, 11);
-                                        }}
-                                    />
-                                </div>
+                                <Label htmlFor="phone">
+                                    {str(t?.auth?.phone_label, 'Phone number')}
+                                </Label>
+                                <PhoneInput
+                                    autoFocus
+                                    tabIndex={1}
+                                    placeholder={str(
+                                        t?.auth?.phone_placeholder,
+                                        '01812345678',
+                                    )}
+                                />
                                 <InputError message={errors.phone} />
                             </div>
 
                             <div className="grid gap-2">
                                 <div className="flex items-center">
-                                    <Label htmlFor="password">Password</Label>
+                                    <Label htmlFor="password">
+                                        {str(
+                                            t?.auth?.password_label,
+                                            'Password',
+                                        )}
+                                    </Label>
                                     {canResetPassword && (
                                         <TextLink
                                             href={request()}
                                             className="ml-auto text-sm"
                                             tabIndex={5}
                                         >
-                                            Forgot password?
+                                            {str(
+                                                t?.auth?.forgot_password_link,
+                                                'Forgot password?',
+                                            )}
                                         </TextLink>
                                     )}
                                 </div>
@@ -91,7 +83,10 @@ export default function Login({
                                     required
                                     tabIndex={2}
                                     autoComplete="current-password"
-                                    placeholder="Password"
+                                    placeholder={str(
+                                        t?.auth?.password_placeholder,
+                                        'Password',
+                                    )}
                                 />
                                 <InputError message={errors.password} />
                             </div>
@@ -102,7 +97,9 @@ export default function Login({
                                     name="remember"
                                     tabIndex={3}
                                 />
-                                <Label htmlFor="remember">Remember me</Label>
+                                <Label htmlFor="remember">
+                                    {str(t?.auth?.remember_me, 'Remember me')}
+                                </Label>
                             </div>
 
                             <Button
@@ -113,15 +110,18 @@ export default function Login({
                                 data-test="login-button"
                             >
                                 {processing && <Spinner />}
-                                Log in
+                                {str(t?.auth?.log_in_button, 'Log in')}
                             </Button>
                         </div>
 
                         {canRegister && (
-                            <div className="text-center text-sm text-muted-foreground">
-                                Don't have an account?{' '}
+                            <div className="text-center text-sm text-ink-500">
+                                {str(
+                                    t?.auth?.no_account_text,
+                                    "Don't have an account?",
+                                )}{' '}
                                 <TextLink href={register()} tabIndex={5}>
-                                    Sign up
+                                    {str(t?.auth?.sign_up_link, 'Sign up')}
                                 </TextLink>
                             </div>
                         )}
@@ -130,7 +130,7 @@ export default function Login({
             </Form>
 
             {status && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
+                <div className="mb-4 rounded-lg bg-trust/10 px-4 py-3 text-center text-sm font-medium text-trust">
                     {status}
                 </div>
             )}
@@ -140,5 +140,4 @@ export default function Login({
 
 Login.layout = {
     title: 'Log in to your account',
-    description: 'Enter your phone number and password below to log in',
 };

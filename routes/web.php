@@ -18,17 +18,20 @@ use App\Http\Controllers\LocationSuggestController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PushSubscriptionController;
+use App\Http\Controllers\StaticPageController;
 use App\Http\Controllers\SubjectSuggestController;
 use App\Http\Controllers\TuitionJobController;
 use App\Http\Controllers\TuitionPostShowController;
 use App\Http\Controllers\Tutor\ProfileController;
 use App\Http\Controllers\Tutor\SavedTuitionPostController;
 use App\Http\Controllers\Tutor\TuitionApplicationController;
+use App\Http\Controllers\TutorShowController;
 use App\Http\Controllers\UnreadCountController;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 // Bind 'tutor' route parameter to User model with role='tutor'
 Route::bind('tutor', function ($value) {
@@ -49,11 +52,22 @@ Route::post('/lang', function (Request $request) {
 
     return back();
 })->name('lang.switch');
+// Dev-only design-token reference. Guarded so the route (and its Wayfinder
+// helper) never exists in production; reference it as a literal string only.
+if (app()->environment('local')) {
+    Route::get('/design-system', fn () => Inertia::render('design-system'));
+}
+
+Route::get('/terms', [StaticPageController::class, 'terms'])->name('terms');
+Route::get('/privacy', [StaticPageController::class, 'privacy'])->name('privacy');
+Route::get('/contact', [StaticPageController::class, 'contact'])->name('contact');
+
 Route::get('/find-tutors', [FindTutorController::class, 'index'])->name('find-tutors');
 Route::get('/tuition-jobs', [TuitionJobController::class, 'index'])->name('tuition-jobs.index');
 Route::get('/api/locations', LocationSuggestController::class)->name('api.locations');
 Route::get('/api/subjects', SubjectSuggestController::class)->name('api.subjects');
 Route::get('/tuition-posts/{tuitionPost}', TuitionPostShowController::class)->name('tuition-posts.show');
+Route::get('/tutors/{tutor}', TutorShowController::class)->name('tutors.show');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');

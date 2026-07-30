@@ -50,7 +50,7 @@ export function ChatAvatar({ name, size = 'md', icon, className = '' }: Props) {
     return (
         <span
             className={`inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white ${
-                icon ? 'bg-blue-600' : colorFor(name)
+                icon ? 'bg-brand-700' : colorFor(name)
             } ${sizeClass} ${className}`}
             aria-hidden="true"
         >

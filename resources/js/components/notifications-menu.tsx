@@ -93,11 +93,11 @@ export function NotificationsMenu() {
                             const isUnread = !n.read_at;
                             const inner = (
                                 <div
-                                    className={`flex gap-3 px-4 py-3 transition-colors hover:bg-muted/50 ${isUnread ? 'bg-blue-50/60 dark:bg-blue-950/20' : ''}`}
+                                    className={`flex gap-3 px-4 py-3 transition-colors hover:bg-muted/50 ${isUnread ? 'bg-brand-50/60 dark:bg-brand-950/20' : ''}`}
                                 >
                                     <div className="mt-1 flex-shrink-0">
                                         <span
-                                            className={`inline-block h-2 w-2 rounded-full ${isUnread ? 'bg-blue-500' : 'border border-muted-foreground/30 bg-transparent'}`}
+                                            className={`inline-block h-2 w-2 rounded-full ${isUnread ? 'bg-brand-600' : 'border border-muted-foreground/30 bg-transparent'}`}
                                         />
                                     </div>
                                     <div className="min-w-0 flex-1">
@@ -135,7 +135,7 @@ export function NotificationsMenu() {
                 <div className="border-t border-border px-4 py-2.5">
                     <Link
                         href="/notifications"
-                        className="block text-center text-xs font-medium text-blue-600 transition-colors hover:text-blue-700"
+                        className="block text-center text-xs font-medium text-brand-700 transition-colors hover:text-brand-800"
                     >
                         See all notifications
                     </Link>

@@ -317,7 +317,7 @@ export default function AdminMessagesIndex({
                                     onClick={() => setData('role', tab.value)}
                                     className={`rounded-full px-3 py-1 text-xs font-medium ${
                                         data.role === tab.value
-                                            ? 'bg-blue-600 text-white'
+                                            ? 'bg-brand-700 text-white'
                                             : 'bg-muted text-muted-foreground hover:bg-muted/70'
                                     }`}
                                 >
@@ -349,7 +349,7 @@ export default function AdminMessagesIndex({
                                         ]}
                                         className={`relative flex gap-3 px-3 py-3 transition-colors hover:bg-muted/50 ${
                                             isActive
-                                                ? 'bg-muted before:absolute before:top-2 before:bottom-2 before:left-0 before:w-1 before:rounded-r before:bg-blue-600'
+                                                ? 'bg-muted before:absolute before:top-2 before:bottom-2 before:left-0 before:w-1 before:rounded-r before:bg-brand-700'
                                                 : ''
                                         }`}
                                     >

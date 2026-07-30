@@ -13,11 +13,21 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
 
 type Application = {
     id: number;
-    status: 'pending' | 'shortlisted' | 'interested' | 'not_interested' | 'rejected' | 'hired';
+    status:
+        | 'pending'
+        | 'shortlisted'
+        | 'interested'
+        | 'not_interested'
+        | 'rejected'
+        | 'hired';
     admin_note: string | null;
     hired_at: string | null;
     commission_type: 'fixed' | 'percentage' | null;
@@ -28,7 +38,13 @@ type Application = {
     expected_salary: number | null;
     cover_note: string | null;
     created_at: string;
-    tutor: { id: number; name: string; email: string; phone?: string | null; university?: string | null } | null;
+    tutor: {
+        id: number;
+        name: string;
+        email: string;
+        phone?: string | null;
+        university?: string | null;
+    } | null;
     post: {
         id: number;
         tuition_code: string | null;
@@ -37,7 +53,12 @@ type Application = {
         salary_min: number | null;
         salary_max: number | null;
     } | null;
-    guardian: { id: number; name: string; email: string; phone?: string | null } | null;
+    guardian: {
+        id: number;
+        name: string;
+        email: string;
+        phone?: string | null;
+    } | null;
 };
 
 type Props = {
@@ -45,12 +66,24 @@ type Props = {
         data: Application[];
         links: { url: string | null; label: string; active: boolean }[];
     };
-    filters: { status: string; tutor_id: string; tutor_label: string; university: string; tuition_code: string };
+    filters: {
+        status: string;
+        tutor_id: string;
+        tutor_label: string;
+        university: string;
+        tuition_code: string;
+    };
     statuses: Application['status'][];
     universities: string[];
 };
 
-type MatchFactor = { key: string; label: string; score: number; weight: number; detail: string };
+type MatchFactor = {
+    key: string;
+    label: string;
+    score: number;
+    weight: number;
+    detail: string;
+};
 type MatchResult = {
     application_id: number;
     tutor_id: number | null;
@@ -68,31 +101,63 @@ const ANALYZE_STEPS = [
 ];
 
 const SELECT_STYLES = {
-    control: (base: object) => ({ ...base, backgroundColor: 'var(--background)', borderColor: 'var(--border)', minHeight: '40px' }),
-    menu: (base: object) => ({ ...base, backgroundColor: 'var(--background)', zIndex: 50 }),
+    control: (base: object) => ({
+        ...base,
+        backgroundColor: 'var(--background)',
+        borderColor: 'var(--border)',
+        minHeight: '40px',
+    }),
+    menu: (base: object) => ({
+        ...base,
+        backgroundColor: 'var(--background)',
+        zIndex: 50,
+    }),
     option: (base: object, state: { isFocused: boolean }) => ({
         ...base,
-        backgroundColor: state.isFocused ? 'var(--accent)' : 'var(--background)',
+        backgroundColor: state.isFocused
+            ? 'var(--accent)'
+            : 'var(--background)',
         color: 'var(--foreground)',
     }),
     singleValue: (base: object) => ({ ...base, color: 'var(--foreground)' }),
     input: (base: object) => ({ ...base, color: 'var(--foreground)' }),
 };
 
-export default function AdminApplicationsIndex({ applications, filters, statuses, universities }: Props) {
-    const formatDate = (value: string) => new Date(value).toISOString().slice(0, 10);
+export default function AdminApplicationsIndex({
+    applications,
+    filters,
+    statuses,
+    universities,
+}: Props) {
+    const formatDate = (value: string) =>
+        new Date(value).toISOString().slice(0, 10);
     const [isHireModalOpen, setIsHireModalOpen] = useState(false);
-    const [selectedApplication, setSelectedApplication] = useState<Application | null>(null);
-    const [commissionType, setCommissionType] = useState<'fixed' | 'percentage'>('fixed');
+    const [selectedApplication, setSelectedApplication] =
+        useState<Application | null>(null);
+    const [commissionType, setCommissionType] = useState<
+        'fixed' | 'percentage'
+    >('fixed');
     const [commissionValue, setCommissionValue] = useState('');
     const [commissionBaseAmount, setCommissionBaseAmount] = useState('');
-    const [commissionReceivedAmount, setCommissionReceivedAmount] = useState('');
+    const [commissionReceivedAmount, setCommissionReceivedAmount] =
+        useState('');
     const [commissionDueDate, setCommissionDueDate] = useState('');
+    const [minCommissionDueDate] = useState(
+        () => new Date(Date.now() + 86400000).toISOString().split('T')[0],
+    );
     const [isHiring, setIsHiring] = useState(false);
     const [status, setStatus] = useState(filters.status);
     const [tutorId, setTutorId] = useState(filters.tutor_id ?? '');
-    const [tutorOption, setTutorOption] = useState<{ value: string; label: string } | null>(
-        filters.tutor_id ? { value: filters.tutor_id, label: filters.tutor_label ?? filters.tutor_id } : null
+    const [tutorOption, setTutorOption] = useState<{
+        value: string;
+        label: string;
+    } | null>(
+        filters.tutor_id
+            ? {
+                  value: filters.tutor_id,
+                  label: filters.tutor_label ?? filters.tutor_id,
+              }
+            : null,
     );
     const [university, setUniversity] = useState(filters.university ?? '');
     const [tuition_code, setTuitionCode] = useState(filters.tuition_code ?? '');
@@ -100,9 +165,14 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
     const hasMountedRef = useRef(false);
     const [analyzing, setAnalyzing] = useState(false);
     const [analyzeStep, setAnalyzeStep] = useState(0);
-    const [matchResults, setMatchResults] = useState<MatchResult[] | null>(null);
+    const [matchResults, setMatchResults] = useState<MatchResult[] | null>(
+        null,
+    );
     const [matchPanelOpen, setMatchPanelOpen] = useState(false);
-    const bestId = matchResults && matchResults.length > 0 ? matchResults[0].application_id : null;
+    const bestId =
+        matchResults && matchResults.length > 0
+            ? matchResults[0].application_id
+            : null;
 
     const runBestMatch = () => {
         if (!filters.tuition_code || analyzing) {
@@ -114,15 +184,21 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
         setMatchResults(null);
 
         const stepInterval = setInterval(() => {
-            setAnalyzeStep((step) => Math.min(step + 1, ANALYZE_STEPS.length - 1));
+            setAnalyzeStep((step) =>
+                Math.min(step + 1, ANALYZE_STEPS.length - 1),
+            );
         }, 800);
 
-        const fetchPromise = fetch(`/admin/applications/best-match?tuition_code=${encodeURIComponent(filters.tuition_code)}`)
+        const fetchPromise = fetch(
+            `/admin/applications/best-match?tuition_code=${encodeURIComponent(filters.tuition_code)}`,
+        )
             .then((res) => res.json())
             .then((data) => (data.results as MatchResult[]) ?? [])
             .catch(() => [] as MatchResult[]);
 
-        const delayPromise = new Promise<void>((resolve) => setTimeout(resolve, 4000));
+        const delayPromise = new Promise<void>((resolve) =>
+            setTimeout(resolve, 4000),
+        );
 
         Promise.all([fetchPromise, delayPromise]).then(([results]) => {
             clearInterval(stepInterval);
@@ -133,7 +209,8 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
     };
 
     const tutorNameById = (applicationId: number) =>
-        applications.data.find((app) => app.id === applicationId)?.tutor?.name ?? 'Tutor';
+        applications.data.find((app) => app.id === applicationId)?.tutor
+            ?.name ?? 'Tutor';
 
     useEffect(() => {
         const startHandler = router.on('start', () => setLoading(true));
@@ -148,8 +225,12 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
     const hasFilters = !!(status || tutorId || university || tuition_code);
 
     const clearFilters = () => {
- setStatus(''); setTutorId(''); setTutorOption(null); setUniversity(''); setTuitionCode(''); 
-};
+        setStatus('');
+        setTutorId('');
+        setTutorOption(null);
+        setUniversity('');
+        setTuitionCode('');
+    };
 
     useEffect(() => {
         if (!hasMountedRef.current) {
@@ -167,7 +248,7 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
                     university: university || undefined,
                     tuition_code: tuition_code || undefined,
                 },
-                { preserveState: true, replace: true }
+                { preserveState: true, replace: true },
             );
         }, 300);
 
@@ -175,12 +256,17 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
     }, [status, tutorId, university, tuition_code]);
 
     const loadTutorOptions = (inputValue: string) =>
-        fetch(`/admin/tutors/search?q=${encodeURIComponent(inputValue)}`)
-            .then((res) => res.json());
+        fetch(`/admin/tutors/search?q=${encodeURIComponent(inputValue)}`).then(
+            (res) => res.json(),
+        );
 
     const updateApplicationStatus = (
         applicationId: number,
-        nextStatus: 'shortlisted' | 'rejected' | 'interested' | 'not_interested',
+        nextStatus:
+            | 'shortlisted'
+            | 'rejected'
+            | 'interested'
+            | 'not_interested',
     ) => {
         router.patch(
             `/admin/applications/${applicationId}/contact-status`,
@@ -189,7 +275,9 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
         );
     };
 
-    const getNextStatusOptions = (currentStatus: Application['status']): Application['status'][] => {
+    const getNextStatusOptions = (
+        currentStatus: Application['status'],
+    ): Application['status'][] => {
         if (currentStatus === 'pending') {
             return ['pending', 'shortlisted', 'rejected'];
         }
@@ -207,13 +295,17 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
 
     const openHireModal = (application: Application) => {
         const fallbackBaseAmount =
-            application.expected_salary
-            ?? (application.post?.salary_type === 'fixed' ? application.post.salary_min : null);
+            application.expected_salary ??
+            (application.post?.salary_type === 'fixed'
+                ? application.post.salary_min
+                : null);
 
         setSelectedApplication(application);
         setCommissionType('fixed');
         setCommissionValue('');
-        setCommissionBaseAmount(fallbackBaseAmount ? String(fallbackBaseAmount) : '');
+        setCommissionBaseAmount(
+            fallbackBaseAmount ? String(fallbackBaseAmount) : '',
+        );
         setCommissionReceivedAmount('');
         setCommissionDueDate('');
         setIsHiring(false);
@@ -225,7 +317,11 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
             return '-';
         }
 
-        const { salary_type: salaryType, salary_min: salaryMin, salary_max: salaryMax } = selectedApplication.post;
+        const {
+            salary_type: salaryType,
+            salary_min: salaryMin,
+            salary_max: salaryMax,
+        } = selectedApplication.post;
 
         if (salaryType === 'fixed' && salaryMin) {
             return `BDT ${salaryMin}`;
@@ -265,23 +361,23 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
     const statusSelectToneClass = (status: Application['status']) => {
         if (status === 'hired') {
             return 'border-green-200 text-green-700';
-}
+        }
 
         if (status === 'shortlisted') {
-            return 'border-blue-200 text-blue-700';
-}
+            return 'border-brand-200 text-brand-800';
+        }
 
         if (status === 'interested') {
             return 'border-emerald-200 text-emerald-700';
-}
+        }
 
         if (status === 'not_interested') {
             return 'border-rose-200 text-rose-700';
-}
+        }
 
         if (status === 'rejected') {
             return 'border-red-200 text-red-700';
-}
+        }
 
         return 'border-amber-200 text-amber-700';
     };
@@ -299,7 +395,13 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
             return;
         }
 
-        const payload: { commission_type: 'fixed' | 'percentage'; commission_value: number; commission_base_amount?: number; commission_received_amount: number; commission_due_date?: string } = {
+        const payload: {
+            commission_type: 'fixed' | 'percentage';
+            commission_value: number;
+            commission_base_amount?: number;
+            commission_received_amount: number;
+            commission_due_date?: string;
+        } = {
             commission_type: commissionType,
             commission_value: value,
             commission_received_amount: 0,
@@ -316,7 +418,9 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
             const base = Number(commissionBaseAmount);
 
             if (Number.isNaN(base) || base <= 0) {
-                alert('Enter a valid tuition/base amount for percentage commission.');
+                alert(
+                    'Enter a valid tuition/base amount for percentage commission.',
+                );
 
                 return;
             }
@@ -342,16 +446,20 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
         }
 
         setIsHiring(true);
-        router.patch(`/admin/applications/${selectedApplication.id}/hire`, payload, {
-            preserveScroll: true,
-            onSuccess: () => {
-                setIsHireModalOpen(false);
-                setIsHiring(false);
+        router.patch(
+            `/admin/applications/${selectedApplication.id}/hire`,
+            payload,
+            {
+                preserveScroll: true,
+                onSuccess: () => {
+                    setIsHireModalOpen(false);
+                    setIsHiring(false);
+                },
+                onError: () => {
+                    setIsHiring(false);
+                },
             },
-            onError: () => {
-                setIsHiring(false);
-            },
-        });
+        );
     };
 
     return (
@@ -367,94 +475,128 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
                                 <Button
                                     type="button"
                                     onClick={runBestMatch}
-                                    disabled={!filters.tuition_code || applications.data.length === 0 || analyzing}
+                                    disabled={
+                                        !filters.tuition_code ||
+                                        applications.data.length === 0 ||
+                                        analyzing
+                                    }
                                     className="gap-2 bg-linear-to-r from-violet-600 to-indigo-600 text-white hover:from-violet-700 hover:to-indigo-700"
                                 >
-                                    {analyzing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-                                    {analyzing ? 'Analyzing…' : 'Find best match'}
+                                    {analyzing ? (
+                                        <Loader2 className="h-4 w-4 animate-spin" />
+                                    ) : (
+                                        <Sparkles className="h-4 w-4" />
+                                    )}
+                                    {analyzing
+                                        ? 'Analyzing…'
+                                        : 'Find best match'}
                                 </Button>
                             </span>
                         </TooltipTrigger>
                         {!filters.tuition_code && (
-                            <TooltipContent>Filter by a tuition ID to analyze candidates.</TooltipContent>
+                            <TooltipContent>
+                                Filter by a tuition ID to analyze candidates.
+                            </TooltipContent>
                         )}
-                        {filters.tuition_code && applications.data.length === 0 && (
-                            <TooltipContent>No applications to analyze.</TooltipContent>
-                        )}
+                        {filters.tuition_code &&
+                            applications.data.length === 0 && (
+                                <TooltipContent>
+                                    No applications to analyze.
+                                </TooltipContent>
+                            )}
                     </Tooltip>
                 </div>
 
                 <div className="flex items-end gap-4">
-                <div className="grid flex-1 gap-4 md:grid-cols-4">
-                    <div>
-                        <label htmlFor="status" className="mb-2 block text-sm font-medium">
-                            Filter by status
-                        </label>
-                        <select
-                            id="status"
-                            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                            value={status}
-                            onChange={(event) => setStatus(event.target.value)}
-                        >
-                            <option value="">All statuses</option>
-                            {statuses.map((status) => (
-                                <option key={status} value={status}>
-                                    {status.charAt(0).toUpperCase() + status.slice(1)}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
+                    <div className="grid flex-1 gap-4 md:grid-cols-4">
+                        <div>
+                            <label
+                                htmlFor="status"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Filter by status
+                            </label>
+                            <select
+                                id="status"
+                                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                                value={status}
+                                onChange={(event) =>
+                                    setStatus(event.target.value)
+                                }
+                            >
+                                <option value="">All statuses</option>
+                                {statuses.map((status) => (
+                                    <option key={status} value={status}>
+                                        {status.charAt(0).toUpperCase() +
+                                            status.slice(1)}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
 
-                    <div>
-                        <label htmlFor="tutor_id" className="mb-2 block text-sm font-medium">
-                            Filter by tutor
-                        </label>
-                        <AsyncSelect
-                            instanceId="admin-applications-tutor-filter"
-                            inputId="tutor_id"
-                            value={tutorOption}
-                            onChange={(selected) => {
-                                setTutorOption(selected);
-                                setTutorId(selected?.value ?? '');
-                            }}
-                            loadOptions={loadTutorOptions}
-                            placeholder="Search tutor..."
-                            isClearable
-                            styles={SELECT_STYLES}
-                        />
-                    </div>
+                        <div>
+                            <label
+                                htmlFor="tutor_id"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Filter by tutor
+                            </label>
+                            <AsyncSelect
+                                instanceId="admin-applications-tutor-filter"
+                                inputId="tutor_id"
+                                value={tutorOption}
+                                onChange={(selected) => {
+                                    setTutorOption(selected);
+                                    setTutorId(selected?.value ?? '');
+                                }}
+                                loadOptions={loadTutorOptions}
+                                placeholder="Search tutor..."
+                                isClearable
+                                styles={SELECT_STYLES}
+                            />
+                        </div>
 
-                    <div>
-                        <label htmlFor="tuition_code" className="mb-2 block text-sm font-medium">
-                            Filter by tuition id
-                        </label>
-                        <Input
-                            id="tuition_code"
-                            placeholder="e.g. TID7K9M2Q"
-                            value={tuition_code}
-                            onChange={(event) => setTuitionCode(event.target.value)}
-                        />
-                    </div>
+                        <div>
+                            <label
+                                htmlFor="tuition_code"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Filter by tuition id
+                            </label>
+                            <Input
+                                id="tuition_code"
+                                placeholder="e.g. TID7K9M2Q"
+                                value={tuition_code}
+                                onChange={(event) =>
+                                    setTuitionCode(event.target.value)
+                                }
+                            />
+                        </div>
 
-                    <div>
-                        <label htmlFor="university" className="mb-2 block text-sm font-medium">
-                            Filter by university
-                        </label>
-                        <select
-                            id="university"
-                            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                            value={university}
-                            onChange={(event) => setUniversity(event.target.value)}
-                        >
-                            <option value="">All universities</option>
-                            {universities.map((item) => (
-                                <option key={item} value={item}>
-                                    {item}
-                                </option>
-                            ))}
-                        </select>
+                        <div>
+                            <label
+                                htmlFor="university"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Filter by university
+                            </label>
+                            <select
+                                id="university"
+                                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                                value={university}
+                                onChange={(event) =>
+                                    setUniversity(event.target.value)
+                                }
+                            >
+                                <option value="">All universities</option>
+                                {universities.map((item) => (
+                                    <option key={item} value={item}>
+                                        {item}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
                     </div>
-                </div>
                     {hasFilters && (
                         <button
                             type="button"
@@ -472,13 +614,25 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
                     <table className="w-full text-sm">
                         <thead className="bg-muted/40">
                             <tr>
-                                <th className="px-4 py-3 text-left">Tuition ID</th>
+                                <th className="px-4 py-3 text-left">
+                                    Tuition ID
+                                </th>
                                 <th className="px-4 py-3 text-left">Tutor</th>
-                                <th className="px-4 py-3 text-left">Tutor Phone</th>
-                                <th className="px-4 py-3 text-left">University</th>
-                                <th className="px-4 py-3 text-left">Guardian</th>
-                                <th className="px-4 py-3 text-left">Guardian Phone</th>
-                                <th className="px-4 py-3 text-left">Expected Salary</th>
+                                <th className="px-4 py-3 text-left">
+                                    Tutor Phone
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    University
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    Guardian
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    Guardian Phone
+                                </th>
+                                <th className="px-4 py-3 text-left">
+                                    Expected Salary
+                                </th>
                                 <th className="px-4 py-3 text-left">Applied</th>
                                 <th className="px-4 py-3 text-left">Status</th>
                             </tr>
@@ -487,144 +641,260 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
                             {loading ? (
                                 Array.from({ length: 8 }).map((_, i) => (
                                     <tr key={i} className="border-t">
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-24" /></td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-24" />
+                                        </td>
                                         <td className="px-4 py-3">
                                             <div className="space-y-1.5">
                                                 <Skeleton className="h-4 w-32" />
                                                 <Skeleton className="h-3 w-40" />
                                             </div>
                                         </td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-24" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-28" /></td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-24" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-28" />
+                                        </td>
                                         <td className="px-4 py-3">
                                             <div className="space-y-1.5">
                                                 <Skeleton className="h-4 w-32" />
                                                 <Skeleton className="h-3 w-40" />
                                             </div>
                                         </td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-24" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-20" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-4 w-20" /></td>
-                                        <td className="px-4 py-3"><Skeleton className="h-8 w-36 rounded-md" /></td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-24" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-20" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-4 w-20" />
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <Skeleton className="h-8 w-36 rounded-md" />
+                                        </td>
                                     </tr>
                                 ))
                             ) : (
-                            <>
-                            {applications.data.length === 0 && (
-                                <tr>
-                                    <td className="px-4 py-6 text-muted-foreground" colSpan={9}>
-                                        No applications found.
-                                    </td>
-                                </tr>
-                            )}
-                            {applications.data.map((application) => {
-                                const isBestMatch = bestId === application.id;
-
-                                return (
-                                <tr key={application.id} className={`border-t ${isBestMatch ? 'bg-violet-50/60 ring-2 ring-inset ring-violet-300' : ''}`}>
-                                    <td className="px-4 py-3 font-mono text-xs">{application.post?.tuition_code ?? '-'}</td>
-                                    <td className="px-4 py-3">
-                                        {application.tutor ? (
-                                            <div>
-                                                <div className="flex items-center gap-2">
-                                                    <p>{application.tutor.name}</p>
-                                                    {isBestMatch && (
-                                                        <span className="inline-flex items-center gap-1 rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-semibold text-white">
-                                                            <Sparkles className="h-3 w-3" /> Best match
-                                                        </span>
-                                                    )}
-                                                </div>
-                                                <p className="text-xs text-muted-foreground">{application.tutor.email}</p>
-                                            </div>
-                                        ) : (
-                                            '-'
-                                        )}
-                                    </td>
-                                    <td className="px-4 py-3">{application.tutor?.phone ?? '-'}</td>
-                                    <td className="px-4 py-3">{application.tutor?.university ?? '-'}</td>
-                                    <td className="px-4 py-3">
-                                        {application.guardian ? (
-                                            <div>
-                                                <p>{application.guardian.name}</p>
-                                                <p className="text-xs text-muted-foreground">{application.guardian.email}</p>
-                                            </div>
-                                        ) : (
-                                            '-'
-                                        )}
-                                    </td>
-                                    <td className="px-4 py-3">{application.guardian?.phone ?? '-'}</td>
-                                    <td className="px-4 py-3">
-                                        {application.expected_salary ? `BDT ${application.expected_salary}` : '-'}
-                                    </td>
-                                    <td className="px-4 py-3">{formatDate(application.created_at)}</td>
-                                    <td className="px-4 py-3">
-                                        <div className="flex items-center gap-2">
-                                            <select
-                                                className={`h-9 w-auto rounded-md border bg-white px-3 text-sm font-medium capitalize shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200 ${statusSelectToneClass(application.status)}`}
-                                                value={application.status}
-                                                onChange={(event) => {
-                                                    const nextStatus = event.target.value as Application['status'];
-
-                                                    if (nextStatus === application.status) {
-                                                        return;
-                                                    }
-
-                                                    if (nextStatus === 'hired' && application.status === 'interested') {
-                                                        openHireModal(application);
-
-                                                        return;
-                                                    }
-
-                                                    if (
-                                                        nextStatus === 'shortlisted' ||
-                                                        nextStatus === 'rejected' ||
-                                                        nextStatus === 'interested' ||
-                                                        nextStatus === 'not_interested'
-                                                    ) {
-                                                        const statusLabels: Record<string, string> = {
-                                                            shortlisted: 'Shortlist',
-                                                            rejected: 'Reject',
-                                                            interested: 'Mark as Interested',
-                                                            not_interested: 'Mark as Not Interested',
-                                                        };
-
-                                                        const confirmMessage = `Are you sure you want to ${statusLabels[nextStatus] || 'change status of'} this application?`;
-
-                                                        if (confirm(confirmMessage)) {
-                                                            updateApplicationStatus(application.id, nextStatus);
-                                                        } else {
-                                                            // Reset select to current status if cancelled
-                                                            event.target.value = application.status;
-                                                        }
-                                                    }
-                                                }}
+                                <>
+                                    {applications.data.length === 0 && (
+                                        <tr>
+                                            <td
+                                                className="px-4 py-6 text-muted-foreground"
+                                                colSpan={9}
                                             >
-                                                {getNextStatusOptions(application.status).map((option) => (
-                                                    <option key={option} value={option}>
-                                                        {option.replace('_', ' ')}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                            {application.status === 'hired' && (
-                                                <Tooltip>
-                                                    <TooltipTrigger asChild>
-                                                        <Link
-                                                            href={`/admin/commissions?search=${encodeURIComponent(application.post?.tuition_code ?? String(application.id))}`}
-                                                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-green-200 text-green-700 transition-colors hover:bg-green-50"
-                                                            aria-label="Manage commission"
+                                                No applications found.
+                                            </td>
+                                        </tr>
+                                    )}
+                                    {applications.data.map((application) => {
+                                        const isBestMatch =
+                                            bestId === application.id;
+
+                                        return (
+                                            <tr
+                                                key={application.id}
+                                                className={`border-t ${isBestMatch ? 'bg-violet-50/60 ring-2 ring-violet-300 ring-inset' : ''}`}
+                                            >
+                                                <td className="px-4 py-3 font-mono text-xs">
+                                                    {application.post
+                                                        ?.tuition_code ?? '-'}
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    {application.tutor ? (
+                                                        <div>
+                                                            <div className="flex items-center gap-2">
+                                                                <p>
+                                                                    {
+                                                                        application
+                                                                            .tutor
+                                                                            .name
+                                                                    }
+                                                                </p>
+                                                                {isBestMatch && (
+                                                                    <span className="inline-flex items-center gap-1 rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+                                                                        <Sparkles className="h-3 w-3" />{' '}
+                                                                        Best
+                                                                        match
+                                                                    </span>
+                                                                )}
+                                                            </div>
+                                                            <p className="text-xs text-muted-foreground">
+                                                                {
+                                                                    application
+                                                                        .tutor
+                                                                        .email
+                                                                }
+                                                            </p>
+                                                        </div>
+                                                    ) : (
+                                                        '-'
+                                                    )}
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    {application.tutor?.phone ??
+                                                        '-'}
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    {application.tutor
+                                                        ?.university ?? '-'}
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    {application.guardian ? (
+                                                        <div>
+                                                            <p>
+                                                                {
+                                                                    application
+                                                                        .guardian
+                                                                        .name
+                                                                }
+                                                            </p>
+                                                            <p className="text-xs text-muted-foreground">
+                                                                {
+                                                                    application
+                                                                        .guardian
+                                                                        .email
+                                                                }
+                                                            </p>
+                                                        </div>
+                                                    ) : (
+                                                        '-'
+                                                    )}
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    {application.guardian
+                                                        ?.phone ?? '-'}
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    {application.expected_salary
+                                                        ? `BDT ${application.expected_salary}`
+                                                        : '-'}
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    {formatDate(
+                                                        application.created_at,
+                                                    )}
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    <div className="flex items-center gap-2">
+                                                        <select
+                                                            className={`h-9 w-auto rounded-md border bg-white px-3 text-sm font-medium capitalize shadow-sm focus:ring-2 focus:ring-brand-200 focus:outline-none ${statusSelectToneClass(application.status)}`}
+                                                            value={
+                                                                application.status
+                                                            }
+                                                            onChange={(
+                                                                event,
+                                                            ) => {
+                                                                const nextStatus =
+                                                                    event.target
+                                                                        .value as Application['status'];
+
+                                                                if (
+                                                                    nextStatus ===
+                                                                    application.status
+                                                                ) {
+                                                                    return;
+                                                                }
+
+                                                                if (
+                                                                    nextStatus ===
+                                                                        'hired' &&
+                                                                    application.status ===
+                                                                        'interested'
+                                                                ) {
+                                                                    openHireModal(
+                                                                        application,
+                                                                    );
+
+                                                                    return;
+                                                                }
+
+                                                                if (
+                                                                    nextStatus ===
+                                                                        'shortlisted' ||
+                                                                    nextStatus ===
+                                                                        'rejected' ||
+                                                                    nextStatus ===
+                                                                        'interested' ||
+                                                                    nextStatus ===
+                                                                        'not_interested'
+                                                                ) {
+                                                                    const statusLabels: Record<
+                                                                        string,
+                                                                        string
+                                                                    > = {
+                                                                        shortlisted:
+                                                                            'Shortlist',
+                                                                        rejected:
+                                                                            'Reject',
+                                                                        interested:
+                                                                            'Mark as Interested',
+                                                                        not_interested:
+                                                                            'Mark as Not Interested',
+                                                                    };
+
+                                                                    const confirmMessage = `Are you sure you want to ${statusLabels[nextStatus] || 'change status of'} this application?`;
+
+                                                                    if (
+                                                                        confirm(
+                                                                            confirmMessage,
+                                                                        )
+                                                                    ) {
+                                                                        updateApplicationStatus(
+                                                                            application.id,
+                                                                            nextStatus,
+                                                                        );
+                                                                    } else {
+                                                                        // Reset select to current status if cancelled
+                                                                        event.target.value =
+                                                                            application.status;
+                                                                    }
+                                                                }
+                                                            }}
                                                         >
-                                                            <CircleDollarSign className="h-4 w-4" />
-                                                        </Link>
-                                                    </TooltipTrigger>
-                                                    <TooltipContent>Manage commission</TooltipContent>
-                                                </Tooltip>
-                                            )}
-                                        </div>
-                                    </td>
-                                </tr>
-                                );
-                            })}
-                            </>
+                                                            {getNextStatusOptions(
+                                                                application.status,
+                                                            ).map((option) => (
+                                                                <option
+                                                                    key={option}
+                                                                    value={
+                                                                        option
+                                                                    }
+                                                                >
+                                                                    {option.replace(
+                                                                        '_',
+                                                                        ' ',
+                                                                    )}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                        {application.status ===
+                                                            'hired' && (
+                                                            <Tooltip>
+                                                                <TooltipTrigger
+                                                                    asChild
+                                                                >
+                                                                    <Link
+                                                                        href={`/admin/commissions?search=${encodeURIComponent(application.post?.tuition_code ?? String(application.id))}`}
+                                                                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-green-200 text-green-700 transition-colors hover:bg-green-50"
+                                                                        aria-label="Manage commission"
+                                                                    >
+                                                                        <CircleDollarSign className="h-4 w-4" />
+                                                                    </Link>
+                                                                </TooltipTrigger>
+                                                                <TooltipContent>
+                                                                    Manage
+                                                                    commission
+                                                                </TooltipContent>
+                                                            </Tooltip>
+                                                        )}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </>
                             )}
                         </tbody>
                     </table>
@@ -657,17 +927,49 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
 
                     <div className="space-y-4">
                         <div className="rounded-md border p-3 text-sm">
-                            <p><span className="font-medium">Tuition fee:</span> {tuitionAmountLabel}</p>
-                            <p><span className="font-medium">Tutor expected fee:</span> {selectedApplication?.expected_salary ? `BDT ${selectedApplication.expected_salary}` : '-'}</p>
+                            <p>
+                                <span className="font-medium">
+                                    Tuition fee:
+                                </span>{' '}
+                                {tuitionAmountLabel}
+                            </p>
+                            <p>
+                                <span className="font-medium">
+                                    Tutor expected fee:
+                                </span>{' '}
+                                {selectedApplication?.expected_salary
+                                    ? `BDT ${selectedApplication.expected_salary}`
+                                    : '-'}
+                            </p>
                         </div>
 
                         <div className="space-y-2">
-                            <p className="text-sm font-medium">Commission Type</p>
+                            <p className="text-sm font-medium">
+                                Commission Type
+                            </p>
                             <div className="flex gap-2">
-                                <Button type="button" variant={commissionType === 'fixed' ? 'default' : 'outline'} onClick={() => setCommissionType('fixed')}>
+                                <Button
+                                    type="button"
+                                    variant={
+                                        commissionType === 'fixed'
+                                            ? 'default'
+                                            : 'outline'
+                                    }
+                                    onClick={() => setCommissionType('fixed')}
+                                >
                                     Fixed
                                 </Button>
-                                <Button type="button" variant={commissionType === 'percentage' ? 'default' : 'outline'} onClick={() => setCommissionType('percentage')}>
+                                <Button
+                                    type="button"
+                                    variant={
+                                        commissionType === 'percentage'
+                                            ? 'default'
+                                            : 'outline'
+                                    }
+                                    onClick={() =>
+                                        setCommissionType('percentage')
+                                    }
+                                >
                                     Percentage
                                 </Button>
                             </div>
@@ -675,74 +977,120 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
 
                         <div className="space-y-2">
                             <label className="text-sm font-medium">
-                                {commissionType === 'fixed' ? 'Commission Amount (BDT)' : 'Commission Percentage'}
+                                {commissionType === 'fixed'
+                                    ? 'Commission Amount (BDT)'
+                                    : 'Commission Percentage'}
                             </label>
                             <Input
                                 type="number"
                                 min={0}
                                 step="0.01"
                                 value={commissionValue}
-                                onChange={(event) => setCommissionValue(event.target.value)}
+                                onChange={(event) =>
+                                    setCommissionValue(event.target.value)
+                                }
                             />
                         </div>
 
                         {commissionType === 'percentage' && (
                             <div className="space-y-2">
-                                <label className="text-sm font-medium">Tuition/Base Amount For Percentage</label>
+                                <label className="text-sm font-medium">
+                                    Tuition/Base Amount For Percentage
+                                </label>
                                 <Input
                                     type="number"
                                     min={1}
                                     value={commissionBaseAmount}
-                                    onChange={(event) => setCommissionBaseAmount(event.target.value)}
+                                    onChange={(event) =>
+                                        setCommissionBaseAmount(
+                                            event.target.value,
+                                        )
+                                    }
                                 />
                             </div>
                         )}
 
                         <div className="space-y-2">
-                            <label className="text-sm font-medium">Received Commission Amount (BDT)</label>
+                            <label className="text-sm font-medium">
+                                Received Commission Amount (BDT)
+                            </label>
                             <Input
                                 type="number"
                                 min={1}
                                 step="1"
                                 value={commissionReceivedAmount}
-                                onChange={(event) => setCommissionReceivedAmount(event.target.value)}
+                                onChange={(event) =>
+                                    setCommissionReceivedAmount(
+                                        event.target.value,
+                                    )
+                                }
                             />
                             <p className="text-xs text-muted-foreground">
-                                Enter partial or full received amount now. Hire will set payment status to partial or paid.
+                                Enter partial or full received amount now. Hire
+                                will set payment status to partial or paid.
                             </p>
                         </div>
 
-                        {derivedCommissionAmount !== null && Number(commissionReceivedAmount) > 0 && Number(commissionReceivedAmount) < derivedCommissionAmount && (
-                            <div className="space-y-2">
-                                <label className="text-sm font-medium">Due Date for Remaining Payment (Optional)</label>
-                                <Input
-                                    type="date"
-                                    min={new Date(Date.now() + 86400000).toISOString().split('T')[0]}
-                                    value={commissionDueDate}
-                                    onChange={(event) => setCommissionDueDate(event.target.value)}
-                                />
-                                <p className="text-xs text-muted-foreground">
-                                    Set a due date for when the remaining BDT {derivedCommissionAmount - Number(commissionReceivedAmount)} should be paid.
-                                </p>
-                            </div>
-                        )}
+                        {derivedCommissionAmount !== null &&
+                            Number(commissionReceivedAmount) > 0 &&
+                            Number(commissionReceivedAmount) <
+                                derivedCommissionAmount && (
+                                <div className="space-y-2">
+                                    <label className="text-sm font-medium">
+                                        Due Date for Remaining Payment
+                                        (Optional)
+                                    </label>
+                                    <Input
+                                        type="date"
+                                        min={minCommissionDueDate}
+                                        value={commissionDueDate}
+                                        onChange={(event) =>
+                                            setCommissionDueDate(
+                                                event.target.value,
+                                            )
+                                        }
+                                    />
+                                    <p className="text-xs text-muted-foreground">
+                                        Set a due date for when the remaining
+                                        BDT{' '}
+                                        {derivedCommissionAmount -
+                                            Number(
+                                                commissionReceivedAmount,
+                                            )}{' '}
+                                        should be paid.
+                                    </p>
+                                </div>
+                            )}
 
                         <div className="rounded-md border bg-muted/30 p-3">
-                            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                                 Estimated Admin Commission
                             </p>
                             <p className="mt-1 text-lg font-semibold">
-                                {derivedCommissionAmount !== null ? `BDT ${derivedCommissionAmount}` : '-'}
+                                {derivedCommissionAmount !== null
+                                    ? `BDT ${derivedCommissionAmount}`
+                                    : '-'}
                             </p>
                         </div>
                     </div>
 
                     <DialogFooter>
-                        <Button type="button" variant="outline" onClick={() => setIsHireModalOpen(false)} disabled={isHiring}>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setIsHireModalOpen(false)}
+                            disabled={isHiring}
+                        >
                             Cancel
                         </Button>
-                        <Button type="button" onClick={confirmHire} disabled={isHiring}>
-                            {isHiring && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        <Button
+                            type="button"
+                            onClick={confirmHire}
+                            disabled={isHiring}
+                        >
+                            {isHiring && (
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            )}
                             {isHiring ? 'Hiring...' : 'Confirm Hire'}
                         </Button>
                     </DialogFooter>
@@ -754,9 +1102,11 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
                     <div className="w-full max-w-sm rounded-xl border bg-background p-6 shadow-xl">
                         <div className="flex items-center gap-3">
                             <div className="relative">
-                                <Sparkles className="h-6 w-6 text-violet-600 animate-pulse" />
+                                <Sparkles className="h-6 w-6 animate-pulse text-violet-600" />
                             </div>
-                            <p className="text-lg font-semibold">Analyzing candidates</p>
+                            <p className="text-lg font-semibold">
+                                Analyzing candidates
+                            </p>
                         </div>
                         <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
                             <Loader2 className="h-4 w-4 animate-spin text-violet-600" />
@@ -785,10 +1135,12 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
                 <DialogContent className="max-w-2xl">
                     <DialogHeader>
                         <DialogTitle className="flex items-center gap-2">
-                            <Sparkles className="h-5 w-5 text-violet-600" /> Best match analysis
+                            <Sparkles className="h-5 w-5 text-violet-600" />{' '}
+                            Best match analysis
                         </DialogTitle>
                         <DialogDescription>
-                            Candidates ranked by fit across subjects, location, salary, experience and more.
+                            Candidates ranked by fit across subjects, location,
+                            salary, experience and more.
                         </DialogDescription>
                     </DialogHeader>
 
@@ -802,15 +1154,22 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
                                     <div className="flex items-center justify-between gap-3">
                                         <div className="flex items-center gap-2">
                                             <span className="text-sm font-semibold">
-                                                {index + 1}. {result.tutor_name ?? tutorNameById(result.application_id)}
+                                                {index + 1}.{' '}
+                                                {result.tutor_name ??
+                                                    tutorNameById(
+                                                        result.application_id,
+                                                    )}
                                             </span>
                                             {index === 0 && (
                                                 <span className="inline-flex items-center gap-1 rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-semibold text-white">
-                                                    <Sparkles className="h-3 w-3" /> Best match
+                                                    <Sparkles className="h-3 w-3" />{' '}
+                                                    Best match
                                                 </span>
                                             )}
                                         </div>
-                                        <span className="text-lg font-bold text-violet-700">{result.score}%</span>
+                                        <span className="text-lg font-bold text-violet-700">
+                                            {result.score}%
+                                        </span>
                                     </div>
                                     <div className="mt-2 flex flex-wrap gap-1.5">
                                         {result.factors.map((factor) => (
@@ -834,12 +1193,17 @@ export default function AdminApplicationsIndex({ applications, filters, statuses
                         </div>
                     ) : (
                         <p className="py-6 text-center text-sm text-muted-foreground">
-                            No shortlisted or interested candidates to analyze for this tuition.
+                            No shortlisted or interested candidates to analyze
+                            for this tuition.
                         </p>
                     )}
 
                     <DialogFooter>
-                        <Button type="button" variant="outline" onClick={() => setMatchPanelOpen(false)}>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setMatchPanelOpen(false)}
+                        >
                             Close
                         </Button>
                     </DialogFooter>

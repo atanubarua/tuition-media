@@ -91,9 +91,6 @@ class TuitionJobController extends Controller
             );
         }
 
-        $locale = session('locale', config('app.locale'));
-        app()->setLocale($locale);
-
         return Inertia::render('tuition-jobs/index', [
             'posts' => $posts,
             'tab' => $tab,
@@ -108,7 +105,7 @@ class TuitionJobController extends Controller
                 'min_salary' => $filters['min_salary'] > 0 ? $filters['min_salary'] : null,
                 'max_days' => $filters['max_days'] > 0 ? $filters['max_days'] : null,
             ],
-            'locale' => $locale,
+            'locale' => app()->getLocale(),
         ]);
     }
 

@@ -1,4 +1,4 @@
-import { Form, Head, setLayoutProps } from '@inertiajs/react';
+import { Form, Head, setLayoutProps, usePage } from '@inertiajs/react';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { useMemo, useState } from 'react';
 import InputError from '@/components/input-error';
@@ -10,9 +10,11 @@ import {
     InputOTPSlot,
 } from '@/components/ui/input-otp';
 import { OTP_MAX_LENGTH } from '@/hooks/use-two-factor-auth';
+import { str } from '@/lib/i18n-helpers';
 import { store } from '@/routes/two-factor/login';
 
 export default function TwoFactorChallenge() {
+    const { translations: t } = usePage().props as any;
     const [showRecoveryInput, setShowRecoveryInput] = useState<boolean>(false);
     const [code, setCode] = useState<string>('');
 
@@ -23,20 +25,30 @@ export default function TwoFactorChallenge() {
     }>(() => {
         if (showRecoveryInput) {
             return {
-                title: 'Recovery code',
-                description:
+                title: str(t?.auth?.two_factor_recovery_title, 'Recovery code'),
+                description: str(
+                    t?.auth?.two_factor_recovery_description,
                     'Please confirm access to your account by entering one of your emergency recovery codes.',
-                toggleText: 'login using an authentication code',
+                ),
+                toggleText: str(
+                    t?.auth?.two_factor_toggle_to_code,
+                    'login using an authentication code',
+                ),
             };
         }
 
         return {
-            title: 'Authentication code',
-            description:
+            title: str(t?.auth?.two_factor_title, 'Authentication code'),
+            description: str(
+                t?.auth?.two_factor_description,
                 'Enter the authentication code provided by your authenticator application.',
-            toggleText: 'login using a recovery code',
+            ),
+            toggleText: str(
+                t?.auth?.two_factor_toggle_to_recovery,
+                'login using a recovery code',
+            ),
         };
-    }, [showRecoveryInput]);
+    }, [showRecoveryInput, t]);
 
     setLayoutProps({
         title: authConfigContent.title,
@@ -51,7 +63,7 @@ export default function TwoFactorChallenge() {
 
     return (
         <>
-            <Head title="Two-factor authentication" />
+            <Head title={authConfigContent.title} />
 
             <div className="space-y-6">
                 <Form
@@ -67,7 +79,10 @@ export default function TwoFactorChallenge() {
                                     <Input
                                         name="recovery_code"
                                         type="text"
-                                        placeholder="Enter recovery code"
+                                        placeholder={str(
+                                            t?.auth?.recovery_code_placeholder,
+                                            'Enter recovery code',
+                                        )}
                                         autoFocus={showRecoveryInput}
                                         required
                                     />
@@ -109,14 +124,19 @@ export default function TwoFactorChallenge() {
                                 className="w-full"
                                 disabled={processing}
                             >
-                                Continue
+                                {str(t?.auth?.continue_button, 'Continue')}
                             </Button>
 
-                            <div className="text-center text-sm text-muted-foreground">
-                                <span>or you can </span>
+                            <div className="text-center text-sm text-ink-500">
+                                <span>
+                                    {str(
+                                        t?.auth?.two_factor_or_text,
+                                        'or you can',
+                                    )}{' '}
+                                </span>
                                 <button
                                     type="button"
-                                    className="cursor-pointer text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                                    className="cursor-pointer text-ink-700 underline decoration-ink-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current!"
                                     onClick={() =>
                                         toggleRecoveryMode(clearErrors)
                                     }

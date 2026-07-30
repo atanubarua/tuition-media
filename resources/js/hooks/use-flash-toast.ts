@@ -10,7 +10,8 @@ export function useFlashToast(): void {
 
     useEffect(() => {
         if (flash?.toast) {
-            const toastKey = flash.toast.id ?? `${flash.toast.type}:${flash.toast.message}`;
+            const toastKey =
+                flash.toast.id ?? `${flash.toast.type}:${flash.toast.message}`;
 
             if (shownFlashToastKeys.has(toastKey)) {
                 return;

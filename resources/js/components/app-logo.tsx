@@ -8,7 +8,7 @@ export default function AppLogo() {
                 <span className="truncate text-sm font-extrabold tracking-tight text-sidebar-foreground">
                     Faruqe Sir
                 </span>
-                <span className="truncate text-[0.7rem] font-bold uppercase tracking-[0.18em] text-amber-500">
+                <span className="truncate text-[0.7rem] font-bold tracking-[0.18em] text-gold-700 uppercase">
                     Tuition Media
                 </span>
             </div>

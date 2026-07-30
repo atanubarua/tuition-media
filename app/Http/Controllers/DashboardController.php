@@ -8,9 +8,9 @@ use App\Models\TutorRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
-use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -104,7 +104,7 @@ class DashboardController extends Controller
                             return [
                                 'id' => $first->id,
                                 'status' => $first->status,
-                                'subject' => $group->map(fn (TutorRequest $requestRow) => trim('Class ' . ($requestRow->class_level ?? '-') . ($requestRow->academic_group ? " ({$requestRow->academic_group})" : '')))->filter()->join(', '),
+                                'subject' => $group->map(fn (TutorRequest $requestRow) => trim('Class '.($requestRow->class_level ?? '-').($requestRow->academic_group ? " ({$requestRow->academic_group})" : '')))->filter()->join(', '),
                                 'location' => $this->resolveLocationLabel($first->division_id, $first->district_id, $first->subdistrict_id),
                                 'created_at' => $first->created_at,
                                 'guardian' => $first->guardian ? [

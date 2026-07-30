@@ -1,10 +1,11 @@
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, setLayoutProps, usePage } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { str } from '@/lib/i18n-helpers';
 import { update } from '@/routes/password';
 
 type Props = {
@@ -13,9 +14,21 @@ type Props = {
 };
 
 export default function ResetPassword({ token, email }: Props) {
+    const { translations: t } = usePage().props as any;
+
+    setLayoutProps({
+        title: str(t?.auth?.reset_password_title, 'Reset password'),
+        description: str(
+            t?.auth?.reset_password_description,
+            'Please enter your new password below',
+        ),
+    });
+
     return (
         <>
-            <Head title="Reset password" />
+            <Head
+                title={str(t?.auth?.reset_password_title, 'Reset password')}
+            />
 
             <Form
                 {...update()}
@@ -25,7 +38,9 @@ export default function ResetPassword({ token, email }: Props) {
                 {({ processing, errors }) => (
                     <div className="grid gap-6">
                         <div className="grid gap-2">
-                            <Label htmlFor="email">Email</Label>
+                            <Label htmlFor="email">
+                                {str(t?.auth?.email_label, 'Email address')}
+                            </Label>
                             <Input
                                 id="email"
                                 type="email"
@@ -42,28 +57,39 @@ export default function ResetPassword({ token, email }: Props) {
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="password">Password</Label>
+                            <Label htmlFor="password">
+                                {str(t?.auth?.password_label, 'Password')}
+                            </Label>
                             <PasswordInput
                                 id="password"
                                 name="password"
                                 autoComplete="new-password"
                                 className="mt-1 block w-full"
                                 autoFocus
-                                placeholder="Password"
+                                placeholder={str(
+                                    t?.auth?.password_placeholder,
+                                    'Password',
+                                )}
                             />
                             <InputError message={errors.password} />
                         </div>
 
                         <div className="grid gap-2">
                             <Label htmlFor="password_confirmation">
-                                Confirm password
+                                {str(
+                                    t?.auth?.password_confirmation_label,
+                                    'Confirm password',
+                                )}
                             </Label>
                             <PasswordInput
                                 id="password_confirmation"
                                 name="password_confirmation"
                                 autoComplete="new-password"
                                 className="mt-1 block w-full"
-                                placeholder="Confirm password"
+                                placeholder={str(
+                                    t?.auth?.password_confirmation_placeholder,
+                                    'Confirm password',
+                                )}
                             />
                             <InputError
                                 message={errors.password_confirmation}
@@ -78,7 +104,10 @@ export default function ResetPassword({ token, email }: Props) {
                             data-test="reset-password-button"
                         >
                             {processing && <Spinner />}
-                            Reset password
+                            {str(
+                                t?.auth?.reset_password_button,
+                                'Reset password',
+                            )}
                         </Button>
                     </div>
                 )}
