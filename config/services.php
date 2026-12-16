@@ -28,6 +28,23 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    /*
+    | Large language model used by the AI features (e.g. "Fill with AI" on the
+    | guardian's tuition post form). Only "gemini" is implemented today; the
+    | features are hidden when the selected provider has no API key.
+    */
+    'llm' => [
+        'provider' => env('LLM_PROVIDER', 'gemini'),
+    ],
+
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        // Copy the exact model id from Google AI Studio. A "flash-lite" model is fastest and has the largest free quota.
+        'model' => env('GEMINI_MODEL', 'gemini-flash-lite-latest'),
+        'base_url' => env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta'),
+        'timeout' => (int) env('GEMINI_TIMEOUT', 30),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

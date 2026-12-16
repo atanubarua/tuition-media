@@ -105,6 +105,45 @@ php artisan webpush:vapid
 
 The app also ships a web manifest and icons, so it installs as a PWA.
 
+### Fill with AI (LLM-assisted posting)
+Guardians often know what they want but not how the form wants it. On **Post Tuition Job**, a guardian can type one sentence in English, Bangla or Banglish, for example *"Class 8 er jonno math ar science tutor lagbe, Agrabad, week e 3 din, 4000-5000 tk, female preferred"*, and the form is filled in for them to check. Nothing is posted until they submit it through the normal validation.
+
+```
+Guardian's text ──► TuitionPostParser ──► LlmProvider (Gemini) ──┐
+                         ▲                                        │ tool calls
+                         │      lookup_area("Double Mooring")  ◄──┤
+                         │      lookup_subjects(["General Math"])◄─┤
+                         └──── submit_tuition_post({...})  ◄──────┘
+                                   │
+                    every id re-checked in the database, enums and numbers clamped,
+                    "still to fill in" computed in PHP ──► pre-filled React form
+```
+
+- **Tool calls, not guesses.** The model looks up real area and subject ids through `lookup_area` and `lookup_subjects` and returns its answer by calling `submit_tuition_post`. A "terminal" tool collects structured output without depending on a provider's JSON mode.
+- **The model is never trusted.** `App\Services\Ai\TuitionPostParser` re-reads every id from the database (a valid area decides the district and division), drops invented or inactive subjects, derives the academic level from the class, and computes the list of fields still to fill in itself.
+- **Provider-neutral.** `App\Services\Llm\LlmProvider` hides each provider's wire format; `GeminiProvider` echoes the model's turn back unchanged (Gemini's thought signatures require it). Switch with `LLM_PROVIDER`.
+- **Fails safe.** One retry when the answer is unusable, a 6-step cap on the tool loop, a 30-second timeout, 5 requests a minute and 30 a day per guardian, and a clear "fill in the form yourself" message on any failure. The assistant is hidden while no API key is set.
+- **Private by default.** Only token counts, steps and timings are logged, never the guardian's text. The request is passed to the model as data, with instructions to ignore commands inside it.
+
+Set it up with a free Google AI Studio key:
+
+```dotenv
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=your-key
+GEMINI_MODEL=gemini-flash-lite-latest   # or any model id listed in AI Studio
+```
+
+Free-tier requests may be used by Google to improve its products, so use demo data on the free tier.
+
+**Two kinds of tests.** `tests/Feature/Ai` (21 tests) fakes Gemini's HTTP API, so CI costs nothing: it covers the tool loop, that tool results and thought signatures are sent back, that invented ids are dropped, retries, the step cap, quota errors, authorization, validation and rate limits, and that a suggestion passes the real post validation. How well the *real* model reads requests is measured separately, with 15 sample requests (Banglish, Bangla script, two children, honors, a prompt-injection attempt, ambiguous areas and more) in `tests/Evals/tuition-post-cases.json`:
+
+```bash
+php artisan ai:eval-post-parser            # all cases, prints field accuracy
+php artisan ai:eval-post-parser --case=prompt-injection
+```
+
+It calls the live API against your local database, so it is run by hand after changing the prompt, the tools or the model, not in CI.
+
 ### Auto-assigned tuition codes
 Every `TuitionPost` self-assigns a human-readable code (`TID00000001`) on creation. The generator is concurrency-safe: it only considers canonical fixed-width codes when computing the next value, and `save()` retries with a freshly recomputed code on a unique-constraint violation rather than failing the request.
 
@@ -135,6 +174,8 @@ medium            10   teachable medium
 **Backend** — Laravel 13 · PHP 8.3+ · Laravel Fortify (auth + 2FA) · Inertia.js 3 · Laravel Wayfinder (type-safe route helpers) · `minishlink/web-push` · database queue driver
 
 **Frontend** — React 19 (with the React Compiler) · TypeScript 5.7 · Tailwind CSS v4 · Radix UI primitives (shadcn-style) · Headless UI · react-select · Sonner · Lucide · Zod · Vite 8
+
+**AI** — Google Gemini API (function calling) behind a provider-neutral `LlmProvider` interface · live evaluation command
 
 **Tooling** — Pest 4 · Laravel Pint · ESLint 9 + typescript-eslint + Stylistic · Prettier (with the Tailwind plugin) · GitHub Actions
 
