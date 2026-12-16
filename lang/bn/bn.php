@@ -10,6 +10,7 @@ return [
     'nav' => [
         'find_tutors' => 'টিউটর খুঁজুন',
         'tuition_jobs' => 'টিউশন জব',
+        'ai_assistant' => 'এআই সহকারী',
         'dashboard' => 'ড্যাশবোর্ড',
         'log_in' => 'লগ ইন',
         'log_out' => 'লগ আউট',

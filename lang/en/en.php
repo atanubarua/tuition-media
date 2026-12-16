@@ -10,6 +10,7 @@ return [
     'nav' => [
         'find_tutors' => 'Find Tutors',
         'tuition_jobs' => 'Tuition Jobs',
+        'ai_assistant' => 'AI Assistant',
         'dashboard' => 'Dashboard',
         'log_in' => 'Log in',
         'log_out' => 'Log out',

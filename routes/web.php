@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\TutorRequestController as AdminTutorRequestContro
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FindTutorController;
 use App\Http\Controllers\Guardian\ApplicationsController as GuardianAllApplicationsController;
+use App\Http\Controllers\Guardian\AssistantController as GuardianAssistantController;
 use App\Http\Controllers\Guardian\TuitionApplicationController as GuardianApplicationController;
 use App\Http\Controllers\Guardian\TuitionPostAiController;
 use App\Http\Controllers\Guardian\TuitionPostController;
@@ -130,6 +131,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware(EnsureUserIsAdmin::class)
         ->name('admin.guardians.destroy');
 
+    Route::get('guardian/assistant', [GuardianAssistantController::class, 'index'])->name('guardian.assistant.index');
+    Route::post('guardian/assistant/messages', [GuardianAssistantController::class, 'send'])
+        ->middleware('throttle:ai-chat')
+        ->name('guardian.assistant.send');
+    Route::delete('guardian/assistant/{conversation}', [GuardianAssistantController::class, 'destroy'])->name('guardian.assistant.destroy');
     Route::post('guardian/tuition-posts/ai-parse', TuitionPostAiController::class)
         ->middleware('throttle:ai-post-parse')
         ->name('guardian.tuition-posts.ai-parse');

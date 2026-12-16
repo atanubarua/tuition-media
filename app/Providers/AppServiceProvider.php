@@ -33,6 +33,8 @@ class AppServiceProvider extends ServiceProvider
                     model: (string) config('services.gemini.model'),
                     baseUrl: (string) config('services.gemini.base_url'),
                     timeoutSeconds: (int) config('services.gemini.timeout'),
+                    embeddingModelName: (string) config('services.gemini.embedding_model'),
+                    embeddingDimensions: (int) config('services.gemini.embedding_dimensions'),
                 ),
                 // An unknown name disables the AI features instead of breaking every page that resolves them.
                 default => new UnconfiguredProvider((string) config('services.llm.provider')),
@@ -51,6 +53,11 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('ai-post-parse', fn (Request $request) => [
             Limit::perMinute(5)->by('ai-post-parse:minute:'.$request->user()?->id),
             Limit::perDay(30)->by('ai-post-parse:day:'.$request->user()?->id),
+        ]);
+
+        RateLimiter::for('ai-chat', fn (Request $request) => [
+            Limit::perMinute(8)->by('ai-chat:minute:'.$request->user()?->id),
+            Limit::perDay(60)->by('ai-chat:day:'.$request->user()?->id),
         ]);
 
         Inertia::share('unread_notifications_count', function () {

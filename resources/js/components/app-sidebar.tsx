@@ -9,6 +9,7 @@ import {
     FileText,
     Send,
     Search,
+    Sparkles,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
@@ -48,6 +49,11 @@ export function AppSidebar() {
         },
         ...(auth.user?.role === 'guardian'
             ? [
+                  {
+                      title: 'AI Assistant',
+                      href: '/guardian/assistant',
+                      icon: Sparkles,
+                  } satisfies NavItem,
                   {
                       title: 'My Tuition Posts',
                       href: '/guardian/tuition-posts',

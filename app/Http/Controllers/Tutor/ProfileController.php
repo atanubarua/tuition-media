@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Tutor;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\EmbedTutorProfiles;
 use App\Models\Subject;
 use App\Models\TutorProfile;
 use App\Models\University;
@@ -97,6 +98,9 @@ class ProfileController extends Controller
 
             $profile->subjects()->sync($validated['subject_ids']);
             $profile->preferredLocations()->sync($validated['preferred_location_ids']);
+
+            // Runs after the commit; a no-op when the AI features are off or nothing searchable changed.
+            EmbedTutorProfiles::dispatch([$profile->id]);
         });
 
         return back()->with('toast', [

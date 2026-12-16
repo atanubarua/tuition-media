@@ -35,6 +35,8 @@ return [
     */
     'llm' => [
         'provider' => env('LLM_PROVIDER', 'gemini'),
+        // Tokens one assistant chat may use before the guardian is asked to start a new one.
+        'chat_token_budget' => (int) env('LLM_CHAT_TOKEN_BUDGET', 60000),
     ],
 
     'gemini' => [
@@ -43,6 +45,9 @@ return [
         'model' => env('GEMINI_MODEL', 'gemini-flash-lite-latest'),
         'base_url' => env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta'),
         'timeout' => (int) env('GEMINI_TIMEOUT', 30),
+        // Used for search by meaning (tutor profiles, policy answers). Changing either value re-embeds everything.
+        'embedding_model' => env('GEMINI_EMBEDDING_MODEL', 'gemini-embedding-001'),
+        'embedding_dimensions' => (int) env('GEMINI_EMBEDDING_DIMENSIONS', 768),
     ],
 
     'slack' => [
