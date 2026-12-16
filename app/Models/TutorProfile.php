@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class TutorProfile extends Model
 {
@@ -51,6 +52,11 @@ class TutorProfile extends Model
     public function subjects(): BelongsToMany
     {
         return $this->belongsToMany(Subject::class, 'tutor_subjects');
+    }
+
+    public function embedding(): HasOne
+    {
+        return $this->hasOne(TutorEmbedding::class);
     }
 
     public function preferredLocations(): BelongsToMany

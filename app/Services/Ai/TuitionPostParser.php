@@ -47,7 +47,10 @@ class TuitionPostParser
 
     private const MAX_ATTEMPTS = 2;
 
-    public function __construct(private readonly LlmProvider $llm) {}
+    public function __construct(
+        private readonly LlmProvider $llm,
+        private readonly CatalogLookup $catalog = new CatalogLookup,
+    ) {}
 
     public function isAvailable(): bool
     {
@@ -141,7 +144,7 @@ class TuitionPostParser
                     ],
                     'required' => ['query'],
                 ],
-                handler: fn (array $args): array => ['matches' => $this->lookupArea((string) ($args['query'] ?? ''))],
+                handler: fn (array $args): array => ['matches' => $this->catalog->areas((string) ($args['query'] ?? ''))],
             ),
             new LlmTool(
                 name: 'lookup_subjects',
@@ -153,7 +156,7 @@ class TuitionPostParser
                     ],
                     'required' => ['names'],
                 ],
-                handler: fn (array $args): array => ['results' => $this->lookupSubjects((array) ($args['names'] ?? []))],
+                handler: fn (array $args): array => ['results' => $this->catalog->subjects((array) ($args['names'] ?? []))],
             ),
             new LlmTool(
                 name: 'submit_tuition_post',
@@ -204,70 +207,6 @@ class TuitionPostParser
             ],
             'required' => ['students'],
         ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    private function lookupArea(string $query): array
-    {
-        $query = trim($query);
-
-        if (mb_strlen($query) < 2) {
-            return [];
-        }
-
-        $like = '%'.addcslashes($query, '%_\\').'%';
-
-        $subdistricts = DB::table('subdistricts')
-            ->join('districts', 'districts.id', '=', 'subdistricts.district_id')
-            ->join('divisions', 'divisions.id', '=', 'districts.division_id')
-            ->where('subdistricts.is_active', true)
-            ->where(fn ($q) => $q->where('subdistricts.name', 'like', $like)->orWhere('districts.name', 'like', $like))
-            ->orderByRaw('subdistricts.name like ? desc', [$like])
-            ->limit(8)
-            ->get(['subdistricts.id', 'subdistricts.name', 'subdistricts.type', 'districts.id as district_id', 'districts.name as district', 'divisions.name as division'])
-            ->map(fn ($row) => [
-                'subdistrict_id' => $row->id,
-                'district_id' => $row->district_id,
-                'label' => "{$row->name} ({$row->type}), {$row->district}, {$row->division}",
-            ]);
-
-        $districts = DB::table('districts')
-            ->join('divisions', 'divisions.id', '=', 'districts.division_id')
-            ->where('districts.name', 'like', $like)
-            ->limit(3)
-            ->get(['districts.id', 'districts.name', 'divisions.name as division'])
-            ->map(fn ($row) => [
-                'subdistrict_id' => null,
-                'district_id' => $row->id,
-                'label' => "{$row->name} district, {$row->division} (whole district)",
-            ]);
-
-        return $subdistricts->concat($districts)->values()->all();
-    }
-
-    /**
-     * @param  array<int, mixed>  $names
-     * @return list<array{query: string, matches: list<array{id: int, name: string}>}>
-     */
-    private function lookupSubjects(array $names): array
-    {
-        return collect($names)
-            ->filter(fn ($name) => is_string($name) && mb_strlen(trim($name)) >= 2)
-            ->take(10)
-            ->map(fn (string $name) => [
-                'query' => $name,
-                'matches' => DB::table('subjects')
-                    ->where('is_active', true)
-                    ->where('name', 'like', '%'.addcslashes(trim($name), '%_\\').'%')
-                    ->limit(5)
-                    ->get(['id', 'name'])
-                    ->map(fn ($row) => ['id' => $row->id, 'name' => $row->name])
-                    ->all(),
-            ])
-            ->values()
-            ->all();
     }
 
     /**

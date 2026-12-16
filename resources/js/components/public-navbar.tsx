@@ -1,5 +1,12 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { ChevronDown, LayoutDashboard, LogOut, Menu, User } from 'lucide-react';
+import {
+    ChevronDown,
+    LayoutDashboard,
+    LogOut,
+    Menu,
+    Sparkles,
+    User,
+} from 'lucide-react';
 import { useState } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import {
@@ -38,6 +45,8 @@ export default function PublicNavbar({
     const isFixed = position === 'fixed';
     const nav = translations?.nav ?? {};
     const [drawerOpen, setDrawerOpen] = useState(false);
+    // The assistant is for guardians; visitors are sent to log in first.
+    const showAssistant = !auth.user || auth.user.role === 'guardian';
 
     const switchLanguage = (target: 'en' | 'bn') => {
         router.post('/lang', { locale: target }, { preserveScroll: true });
@@ -79,6 +88,15 @@ export default function PublicNavbar({
                         >
                             {nav.tuition_jobs ?? 'Tuition Jobs'}
                         </Link>
+                        {showAssistant && (
+                            <Link
+                                href="/guardian/assistant"
+                                className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-600 transition hover:text-brand-700"
+                            >
+                                <Sparkles className="h-4 w-4 text-brand-700" />
+                                {nav.ai_assistant ?? 'AI Assistant'}
+                            </Link>
+                        )}
                     </div>
                 </div>
 
@@ -204,6 +222,16 @@ export default function PublicNavbar({
                         >
                             {nav.tuition_jobs ?? 'Tuition Jobs'}
                         </Link>
+                        {showAssistant && (
+                            <Link
+                                href="/guardian/assistant"
+                                onClick={() => setDrawerOpen(false)}
+                                className="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-base font-semibold text-ink-700 transition hover:bg-ink-50"
+                            >
+                                <Sparkles className="h-4 w-4 text-brand-700" />
+                                {nav.ai_assistant ?? 'AI Assistant'}
+                            </Link>
+                        )}
                     </div>
 
                     <Separator />

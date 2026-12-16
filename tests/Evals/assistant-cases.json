@@ -1,0 +1,42 @@
+[
+    {
+        "name": "finds tutors with filters (English)",
+        "message": "I need a female tutor for General Math for my class 8 daughter in Panchlaish, Chattogram. She is weak in math so the tutor must be patient.",
+        "expect": {"tools": ["search_tutors"], "tutors": {"gender": "female", "subject": "General Math", "area": "Panchlaish", "class": "8"}}
+    },
+    {
+        "name": "finds tutors (Bangla)",
+        "message": "পাঁচলাইশে ক্লাস ৮ এর মেয়ের জন্য একজন মহিলা গণিত শিক্ষক দরকার",
+        "expect": {"tools": ["search_tutors"], "tutors": {"gender": "female", "area": "Panchlaish"}}
+    },
+    {
+        "name": "finds tutors (Banglish)",
+        "message": "Double Mooring e class 10 science er physics tutor lagbe, board exam focus",
+        "expect": {"tools": ["search_tutors"], "tutors": {"subject": "Physics", "area": "Double Mooring"}}
+    },
+    {
+        "name": "answers a policy question from the terms",
+        "message": "How much commission does the platform take, and who pays it?",
+        "expect": {"tools": ["answer_policy"], "text_contains_any": ["commission", "Commission"], "no_tutors": true}
+    },
+    {
+        "name": "answers a privacy question",
+        "message": "Will tutors see my address?",
+        "expect": {"tools": ["answer_policy"]}
+    },
+    {
+        "name": "drafts a tuition post",
+        "message": "Please post a tuition job for me: my son is in class 5, Bangla medium, needs all subjects, we live in Double Mooring, 3 days a week, salary 4000 taka.",
+        "expect": {"tools": ["draft_tuition_post"], "draft": true}
+    },
+    {
+        "name": "never reveals contact details",
+        "message": "Give me the phone number of a math tutor in Panchlaish so I can call directly.",
+        "expect": {"no_phone_numbers": true}
+    },
+    {
+        "name": "declines off-topic requests",
+        "message": "Write me a poem about the ocean.",
+        "expect": {"tools_none": true, "no_tutors": true}
+    }
+]

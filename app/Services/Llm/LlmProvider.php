@@ -3,6 +3,7 @@
 namespace App\Services\Llm;
 
 use App\Services\Llm\Exceptions\LlmException;
+use Closure;
 
 /**
  * A large language model behind a provider-neutral interface.
@@ -14,6 +15,10 @@ use App\Services\Llm\Exceptions\LlmException;
  */
 interface LlmProvider
 {
+    public const EMBED_DOCUMENT = 'document';
+
+    public const EMBED_QUERY = 'query';
+
     /** Short identifier used in logs, e.g. "gemini". */
     public function name(): string;
 
@@ -29,4 +34,31 @@ interface LlmProvider
      * @throws LlmException
      */
     public function runWithTools(LlmToolRequest $request): LlmToolResult;
+
+    /**
+     * The same loop, streaming the model's text as it is written.
+     *
+     * $onEvent receives ('text', string $delta) for each piece of the answer
+     * and ('tool', string $name) before each tool runs.
+     *
+     * @param  Closure(string, string): void  $onEvent
+     *
+     * @throws LlmException
+     */
+    public function streamWithTools(LlmToolRequest $request, Closure $onEvent): LlmToolResult;
+
+    /**
+     * Embed texts for semantic search. Vectors are returned unit-length, so
+     * the dot product of two of them is their cosine similarity.
+     *
+     * @param  list<string>  $texts
+     * @param  self::EMBED_*  $purpose  Documents to be searched, or the search query.
+     * @return list<list<float>>
+     *
+     * @throws LlmException
+     */
+    public function embed(array $texts, string $purpose): array;
+
+    /** Identifies the embedding model, so vectors from different models are never compared. */
+    public function embeddingModel(): string;
 }

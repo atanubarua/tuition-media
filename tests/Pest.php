@@ -1,6 +1,12 @@
 <?php
 
+use App\Models\TutorProfile;
+use App\Models\User;
+use GuzzleHttp\Promise\PromiseInterface;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request;
+use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 /*
@@ -47,4 +53,84 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+/*
+|--------------------------------------------------------------------------
+| AI test helpers
+|--------------------------------------------------------------------------
+|
+| Fakes for Gemini's API, so AI tests cost nothing and run in CI.
+|
+*/
+
+/**
+ * A tiny, predictable stand-in for real embeddings: one dimension per
+ * keyword, so "patient" queries land near "patient" profiles.
+ *
+ * @return list<float>
+ */
+function keywordVector(string $text): array
+{
+    $text = mb_strtolower($text);
+
+    return [
+        str_contains($text, 'patient') ? 1.0 : 0.0,
+        str_contains($text, 'exam') ? 1.0 : 0.0,
+        str_contains($text, 'coding') || str_contains($text, 'programming') ? 1.0 : 0.0,
+        str_contains($text, 'commission') ? 1.0 : 0.0,
+        0.1,
+    ];
+}
+
+/** A Gemini batchEmbedContents response built from the request's own texts. */
+function fakeGeminiEmbeddings(Request $request): Response|PromiseInterface
+{
+    return Http::response([
+        'embeddings' => array_map(
+            fn (array $item) => ['values' => keywordVector((string) data_get($item, 'content.parts.0.text'))],
+            (array) $request['requests'],
+        ),
+    ]);
+}
+
+/**
+ * A streamed (server-sent events) Gemini response, split into chunks the way
+ * the real API sends them.
+ *
+ * @param  list<array<string, mixed>>  $parts
+ */
+function geminiStream(array $parts, int $promptTokens = 100, int $outputTokens = 20): string
+{
+    return collect($parts)
+        ->map(fn (array $part, int $i) => 'data: '.json_encode([
+            'candidates' => [['content' => ['role' => 'model', 'parts' => [$part]]]],
+            'usageMetadata' => $i === count($parts) - 1 ? ['promptTokenCount' => $promptTokens, 'candidatesTokenCount' => $outputTokens] : null,
+        ])."\r\n\r\n")
+        ->implode('');
+}
+
+/**
+ * @param  array<string, mixed>  $profile
+ * @param  list<int>  $subjectIds
+ * @param  list<int>  $subdistrictIds
+ */
+function makeTutor(array $profile = [], array $subjectIds = [], array $subdistrictIds = [], string $gender = 'female'): User
+{
+    $tutor = User::factory()->create(['role' => User::ROLE_TUTOR, 'gender' => $gender]);
+
+    $tutorProfile = TutorProfile::create([
+        'user_id' => $tutor->id,
+        'teachable_levels' => ['high_school'],
+        'teachable_classes' => ['8'],
+        'teachable_mediums' => ['bangla'],
+        'experience_months' => 24,
+        'bio' => 'I teach students.',
+        ...$profile,
+    ]);
+
+    $tutorProfile->subjects()->sync($subjectIds);
+    $tutorProfile->preferredLocations()->sync($subdistrictIds);
+
+    return $tutor;
 }

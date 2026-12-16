@@ -5,6 +5,7 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { getXsrfToken } from '@/lib/xsrf';
 
 const MAX_LENGTH = 1000;
 
@@ -56,10 +57,18 @@ const MISSING_LABELS: Record<string, string> = {
 const EXAMPLE =
     'Class 8 er jonno math ar science tutor lagbe, Double Mooring, week e 3 din, 4000-5000 tk, female preferred';
 
-function getXsrfToken(): string {
-    const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
+/** Where the chat assistant leaves a post description for this form to pick up. */
+export const AI_POST_DRAFT_KEY = 'ai-post-draft';
 
-    return match ? decodeURIComponent(match[1]) : '';
+function takeDraftFromAssistant(): string {
+    if (typeof window === 'undefined') {
+        return '';
+    }
+
+    const draft = window.sessionStorage.getItem(AI_POST_DRAFT_KEY);
+    window.sessionStorage.removeItem(AI_POST_DRAFT_KEY);
+
+    return draft ?? '';
 }
 
 export default function AiPostAssistant({
@@ -67,7 +76,7 @@ export default function AiPostAssistant({
 }: {
     onFill: (post: AiPostSuggestion) => void;
 }) {
-    const [text, setText] = useState('');
+    const [text, setText] = useState(takeDraftFromAssistant);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [result, setResult] = useState<Omit<AiParseResponse, 'post'> | null>(

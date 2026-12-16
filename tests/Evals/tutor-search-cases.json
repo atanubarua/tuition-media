@@ -1,0 +1,17 @@
+[
+    {"query": "someone gentle for a child who learns slowly and gets confused easily", "relevant": ["patient with weak and slow learners"]},
+    {"query": "a no-nonsense teacher who sets homework and tests every week and reports to me", "relevant": ["strict and disciplined"]},
+    {"query": "my 7 year old hates books, I want lessons that feel like play", "relevant": ["friendly and interactive", "games"]},
+    {"query": "my son wants to get into BUET for engineering", "relevant": ["BUET", "engineering"]},
+    {"query": "she dreams of becoming a doctor and needs help with the entrance test", "relevant": ["medical"]},
+    {"query": "a bright student who wants to compete in maths competitions", "relevant": ["Olympiad"]},
+    {"query": "teach my son to write computer programs", "relevant": ["programming", "coding with Scratch"]},
+    {"query": "she needs to speak English confidently and sit the IELTS", "relevant": ["IELTS", "speak English fluently"]},
+    {"query": "teach my daughter to recite the holy book correctly", "relevant": ["Quran"]},
+    {"query": "Cambridge curriculum literature and essays", "relevant": ["O Level"]},
+    {"query": "commerce student struggling with ledgers and journal entries", "relevant": ["ledger"]},
+    {"query": "my kid is very shy and never answers in class", "relevant": ["shy students"]},
+    {"query": "child cannot sit still or concentrate for long", "relevant": ["attention problems"]},
+    {"query": "prepare my class five child for the scholarship exam", "relevant": ["scholarship"]},
+    {"query": "someone who explains in our mother tongue so he understands instead of memorising", "relevant": ["simple Bangla"]}
+]

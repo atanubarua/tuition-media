@@ -135,7 +135,7 @@ GEMINI_MODEL=gemini-flash-lite-latest   # or any model id listed in AI Studio
 
 Free-tier requests may be used by Google to improve its products, so use demo data on the free tier.
 
-**Two kinds of tests.** `tests/Feature/Ai` (21 tests) fakes Gemini's HTTP API, so CI costs nothing: it covers the tool loop, that tool results and thought signatures are sent back, that invented ids are dropped, retries, the step cap, quota errors, authorization, validation and rate limits, and that a suggestion passes the real post validation. How well the *real* model reads requests is measured separately, with 15 sample requests (Banglish, Bangla script, two children, honors, a prompt-injection attempt, ambiguous areas and more) in `tests/Evals/tuition-post-cases.json`:
+**Two kinds of tests.** `tests/Feature/Ai` fakes Gemini's HTTP API, so CI costs nothing: it covers the tool loop, that tool results and thought signatures are sent back, that invented ids are dropped, retries, the step cap, quota errors, authorization, validation and rate limits, and that a suggestion passes the real post validation. How well the *real* model reads requests is measured separately, with 15 sample requests (Banglish, Bangla script, two children, honors, a prompt-injection attempt, ambiguous areas and more) in `tests/Evals/tuition-post-cases.json`:
 
 ```bash
 php artisan ai:eval-post-parser            # all cases, prints field accuracy
@@ -143,6 +143,46 @@ php artisan ai:eval-post-parser --case=prompt-injection
 ```
 
 It calls the live API against your local database, so it is run by hand after changing the prompt, the tools or the model, not in CI.
+
+### AI Assistant for guardians (RAG + tool calling)
+Guardians can chat with an assistant (sidebar → **AI Assistant**) in English, Bangla or Banglish: *"I need a patient female tutor for my class 8 daughter in Panchlaish. She is weak in math."* It finds tutors, explains a tutor's profile, answers questions about commission and privacy from the site's own Terms and Privacy Policy, and turns the conversation into a tuition post the guardian reviews in the normal form.
+
+```
+Guardian ──► AssistantController (SSE stream) ──► GuardianAssistant ──► LlmProvider (Gemini, streamed)
+                                                       │  tools (read-only, public data only)
+     lookup_area / lookup_subjects ── real ids ────────┤
+     search_tutors ── SQL filters ─► embeddings ranking ┤──► tutor cards shown by the app
+     get_tutor_profile ── public fields, never phone ───┤
+     answer_policy ── retrieval over Terms & Privacy ───┤──► answer quotes the section
+     draft_tuition_post ── text for the post form ──────┘──► "Open the post form" button
+```
+
+- **Search by meaning, with hard filters first.** Each tutor profile is turned into a short text (subjects, classes, areas, background, bio; never contact details) and embedded with `gemini-embedding-001` (768 dimensions) into `tutor_embeddings`, packed as 32-bit floats. A search applies the guardian's requirements as plain SQL filters (gender, subject, area, class, group, medium), so a tutor who doesn't meet them is never shown, then ranks the rest by cosine similarity to the guardian's own words ("patient with a weak student", "BUET admission"). Without a query, or if the embedding call fails, it falls back to verified-and-most-experienced first.
+- **Kept current cheaply.** Saving a tutor profile queues `EmbedTutorProfiles` after the commit; a content hash skips the API call when nothing searchable changed. `php artisan ai:embed-tutors` backfills existing profiles (`--district=` to cover one city first), pacing itself for the free tier and retrying after rate limits.
+- **Grounded policy answers.** `PolicyKnowledge` splits the published Terms of Service and Privacy Policy into sections, embeds them once (cached until the text changes) and returns the closest sections for the model to answer from, with a keyword fallback.
+- **Streams, and stays bounded.** Replies stream token by token over server-sent events, with a status line while tools run. Six tool steps per message, a token budget per chat (`LLM_CHAT_TOKEN_BUDGET`), 8 messages a minute and 60 a day per guardian, the last 10 messages as history, and nothing saved when a reply fails.
+- **Safe by construction.** Every tool is read-only and returns public profile fields only; the app, not the model, renders tutor cards and the draft button from what the tools actually returned. Tool output (including tutor bios) is passed as data. Only token counts, tools used and timings are logged.
+
+Seeded tutors all share one generic bio, which leaves nothing to search by meaning, so `DemoTutorBioSeeder` gives them varied demo bios that fit their own subjects and levels (`LargeTestDataSeeder` runs it).
+
+**Measured on the live model.** `tests/Feature/Ai` fakes Gemini's API (embeddings and the streamed chat), so CI costs nothing. Real quality is measured by hand:
+
+```bash
+php artisan ai:embed-tutors --district=10   # embed one city's tutors first
+php artisan ai:eval-tutor-search            # 15 wishes in guardians' own words vs. the bios that satisfy them
+php artisan ai:eval-assistant               # 8 scripted chats: tools used, filters respected, no phone numbers
+```
+
+Results on the seeded data (1,201 tutors in Chattogram, 880 of them embedded, free-tier `gemini-flash-lite-latest` and `gemini-embedding-001`):
+
+| | Search by meaning | Baseline (verified, most experienced first) |
+|---|---|---|
+| A relevant tutor in the top 3 | **14 of 15 (93%)** | 2 of 15 (13%) |
+| Relevant tutors in the top 5 (precision@5) | **80%** | 5% |
+
+The wishes are worded so they share no keywords with the bios that satisfy them ("recite the holy book" for a Quran tutor), so these hits come from meaning, not matching words. In the scripted chats, every case that reached the model passed all its checks: right tools, every tutor shown meeting the gender, subject and area asked for, policy answers citing the right section, a post drafted, no phone numbers, off-topic requests declined. The Banglish case once widened the search from Double Mooring to the whole district when no tutor there matched (it said so), and once hit Google's "model overloaded" error.
+
+The free tier embeds about 1,000 texts a day, so a full backfill of the 12,000 seeded tutors takes several days; tutors without an embedding are still found by the filters and ranked after embedded ones.
 
 ### Auto-assigned tuition codes
 Every `TuitionPost` self-assigns a human-readable code (`TID00000001`) on creation. The generator is concurrency-safe: it only considers canonical fixed-width codes when computing the next value, and `save()` retries with a freshly recomputed code on a unique-constraint violation rather than failing the request.
@@ -175,7 +215,7 @@ medium            10   teachable medium
 
 **Frontend** — React 19 (with the React Compiler) · TypeScript 5.7 · Tailwind CSS v4 · Radix UI primitives (shadcn-style) · Headless UI · react-select · Sonner · Lucide · Zod · Vite 8
 
-**AI** — Google Gemini API (function calling) behind a provider-neutral `LlmProvider` interface · live evaluation command
+**AI** — Google Gemini API (function calling, streaming, embeddings) behind a provider-neutral `LlmProvider` interface · retrieval-augmented generation over tutor profiles and policies · server-sent events · live evaluation commands
 
 **Tooling** — Pest 4 · Laravel Pint · ESLint 9 + typescript-eslint + Stylistic · Prettier (with the Tailwind plugin) · GitHub Actions
 

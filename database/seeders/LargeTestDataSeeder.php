@@ -56,6 +56,7 @@ class LargeTestDataSeeder extends Seeder
 
         $this->command?->info('Creating tutor profiles and preferences...');
         $this->seedTutorProfiles($tutorIds, $subjectIds, $locations, $universityIds, $now);
+        $this->call(DemoTutorBioSeeder::class);
 
         $this->command?->info('Creating tuition posts...');
         $postIds = $this->seedTuitionPosts($guardianIds, $locations, $now);
@@ -161,7 +162,7 @@ class LargeTestDataSeeder extends Seeder
                 'teachable_levels' => json_encode($this->randomSubset(['primary', 'high_school', 'college', 'honors'], random_int(1, 3))),
                 'teachable_mediums' => json_encode($this->randomSubset(['bangla', 'english', 'madrasha'], random_int(1, 2))),
                 'experience_months' => $expMonths,
-                'bio' => 'Experienced tutor available for regular classes.',
+                'bio' => DemoTutorBioSeeder::GENERIC_BIO,
                 'profile_photo' => null,
                 'is_verified' => $index % 7 === 0,
                 'created_at' => $now,
