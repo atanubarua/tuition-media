@@ -8,6 +8,7 @@ use App\Models\Subject;
 use App\Models\TuitionPost;
 use App\Models\University;
 use App\Models\User;
+use App\Services\Ai\TuitionPostParser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -50,11 +51,14 @@ class TuitionPostController extends Controller
         ]);
     }
 
-    public function create(Request $request): Response
+    public function create(Request $request, TuitionPostParser $parser): Response
     {
         $this->ensureGuardian($request);
 
-        return Inertia::render('guardian/tuition-posts/form', $this->formProps());
+        return Inertia::render('guardian/tuition-posts/form', [
+            ...$this->formProps(),
+            'aiAssistantEnabled' => $parser->isAvailable(),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse

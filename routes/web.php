@@ -11,6 +11,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FindTutorController;
 use App\Http\Controllers\Guardian\ApplicationsController as GuardianAllApplicationsController;
 use App\Http\Controllers\Guardian\TuitionApplicationController as GuardianApplicationController;
+use App\Http\Controllers\Guardian\TuitionPostAiController;
 use App\Http\Controllers\Guardian\TuitionPostController;
 use App\Http\Controllers\Guardian\TutorRequestController as GuardianTutorRequestController;
 use App\Http\Controllers\HomeController;
@@ -129,6 +130,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware(EnsureUserIsAdmin::class)
         ->name('admin.guardians.destroy');
 
+    Route::post('guardian/tuition-posts/ai-parse', TuitionPostAiController::class)
+        ->middleware('throttle:ai-post-parse')
+        ->name('guardian.tuition-posts.ai-parse');
     Route::resource('guardian/tuition-posts', TuitionPostController::class)
         ->names('guardian.tuition-posts');
 

@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import ReactSelect from 'react-select';
 import { z } from 'zod';
+import AiPostAssistant from '@/components/ai-post-assistant';
+import type { AiPostSuggestion } from '@/components/ai-post-assistant';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -134,7 +136,9 @@ export default function TuitionPostForm({
     subdistricts,
     universities,
     subjects,
+    aiAssistantEnabled = false,
 }: {
+    aiAssistantEnabled?: boolean;
     post?: PostShape;
     divisions: Option[];
     districts: Option[];
@@ -494,6 +498,41 @@ export default function TuitionPostForm({
         updateStudent(index, { academic_level: level, class_level: '' });
     };
 
+    // Only fields the AI could fill are overwritten; the rest keep what the guardian already chose.
+    const applyAiSuggestion = (suggestion: AiPostSuggestion) => {
+        setClientErrors({});
+        clearErrors();
+        setData((prev) => ({
+            ...prev,
+            title: suggestion.title ?? prev.title,
+            division_id: suggestion.division_id ?? prev.division_id,
+            district_id: suggestion.division_id
+                ? (suggestion.district_id ?? 0)
+                : prev.district_id,
+            subdistrict_id: suggestion.division_id
+                ? (suggestion.subdistrict_id ?? 0)
+                : prev.subdistrict_id,
+            address_line: suggestion.address_line ?? prev.address_line,
+            ...(suggestion.salary_min !== null && {
+                salary_type: suggestion.salary_type,
+                salary_min: suggestion.salary_min,
+                salary_max: suggestion.salary_max,
+            }),
+            days_per_week: suggestion.days_per_week ?? prev.days_per_week,
+            preferred_time_slots: suggestion.preferred_time_slots.length
+                ? suggestion.preferred_time_slots
+                : prev.preferred_time_slots,
+            duration_months: suggestion.duration_months ?? prev.duration_months,
+            tutor_gender_preference: suggestion.tutor_gender_preference,
+            required_experience_months:
+                suggestion.required_experience_months ??
+                prev.required_experience_months,
+            special_requirements:
+                suggestion.special_requirements ?? prev.special_requirements,
+            students: suggestion.students,
+        }));
+    };
+
     const toggleTimeSlot = (slot: string, checked: boolean) => {
         clearFieldErrors('preferred_time_slots');
 
@@ -529,6 +568,10 @@ export default function TuitionPostForm({
                         {isEdit ? 'Edit Tuition Job' : 'Post Tuition Job'}
                     </h1>
                 </div>
+
+                {aiAssistantEnabled && !isEdit && (
+                    <AiPostAssistant onFill={applyAiSuggestion} />
+                )}
 
                 <div className="grid items-end gap-4 md:grid-cols-2">
                     <div>

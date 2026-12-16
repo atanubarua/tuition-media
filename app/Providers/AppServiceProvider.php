@@ -3,10 +3,16 @@
 namespace App\Providers;
 
 use App\Models\Notification;
+use App\Services\Llm\GeminiProvider;
+use App\Services\Llm\LlmProvider;
+use App\Services\Llm\UnconfiguredProvider;
 use App\Support\UnreadCounts;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
@@ -20,7 +26,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(LlmProvider::class, function (): LlmProvider {
+            return match (config('services.llm.provider')) {
+                'gemini' => new GeminiProvider(
+                    apiKey: config('services.gemini.key'),
+                    model: (string) config('services.gemini.model'),
+                    baseUrl: (string) config('services.gemini.base_url'),
+                    timeoutSeconds: (int) config('services.gemini.timeout'),
+                ),
+                // An unknown name disables the AI features instead of breaking every page that resolves them.
+                default => new UnconfiguredProvider((string) config('services.llm.provider')),
+            };
+        });
     }
 
     /**
@@ -29,6 +46,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        // Each "Fill with AI" call costs quota (free tiers allow only so many requests a day).
+        RateLimiter::for('ai-post-parse', fn (Request $request) => [
+            Limit::perMinute(5)->by('ai-post-parse:minute:'.$request->user()?->id),
+            Limit::perDay(30)->by('ai-post-parse:day:'.$request->user()?->id),
+        ]);
 
         Inertia::share('unread_notifications_count', function () {
             $user = auth()->user();
